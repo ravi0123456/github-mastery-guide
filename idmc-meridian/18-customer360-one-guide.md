@@ -1,345 +1,793 @@
-# Customer 360, one guide
+# Customer 360 developer course
 
-Source: Informatica University, **Customer 360 SaaS for Developers**, version **C360SaaS-OCT25-DEV-202510**.
+This file is the October 2025 course **Customer 360 SaaS for Developers** (C360SaaS-OCT25-DEV-202510), written so you can read every topic and every lab without clicking them.
 
-Read this file for the course. Do not also study files 16 and 17. Section 7 of [15-concepts-admin-developer.md](15-concepts-admin-developer.md) is only the Ava load story. This file is the rest of the course, in the same words, with the same person.
+The people in this file are the course people only: **Tara**, the travel company **Travel Infa**, **Robert Davis**, **Melissa Davis**, **Trevor Global Solutions**, and the class files such as `Person_Data.csv`. This file does not use any other practice project.
 
-The classroom PDF purges Person, edits the shared Person form, and imports class files. Those steps are for a training tenant. **Do not run them here.** Your Customer 360 already has real customers. Your Multidomain MDM tile is locked. Do not click **Enable**, **Start trial**, or **Purge**.
+**Read these steps. Do not run them in your company org.** The course tenant is a classroom. Its first lab deletes Person and Organization data. Your org already has live customers. Purge, match, import, and API create would change that data.
 
-The sample project is the one you already have: `Test_Pract`, in the org whose My Services list shows **Business 360**. Do not create a second project. The clicks are at the bottom. Read the ideas first.
+The pictures below are maps of the screens. They are not copies of the course PDF figures. When you open this file on GitHub, the diagrams draw themselves.
 
-## The four seats
+`<SN>` means the student's own suffix. The course example is Tara, so a folder is `TaraStudent01_Customer360` and a field group is `TripDetails_Tara`.
 
-| Seat | What you open | What it is for |
-|---|---|---|
-| Business 360 Console | My Services → Business 360 Console | The workshop. You draw forms, lines, trees, match rules, ranks, and jobs. |
-| Customer 360 | My Services → Customer 360 | The shop. A clerk searches, types one person, imports a file, opens a real tree, approves a change, or reads a chart. |
-| Administrator | My Services → Administrator | Users, roles, the Secure Agent, connections, licenses, schedules. Not the form. |
-| Multidomain MDM | Locked on your org | A second shop where every form is drawn from scratch. Do not turn it on. |
+## How the course fits together
 
-Business 360 is the workshop. Customer 360 is the shop. A save in the workshop does not show in the shop until that browser tab is refreshed. Ctrl+F5.
+```mermaid
+flowchart LR
+  setup[Lab 0 clean the classroom]
+  model[Module 2 draw Person]
+  load[Module 3 type and import people]
+  match[Module 4 match and approve]
+  learn[Module 5 teach the model]
+  tree[Module 6 tree and charts]
+  api[Module 7 same work by API]
+  family[Module 8 Family form]
+  setup --> model --> load --> match --> learn --> tree --> api --> family
+```
 
-Your Patient form is in the workshop only. It was never added to the shop. That is why a clerk who opens Customer 360 cannot create a Patient. Do not add it. Adding it changes the live shop for every user.
+Two apps do the work.
 
-Customer 360 already comes with two forms, **Person** and **Organization**, plus pages, search, a match model, and reports. Your org's shop also lists Policy, Claim, and Commercial Client. Leave those alone.
+```mermaid
+flowchart TB
+  admin[Administrator: users, agent, license]
+  shop[Customer 360: the shop a clerk uses]
+  workshop[Business 360 Console: the workshop a developer uses]
+  admin --> shop
+  admin --> workshop
+  workshop -->|forms, rules, jobs| shop
+```
 
-## One story for every idea
+| You want to | Open |
+|---|---|
+| Draw a form, a rule, a rank, a tree shape, or a job | Business 360 Console |
+| Type a person, search, import a file, approve, or open a real tree | Customer 360 |
+| Add a user or a license | Administrator |
 
-Ava Shah is born 12 March 1984.
+A save in the workshop shows in the shop after a refresh. The course uses Ctrl+F5.
 
-Hospital North stores her as source key `N1001`, phone `2015550101`.
-Hospital South stores her as source key `S2001`, name `Ava S`, same birth date, same phone.
-Noah Patel is in both hospitals too. His phones do not match. North has `2015550102`. South has `9735550199`.
+## The course story
 
-Those two rows are the same woman. Leo Nguyen, key `S2003`, is a different person. Dr Kim is not a patient. Hackensack hospital is not a person.
+Tara works at Travel Infa. The company sells trips. She must:
 
-Every idea below uses only these people.
+1. Start from the forms the product already has: **Person** and **Organization**.
+2. Add a repeating group, **Trip Details**, for number of trips, loyalty status, and passport number.
+3. Reject a loyalty reward when the person has fewer than two trips.
+4. Rank which system wins when two sources disagree, and let old values lose trust over time.
+5. Copy the Person match model and replace its rules.
+6. Type Robert Davis, his employer Trevor Global Solutions, and his spouse Melissa Davis.
+7. Import a file of people and a file of organizations.
+8. Run match. The strict rule finds no auto-merge. A manager approves the pairs that remain.
+9. Compare a small file to the masters and download the pairs, without storing that file.
+10. Know how a model is trained, without training on this data.
+11. Draw a company tree: Informatica Business Solutions, the people who work there, and the company it bought, GreenBay Technologies.
+12. Put two charts on the home page, then delete that practice dashboard.
+13. Do the same read and update through the API.
+14. Add a custom form, **Family SJD**, for a family travel package.
 
-## What the product is for
+Read the picture below as the project being built. Each box is one object the course creates. Nothing in this picture is a second practice project.
 
-Companies keep the same customer in many systems. The names do not match. The phones do not match. A clerk cannot see one person.
+```mermaid
+flowchart TB
+  person[Person already in the product]
+  trip[TripDetails_Tara added under Person]
+  rules[MinNoOfTrips and Min_Len_Checker]
+  rank[Source rank and decay]
+  model[TaraStudent01_C360_Ruleset published]
+  typed[Robert Davis, Melissa Davis, Trevor Global Solutions]
+  files[Person_Data.csv and Organization-Import.csv]
+  match[Match_Person_Records_Tara]
+  tree[Orgs_Hierarchy_Tara then Org_People_Hierarchy_Tara]
+  api[API: Infa renamed to Informatica]
+  family[Family SJD added to the shop]
+  person --> trip --> rules --> rank --> model --> typed --> files --> match --> tree --> api --> family
+```
 
-Customer 360 pulls those systems together, cleans the values, decides which rows are the same person, keeps one master, and lets a clerk search that master. Downstream systems can later receive the master. That last step is called egress.
+Related idea: a **source system** is the name of the sending system, written onto a row. It is not a folder of people. The course source names are already in the classroom: Informatica Customer 360, Human Resources, and Steward_Source. The lab ranks them. It does not create them.
 
-## Customer 360 and Multidomain MDM
+## Module 0. Start, then wipe the classroom data
 
-Same workshop. Different shop.
+### Lab 0-1. Get the files and open the shop
+
+About 20 minutes.
+
+1. On the classroom PC, create `C:\C360 Dev Data Files`.
+2. Download the lab zip from the class portal and copy these files into that folder:
+   - `Person_Data`
+   - `Organization-Import`
+   - `Person_Data_For_Match`
+   - `CustomerDataforMatchTraining`
+   - `Person_Data_French`
+   - `French_Translation`
+   - `Report_Data`
+   - `Public API Copy.postman_collection`
+   - `Preview Pod.postman_environment`
+3. In Chrome, open the IDMC home page the instructor gives you and bookmark it.
+4. Log in with the classroom admin user. The sample name looks like `S01_NA_Admin`. Use the password the instructor gives you. Do not type that password into your company org.
+5. On My Services, open **Customer 360**.
+
+You should see Home, with New, Search, File Import, Workflow Inbox, Hierarchies, My Jobs, and Reports. The dashboard can be empty. That is normal. The course warns that 30 idle minutes logs you out, so save often. A product update can move a button. The name of the button in this file is what you look for.
+
+### Lab 0-2. Purge
+
+About 10 minutes. **Do not do this in your company.** Purge deletes master records, source records, relationships, and history. It does not delete the form design. You cannot get the rows back.
+
+The course purges so the classroom is empty before anyone types Robert Davis. One purge can run at a time. The limit in the course is about 1 million masters per job. While it runs, nobody else should be in the shop, no job should be running, and you do not edit a form or train a model.
+
+What the course clicks, so you can recognize the screen:
+
+1. Open **Business 360 Console**.
+2. Copy the org id from the organization menu at the top. The purge box asks you to paste it, so you cannot purge the wrong org by mistake.
+3. **Global Settings → Purge Data → Start.**
+4. Choose **Purge records that belong to a specific business entity**.
+5. Pick **Organization**. Records to purge: **All Records**. Next.
+6. Paste the org id. Tick the line that says purged data cannot be recovered. Click **Purge**.
+7. A job named like `data-purge-...` is submitted. On My Jobs, wait until status is Success. The course waits a few minutes.
+8. Open Customer 360 in a new tab. Search Organization for `*`. The course expects **No records found**.
+9. Repeat for **Person**. Search Person for `*`. Again, no records.
+
+`*` means every record. After both purges, a search of either form is empty. The forms themselves are still there.
+
+## Module 1. What the product is
+
+Customer data is split across many systems. Names differ. Rows repeat. A clerk cannot see one customer. The product collects, cleans, matches, relates, and then publishes one trusted row. That last publish is egress.
+
+What is hard, in the course's own framing: the same person is incomplete in one system, spelled differently in another, and stored again in a third. A sales system and a service system can both be wrong. Large volume makes the problem worse, because a decision maker still needs one row now.
+
+What the product claims to give you: one trusted customer, a screen a business user can open, file import that a non-technical user can start, and the cloud checks the vendor lists (ISO, SOC 2, SOC 3, Cloud Security Alliance, Privacy Shield, GDPR, and HIPAA). You do not configure those checks in this course. You only need to know they are named as product claims.
+
+The course also says the setup is meant to be days of configuration, not months of building every form. That speed comes from the two forms that already exist.
+
+What you get on day one, after an admin sets Customer 360 up **once**:
 
 | | Customer 360 | Multidomain MDM |
 |---|---|---|
-| What the product loads once, when an admin first sets the application up | Person and Organization, with their fields, match model, pages, search, and reports | Nothing. You draw every form |
-| What this company added later | Claim, Policy, and Commercial Client. They are live. You did not draw them | Still nothing, because the tile is locked |
-| Your login | You see those five forms every time you open the shop. The product does not create them again | Locked. Do not enable it |
+| Forms | Person and Organization are loaded for you | None. You draw every form |
+| Match model | A published baseline for those forms | None |
+| Pages and search | Yes | No |
+| Reports | Yes | No |
+| Workshop | Business 360 Console | The same console |
+| Shop | Customer 360 | Multidomain MDM |
 
-Person and Organization are not drawn by you, and they are not created again each time you open Customer 360. An admin sets the Customer 360 application up **once**. Informatica then loads those two forms into the org. After that, every user who opens the shop sees the same forms.
+The setup is once per org. Opening the shop tomorrow does not create Person again.
 
-Your Workflow Inbox list is Claim, Commercial Client, Organization, Person, and Policy. The first, second, and last of those five are not part of the day-one pair. Someone in this company added them to the live Customer 360 application before you started `Test_Pract`. Leave all five alone. Do not open one and click Save.
+```mermaid
+flowchart TB
+  sources[Oracle, Salesforce, files, workflows]
+  workshop[Business 360 Console]
+  dq[Data Quality]
+  di[Data Integration]
+  mm[Match and merge]
+  shop[Customer 360 shop]
+  sources --> workshop
+  workshop --> dq
+  workshop --> di
+  workshop --> mm
+  mm --> shop
+```
 
-Your Patient, Provider, and Location forms are the Multidomain style of work, done inside the workshop, without opening the locked shop. You drew those. They are not in the Workflow Inbox list. That is the proof. You can keep designing them in `Test_Pract`. You cannot open a clerk screen for them unless you attach them to live Customer 360. Do not attach them.
+Roles:
 
-## Who is allowed to do what
-
-A **user** is one IDMC login. A **role** is the set of buttons that login may press.
-
-| Role | May do | May not do |
+| Role | Can | Cannot |
 |---|---|---|
-| Administrator | Users, roles, agent, connections, licenses | Draw the match rule |
-| Developer, in Business 360 Console | Forms, rules, ranks, jobs, the tree shape | Approve a clerk's edit |
-| Customer 360 Analyst | Create or edit a record in the shop | The edit can wait for a manager |
-| Customer 360 Manager | Approve, or edit with no approval | Not the workshop canvas |
-| Customer 360 Data Steward | Records, jobs, and approvals | Not a license change |
-| MDM Business User | Look only | Cannot save a record |
+| Customer 360 Analyst | Create and edit a record | Skip the manager when a review is required |
+| Customer 360 Manager | Approve, or edit with no approval | Draw the match rule |
+| Customer 360 Data Steward | Records, jobs, and approvals | Change the license |
+| MDM Business User | Look | Save |
+| Designer, in the console | Forms, rules, jobs | Approve a clerk's edit |
+| Administrator | Users, agent, connections, licenses | Is not the form canvas |
 
-A ticket that says "I cannot see New" is often a role. A ticket that says "these two Avas did not merge" is a match rule. Do not restart the agent for a rule, and do not change the rule because the agent is down.
+A workflow is the queue that holds a change until the right role approves it. Until then, it is not the trusted master.
 
-## The data model is the whole design
+## Module 2. The data model
 
-A **data model** is not one screen. It is all of these together:
+The data model is the whole design, not one screen: forms, fields, picklists, relationships, match, survivorship, and data-quality rules.
 
-1. The forms, called business entities.
-2. The fields on those forms.
-3. The small lists, called reference data. Example: Female, Male.
-4. The lines between forms, called relationships.
-5. The tree shape, called a hierarchy model.
-6. The match rules.
-7. The source ranking, called survivorship.
-8. The clean-up rules, called data quality.
+Before you draw, the course says to name the source systems, the fields they send, and the lists you need, such as country, gender, and salutation.
 
-Person is one form. Patient is one form. Neither one is the whole model.
+A **business entity** is one form. Person and Organization are predefined. A custom form is one you draw. The course later draws Family SJD. A car company might also need supplier or product. Those are examples of forms, not buttons you click.
 
-## A business entity is one form
+Open Person or Organization from **Explore → Customer360**. The canvas lists the fields. Organization already has Name, address, phone, email, and many more. Person is the same idea.
 
-A business entity is one thing the company cares about, plus the fields the source systems will send.
+### Two names on one field
 
-Person is a form the product shipped. Patient is a form you drew in `Test_Pract`. Both are business entities. Person has live rows. Patient does not, unless you later load the sample file and the import screen really says Patient.
-
-**Predefined** means the product shipped it. **Custom** means you drew it.
-
-When you created Patient, the dialog asked for a **subscribed record type**. You chose Customer B2C. That means "this custom form is a kind of person." Provider was a health professional. Location was a custom domain. You cannot change that type after the first record exists. You still do not add a record in the shop.
-
-A car company might also have supplier, factory, and product. Each of those would be another business entity. You do not add those here.
-
-## One field, two names
-
-Each box on the form has two names.
-
-| Name | Who reads it | Example |
+| Name | Who reads it | Course example |
 |---|---|---|
-| Display name | A person on the screen | Birth Date |
-| Internal id | A job, a file map, or an API | `birth_date` |
+| Display name | A person | Number of Trips |
+| Internal id | A job or an API | `X_number_of_trips` |
 
-The value is a third thing. For Ava it is `1984-03-12`. The two names are the label and the code. The date is the data.
+The value is separate. For the loyalty rule, the value is `1` or `2`. You can change the display name. If you change the internal id after a job uses it, the job looks for a code that is gone.
 
-Same idea as a phone contact. The screen says **Ava**. The phone stores the number. You can change the screen label. If you change the internal id after a job exists, the job looks for a code that is no longer there.
+Organization's own internal id is `c360.organization`. Person's is `c360.person`. The API uses those codes, not the words on the screen.
 
-On your Patient form you typed `birth_date` in both boxes. That is fine. They are still two settings.
+### What you can add
 
-If the canvas says **Invalid** and **Enter a value**, the display name box is empty. Type the name and save. Do not restart the agent.
+| Kind | What it is | Course example |
+|---|---|---|
+| Smart field | A ready-made box, such as address, email, or phone | Already on Person |
+| Basic field | Text, number, date, yes/no | Passport Number, Number of Trips |
+| Picklist | A list from reference data | Loyalty Status uses LoyaltyAccountType |
+| Field group | Many child rows under one person | Trip Details. You can nest groups up to six levels |
 
-## A field group is a repeating child
+You cannot add or delete the inner fields of a smart field. You cannot disable a field that the default search layout still uses. You cannot put a smart field in the deepest nested group.
 
-A normal field holds one value. Ava has one birth date.
+Search flags on a field:
 
-A **field group** holds many rows under one person. The course adds Trip Details under Person: many trips, each with its own date. You do not add that group to Person, and you do not add it to Patient. Patient stays flat: one phone, one address.
-
-A **smart field** is a ready-made box with rules already attached. The course uses these to go faster on Person. Do not add one to Person in this org.
-
-## Search flags on a field
-
-On a field you can turn on:
-
-| Flag | What it does |
+| Flag | Effect |
 |---|---|
-| Searchable | The word can be found by search |
-| Facetable | The clerk can filter by it, such as gender |
+| Searchable | The word can be found |
+| Auto Suggest | Ideas appear as someone types |
+| Facetable | The field becomes a filter on the results |
 | Reportable | A chart can count it |
 
-You already turned Searchable on for Patient `first_name`, `birth_date`, and `mrn`. Leave Facetable and Reportable off. A green bar that says a reindex job started is normal. There are no rows, so the index is empty. Do not cancel that job.
+### Data quality
 
-Search does not read every row at the moment you type. It reads a copy called the **index**. The copy can be late. A load can succeed and search can still say zero for a short time. Do not import the file again.
+A rule cleans or checks a value. It does not decide that two people are the same person.
 
-## Reference data is a list, not a person
-
-Reference data is a small allowed list: gender, country, salutation. The course also calls it a picklist.
-
-If the file says `F` and the list only allows `Female`, the row fails. That is not a duplicate person.
-
-Your Reference 360 screen has no **New** button. The lists you can see, such as Account Status, are shared. Do not open them. Do not edit them. Patient gender can stay a plain text box.
-
-## A source system is a name card
-
-A source system is the outside application that sends rows. The course examples are Salesforce and Workday. Yours are `EPIC_NORTH`, `EPIC_SOUTH`, and `CRED`.
-
-The card stores the name of that application. It does not store Ava. You create the card once. You do not type patients into the card.
-
-When a load runs, each row is stamped with that name plus the hospital's own key.
-
-| What | Ava at North | Ava at South |
+| Kind | What it uses | Course example |
 |---|---|---|
-| Source system stamp | `EPIC_NORTH` | `EPIC_SOUTH` |
-| Source key | `N1001` | `S2001` |
-| Birth date | `1984-03-12` | `1984-03-12` |
-| Phone | `2015550101` | `2015550101` |
+| Basic | A simple function | Minimum value, minimum length, or concatenate |
+| Advanced | A Cloud Data Quality rule | The course names DUNS and SSN checks |
+| DaaS | An outside service | Address, email, or phone only. The license sits in Global Settings |
 
-`S2001` is not a spelling mistake of `N1001`. They are two keys from two hospitals. After a merge, both keys still exist, and both point at one master. The master's own id is the **business id**. You never type it. The product creates it.
+Full Name on Person is already a concatenate of first and last. That is why typing Robert and Davis fills Robert Davis.
 
-The MRN `MRN1001` is a clue on the form. It is not the source key, and it is not the business id.
+If a check fails, you can lower the **trust score** of that field. The value can stay, but the product trusts it less. Severity can be an error, which blocks the value, or information, which warns.
 
-## Data quality cleans a value
+### Survivorship
 
-Data quality runs on a field. It does not decide that two people are the same.
+Match finds the pair. Merge makes one master and keeps every source row under it. Survivorship then picks the winning value when the sources disagree.
 
-| Kind | What it is | Example |
-|---|---|---|
-| Basic rule | A simple check you write on the field | Birth date must not be empty |
-| Advanced rule | A Cloud Data Quality rule | Standardize a phone |
-| DaaS rule | A check against an outside service | Check an address |
-| Validation that lowers trust | The value is kept, but it is trusted less | A phone with letters |
-
-The course adds a rule on a trip field of Person. Do not. If you add a basic rule, add it on Patient only, and only in the sample project at the bottom.
-
-Cleanse is not merge. Removing spaces from a phone does not make North Ava and South Ava one person.
-
-## Match, then merge, then survivorship
-
-These are three different steps. People mix them up. Do not.
-
-**Match** asks: are these the same real person? North Ava and South Ava should be a pair, because the last name is Shah and the birth date is the same, even though the first name is `Ava` versus `Ava S`. Leo is not in that pair.
-
-**Merge** makes one master and keeps both source rows underneath it. You do not delete `N1001` or `S2001`.
-
-**Survivorship** runs after that. It does not decide who is the same person. It picks one value when the sources disagree. Ava's phones are the same number, so there is nothing to pick. Noah's phones differ. If `EPIC_NORTH` is rank 1, the master phone is `2015550102`. The South number `9735550199` stays on the South source row. A wrong phone is a rank problem. Do not reload the file with a new key to fix it.
-
-You can rank one field differently from the rest of the form. The course calls the two choices **override field configuration** and **retain field configuration**. Override forces every field to use the form's rank. Retain leaves a field alone if that field already has its own rank.
-
-A **decay** rule means an old value loses trust as time passes. You do not need one for Ava.
-
-A **match model** is the saved set of rules. For a predefined form, the course copies the model that shipped with Person. For your custom Patient, you create the model yourself.
-
-One declarative rule is enough for the sample:
-
-- `last_name` exact
-- `birth_date` exact
-- `first_name` fuzzy
-
-Do not mark phone as a must-match field. The phones are different on purpose.
-
-Rules can be ordered. A later rule can be a fallback. The course also has Directed AI rules, which score pairs without you writing every comparison. You do not turn those on.
-
-Publish the match model **before** the first real load. Rows already in the store are not matched by a model you publish afterwards. A published model cannot be put back to draft, and it cannot be deleted. Your Patient has no rows yet, so publishing the Patient model merges nobody. Never publish a change on the Person model.
-
-Only one match-and-merge job may run for one business entity at a time.
-
-**Machine learning match** is a later course module. You label pairs, the model learns, and you read accuracy, precision, and recall. Training wants on the order of 1000 records and uses whatever is already in the store. That store is live customer data. Do not start training.
-
-## How a row gets in, and how it gets out
-
-| Word | Meaning |
-|---|---|
-| Ingress | Rows coming in |
-| Egress | The master going out to another system |
-| File import | A person uploads a CSV in the shop, or a job does it |
-| Create | A clerk types one record |
-| Generate search index | Rebuild the copy that search reads |
-| Match and merge | Run the match model, then merge, then survivorship |
-| Generate merge tasks | Do not merge. Make a queue a person must confirm |
-
-A clerk creates a record with **New**, picks Person or Organization, and types the name. An analyst's save can sit in the **Workflow Inbox** until a manager approves. A workflow is that queue. It is not a Data Integration taskflow.
-
-File import reads a CSV, guesses which column maps to which field, and shows a confidence mark on each guess. You still check the mapping. You still set the source system. You still map the source key. If you import the same key again, the product updates that source row. A new key creates another source row.
-
-**Match and export** is different. You do not load the file. You compare a CSV to the masters and download the pairs. The course uses this so a company can see who they already know before a campaign. Do not run it against Person.
-
-## Relationships and hierarchies
-
-These are not match, and they are not each other.
-
-**Relationship.** A named line between two forms, or from a form back to itself. Organization already has Employs, Contact, and Subsidiary. A line from Person back to Person can mean spouse. Your line is Patient treated by Provider. Ava is a patient of Dr Kim. Do not merge the patient and the doctor. The line is not a column on Ava's form.
-
-You draw the line in the workshop. A clerk later attaches two real records to that line in the shop. You will not do that second step. The shop is live.
-
-**Hierarchy model.** The allowed tree, drawn in the workshop. One form is the top. Other forms hang under it. The course picture is Organization on top and Person underneath. Your picture is the health system on top and the two hospitals underneath. Hackensack and Jersey City are not duplicate hospitals. They are two buildings.
-
-**Hierarchy instance.** One real tree of records, built in the shop: **New → Hierarchy**, pick the model, add the first nodes, add the children. It starts as a draft and can go through approval. Do not build one. The only shop you can open is live Customer 360.
-
-A `parent_code` column in a file is only the file's claim. It becomes a tree only after the instance is built.
-
-## Charts
-
-The Customer 360 home page can hold up to six dashboards. A **widget** is the box. A **report** is the table behind the chart. The product ships some reports, such as a count of valid records by business entity. Do not add a widget. The home page is shared.
-
-## REST, enough to read a ticket
-
-A developer can do the same work by API. Each call needs a session id. The session ends after 30 minutes with no use. The format is usually JSON.
-
-| API | What a ticket means |
-|---|---|
-| Search | Find rows in one form, or across forms |
-| Business entity record | Create a master, read it by business id, or update it |
-| Source record | Read one source row by form, source system, and source key |
-| Relationship | Create or change a line between two records |
-| Merge and unmerge | The same pair work as the screen |
-| Job | Start or read a job |
-
-The URL uses the internal id, such as `c360.person` in the class, not the words on the screen. Do not call these APIs against your org. A create call writes a live master.
-
-## How you read a ticket
-
-1. Did the job start? If not, the agent, the connection, or the schedule is the problem. The duplicates you see are old.
-2. Did the rows land? A success count of zero is the file, the mapping, or the source system. It is not the match rule.
-3. If match has not run, two Avas is normal.
-4. If match ran and they are still two, compare the birth date and the name. An empty date does not match another empty date.
-5. One person, wrong phone. Open both source rows and read the rank. Do not load a new key.
-6. The log says the rows exist and search says no. The index is late, or you are in the wrong app. Patient is not on the Customer 360 door.
-
-## The sample project
-
-Project: `Test_Pract`. Org: the one with Business 360. Do not create another project. Do not open Customer 360 to save anything.
-
-You already created the source systems, the three forms, the two Patient pages, and Patient Search. Do not create them again.
-
-Do these four saves. Before every Save or Run, read the name. If it says Person, Organization, Policy, Claim, Commercial Client, or the Customer 360 application, click Cancel.
-
-**1. Rank the phone.** Open Patient. Survivorship. Select `phone`. Rank 1 `EPIC_NORTH`. Rank 2 `EPIC_SOUTH`. Apply. Save. The header must still say Patient.
-
-**2. Match rule.** Match tab. New model `mm_patient_person`. Last name exact, birth date exact, first name fuzzy. Do not match on phone. Save. If Publish is a separate button, publish only while the screen still says Patient.
-
-**3. The line.** New → Model → Relationship. Location `Test_Pract`. From Patient to Provider. Display name `Patient treated by Provider`. Internal id `rel_patient_treated_by_provider`. If the list offers Person, cancel.
-
-**4. The tree shape.** New → Model → Hierarchy. Location `Test_Pract`. Name `hh_practice_locations`. Top form Location. If a location can be the parent of a location, add that. Save the model. Do not build the instance.
-
-**5. Rows, only if the import list contains Patient.** Stay in Business 360 Console. New → File import. Do not use the File Import menu inside Customer 360. If Patient is not in the target list, cancel and stop. You cannot see the masters on a page in this org.
-
-If Patient is listed, load North first. Source system `EPIC_NORTH`. Map `source_pk` to the source primary key.
-
-```csv
-source_pk,first_name,last_name,birth_date,gender,phone,mrn
-N1001,Ava,Shah,1984-03-12,F,2015550101,MRN1001
-N1002,Noah,Patel,1979-11-02,M,2015550102,MRN1002
-N1003,Mia,Chen,1991-07-19,F,2015550103,MRN1003
+```mermaid
+flowchart LR
+  a[Two source rows] --> b[Match: same person?]
+  b --> c[Merge: one master, both keys kept]
+  c --> d[Survivorship: which value wins]
 ```
 
-Wait for success count 3. Then load South. Source system must be `EPIC_SOUTH`.
+You rank source systems. The course rank for Trip Details is:
 
-```csv
-source_pk,first_name,last_name,birth_date,gender,phone,mrn
-S2001,Ava S,Shah,1984-03-12,F,2015550101,MRN1001
-S2002,Noah,Patel,1979-11-02,M,9735550199,MRN1002
-S2003,Leo,Nguyen,1988-01-30,M,7325550144,MRN3003
+| Rank | Source system |
+|---|---|
+| 1 | Informatica Customer 360 |
+| 2 | Human Resources |
+| 3 | Steward_Source |
+
+**Decay** means an old value slowly loses trust. The course sets one clock per source. The graph is only a picture of that loss. The color does not matter.
+
+| Source system | Rank | Max trust | Min trust | Clock | Pattern | What it means |
+|---|---|---|---|---|---|---|
+| Informatica Customer 360 | 1 | 0.9 | 0 | 10 days | Linear | If this source is not updated for 10 days, trust falls from 0.9 to 0 |
+| Human Resources | 2 | 0.8 | 0.3 | 1 year | Linear | Trust falls more slowly, and it never falls below 0.3 |
+| Steward_Source | 3 | 0.7 | 0.1 | 10 months | Linear | Lowest rank, and trust can fall almost to zero |
+
+```mermaid
+flowchart LR
+  day0[Day 0 trust 0.9] --> day10[Day 10 trust 0]
+  day0 -. Human Resources stays near 0.8 for a year .-> year1[After 1 year trust 0.3]
 ```
 
-Success count 3 again. Six source rows. Not merged yet. That is correct.
+A higher rank wins only while its trust is still higher. The course points this out on the passport rule: if Informatica Customer 360 sends an empty passport, the lower-ranked Human Resources value can win. That is why a validation rule then lowers trust. Validation runs after survivorship.
 
-Run Match and merge only if the job has a business-entity field and you set it to Patient before Run. If there is no entity field, do not run it. You still will not see four masters on a page. The job count is the proof. Do not search in Customer 360.
+If you set the rank on the whole form, you choose:
 
-What that load means, if it is allowed to finish:
+- **Override field configuration.** Every field uses this rank.
+- **Retain field configuration.** Only fields that do not already have their own rank.
 
-| Person | North key | South key | After match |
-|---|---|---|---|
-| Ava Shah | `N1001` | `S2001` | One master. The phones already match. |
-| Noah Patel | `N1002` | `S2002` | One master. Phone `2015550102` if North is rank 1. |
-| Mia Chen | `N1003` | none | Stays one master. |
-| Leo Nguyen | none | `S2003` | Stays one master. |
+A field group can **survive as a block**, meaning its child fields stay together. Clear that if you need one child to follow a different rule.
 
-Four masters. Six source rows. Two of those masters have two source keys each.
+### Match model
 
-## What you do not practice here
+A match model holds the rules, a population, and how many candidates to compare. For a predefined form, the course starts from a **copy** of the baseline. For a custom form, you would start from scratch.
 
-| Idea | Why it stays on paper |
+A directed AI rule is either:
+
+- **Exact.** The values must be the same.
+- **Fuzzy.** Small spelling differences still count.
+
+**Automated** merge joins the pair by itself when the score is high enough. **Manual** merge only proposes the pair. A person must approve it. Threshold rules run after the ranked rules.
+
+The course warning: publish the match model **before** the first load. Rows already in the store are not matched by a model you publish later. A published model cannot be deleted and cannot go back to draft.
+
+### Lab 2-1. Add Trip Details to Person
+
+About 30 minutes. Shared classroom: other students have folders. Touch only yours.
+
+1. Business 360 Console → Explore → project **Customer360_Developer**.
+2. New Folder. Name `TaraStudent01_Customer360` if you are Tara, student 01. Save. The folder was created successfully.
+3. Go back to **All Projects**. Open the predefined folder **Customer360**, not your new folder.
+4. Open the **Person** business entity.
+5. Double-click **Field Group**. Display name `TripDetails_Tara`. If that name exists, use `TripDetails_Tara01`. Leave the generated internal id. Status Enabled.
+6. Open the group and add three fields:
+
+| Display name | Type | Extra |
+|---|---|---|
+| Number of Trips | Integer | Searchable |
+| Loyalty Status | Picklist | Reference data **LoyaltyAccountType**, then Searchable |
+| Passport Number | Text | Searchable |
+
+7. Save. The toast says the business entity was saved. The canvas says Valid.
+
+```mermaid
+flowchart TB
+  person[Person]
+  trip[TripDetails_Tara]
+  n[Number of Trips]
+  l[Loyalty Status]
+  p[Passport Number]
+  person --> trip
+  trip --> n
+  trip --> l
+  trip --> p
+```
+
+### Lab 2-2. A rule, a rank, and a passport check
+
+**Minimum trips.** On your Number of Trips field, Data Quality → Basic → plus.
+
+| Box | Value |
 |---|---|
-| Purge | Deletes live Person and Organization rows |
-| Edit Person, its match model, or its rank | Live form |
-| Add Patient to Customer 360 | Changes the live shop |
-| Enable Multidomain MDM | Can start a bill |
-| Hierarchy instance, workflow inbox, a new dashboard | Those screens are the live shop |
-| A new Reference 360 list | No New button, and the lists are shared |
-| REST create or update | Writes a master |
-| Machine-learning training | Uses the live store |
+| Name | MinNoOfTrips |
+| Function | Minimum Value |
+| Value | 2 |
+| Error severity | Error |
+| Message | To be eligible for the loyalty rewards, a user must have completed at least two trips. |
+| Downgrade trust score | 100 percent, on Number of Trips |
+
+Test with input `1`. The error appears. Save the rule, then save Person.
+
+Prove it in the shop, then throw the row away:
+
+1. Customer 360 → New → Record → Person → Create.
+2. First name John, last name Smith. The tick fills Full Name `John Smith`.
+3. Add a Trip Details row. Number of Trips `1`. The loyalty error shows.
+4. Change it to `2`. The error goes away.
+5. Close and **Discard**. Do not Submit. The course does not keep John Smith.
+
+**Rank and decay.** On Person → Survivorship, tick only your Trip Details group. The three source systems already exist. Add them in this order: Informatica Customer 360, then Human Resources, then Steward_Source. Apply. Add one Decay rule and enter the three clocks in the table above. Select all three, look at the graph, click OK, Apply, then Save Person.
+
+**Passport length.** On Passport Number, basic rule `Min_Len_Checker`, function Minimum Length, value `7`. Severity Information. Message: `Invalid! Passport Number cannot be less than 7 characters.` Downgrade trust score 90 percent. Test `BPQ123` (fails) and `BPQ1234567` (passes). Save.
+
+Prove it with a discarded person: Sasha Josh, Number of Trips `4`, Loyalty Status Bronze, Passport `AY1234`. The information warning appears. Close and Discard.
+
+### Lab 2-3. Your own match model
+
+1. Person → Match.
+2. Find **Baseline Match Model for person Deduplication**. Copy it. Do not copy another student's model.
+3. Name `TaraStudent01_C360_Ruleset`. The copy is Draft.
+4. Directed AI Match Rules → Edit. Delete all four baseline rules. They were: similar name plus identifier, similar name and address plus birth date, similar name plus email, and similar name plus phone.
+
+Rule 1, automated, score 90 to 100:
+
+| Role | Field | Compare |
+|---|---|---|
+| Fuzzy, required | Full Name | Similar |
+| Exact | Email electronic address | Identical |
+| Exact | Postal code | Identical |
+| Exact | Birth date | Identical |
+| Fuzzy, optional | Address line 1 | Similar |
+| Fuzzy, optional | Address line 2 | Similar |
+
+Merge strategy Automated. Match criterion Person_Name. Match level Typical. Do not turn on segment matching or null matching.
+
+Rule 2, manual, score 70 to 100: Full Name fuzzy, Address line 1 optional. No exact fields. This rule runs only when rule 1 does not claim the pair.
+
+Save. Publish. Confirm. Status becomes Published. Refresh if it still says Draft. You cannot delete it after this.
+
+## Module 3. Put people in the shop
+
+### How search words work
+
+| You type | You get |
+|---|---|
+| John Smith | John, or Smith, or a close spelling |
+| "John Smith" | That exact phrase |
+| John* | Starts with John |
+| Jo*n | Starts with Jo and ends with n |
+| * | Every record of the chosen form |
+| -John* | Does not start with John |
+| Joan~ | Up to two characters different |
+| Hans && Williams | Both words in the same record |
+
+Stopwords such as the, a, an, of, and with are ignored.
+
+Filtered search is **Search → New Filtered Search**. You pick the form, add fields, and can save the filter. You can also search by business id. The business id is the long id the product creates. You do not type it when you create the person.
+
+### What a save means
+
+Status is Valid, or Validation Errors. Messages can be warning, information, error, or other. If the page says Validation Errors and you see none, a hidden field you cannot see is the cause.
+
+An edit of a master writes a **patch** for the source system that the screen uses. Deleting a value on the master does not delete it from the source row. A record with a pending task cannot be edited until that task ends.
+
+### Create, in general
+
+The concept pages use Anthony Lomax as the person and CITIGROUP as the organization. The lab does not keep those two. The lab uses the people below. Remember both, and do not mix them.
+
+### Lab 3-1. Robert, Trevor, and Melissa
+
+About 20 minutes. Open Customer 360.
+
+**Robert Davis**
+
+1. New → Record → Person → Create.
+2. First name Robert, last name Davis. Click away. Full Name becomes Robert Davis.
+3. Prefix Mr. Tick to save that section.
+4. Plus on Address:
+
+| Field | Value |
+|---|---|
+| Default | ticked |
+| Address type | Billing |
+| Usage | Business |
+| Status | Active |
+| Line 1 | Citrus Heights, 6123 Sunrise Blvd |
+| Country | United States |
+| State | California |
+| City | San Francisco |
+| Postal code | 95610 |
+
+5. Tick. Plus on Email. Address `Robert.davis@crm.com`. Tick.
+6. Submit. Close.
+
+**Trevor Global Solutions**
+
+1. New → Record → Organization → Create.
+2. Name Trevor Global Solutions. Employees 2000. Country of incorporation United States. Tick.
+3. Address: default ticked, Billing, Business, Active, line 1 `Theodore Lowe, 859 Sit Road, New York – 39531`, country United States. Tick.
+4. Submit. Close.
+
+**Melissa Davis, then the spouse line**
+
+1. New Person. Melissa Davis. Prefix Mrs. Submit. Close.
+2. Search. Turn off Organization. Choose Person. Search Robert. Open Robert Davis.
+3. Related Records → plus. Relationship type **Spouse**. Direction Robert Davis toward the related record. Next.
+4. Search Melissa. Add Melissa Davis. Tick. Submit.
+
+Robert now has a spouse. That line is not a match and not a merge. They stay two people.
+
+```mermaid
+flowchart LR
+  robert[Robert Davis]
+  melissa[Melissa Davis]
+  trevor[Trevor Global Solutions]
+  robert -->|Spouse| melissa
+  trevor -->|can employ a person| robert
+```
+
+Person already has these relationship names: Child, Parent, Sibling, Guardian, Spouse, Employee. Organization has Employs, Contact, and Subsidiary. A relationship keeps both records. A match would try to say two rows are the same record.
+
+### Lab 3-2. Import the class files
+
+About 20 minutes. A CSV can be up to 20 MB. It can hold records, relationships, or a hierarchy. Your role must allow import.
+
+Mapping confidence:
+
+| Mark | What you do |
+|---|---|
+| High | Keep it if the field is right |
+| Medium or low | Remove it and drag the right column if you disagree |
+
+If you map one field inside a group, map every required field in that group. Hierarchy files are mapped by hand.
+
+**People**
+
+1. File Import → Start → Browse → `C:\\C360 Dev Data Files\\Person_Data.csv`.
+2. Next. Plus next to Target Business Entities. Choose **Person**.
+3. Check the map. The course shows `sourcePKey` 493875 on Source Primary Key, and `firstName` Abby on First Name. `lastName` Ackins is also mapped. Leave Business ID empty. The product creates it.
+4. Next. Save the mapping as **Person_File_Import**.
+5. Import. My Jobs. Refresh. Open the job. Wait until Transform, Load, Enrichment, Index for Search, and Generate Tokens finish. About 1 to 2 minutes.
+6. Search Person for `*`. The course figure shows 25 of 102. Your count can differ. You should see Robert Davis, Melissa Davis, and Abby Ackins.
+
+**Organizations**
+
+Repeat with `Organization-Import.csv` and target **Organization**. The first preview row is IBM, 4328 employees, company type Chartered. After the job, search Organization for IBM and for PWC. Both should be there. Log out.
+
+The source primary key is the file's own key. Load the same key again and that source row is updated. A new key creates another source row.
+
+## Module 4. Jobs, events, and a file you do not keep
+
+Jobs you can define in the console:
+
+| Job | What it does |
+|---|---|
+| Ingress | Rows come in |
+| Egress | The master goes out |
+| Generate search indexes or match keys | Rebuilds the copy that search uses |
+| Match and merge | Runs the model, then merges |
+| Match only | Finds pairs and does not merge |
+| Generate merge tasks | Makes a review queue. Does not merge |
+| Recover a failed job | Starts a failed job again |
+| Publish business events | Sends the events the workflow needs |
+
+Run match after the loads are finished. Do not run it after every small load, or the same people are matched again. Only one match-and-merge job may run for one form at a time.
+
+A business event is the trigger. A person creates, updates, deletes, merges, or unmerges. Or the system finds pairs that need review. The event starts a workflow. The course uses **MDM One Step Approval** and the approver **Customer 360 Manager**.
+
+Manual merge keeps the source rows and points them at the new master. If review is on, the old masters stay until a person approves.
+
+**Match and export** compares a CSV to the masters and downloads a file. It does not store the CSV. The model must have declarative rules, not machine-learning rules only. The CSV must be under 20 MB. The preview is only the first rows, so a real match can be missing from the preview and still be in the download. Roles: Administrator or Customer 360 Data Steward.
+
+### Lab 4-1. Match, then a manager approves
+
+About 30 minutes. The rules from lab 2-3 must be published.
+
+Rule 1 is strict, so the course expects **zero** automatic merges. That is a successful lesson, not a broken job. Names such as Bess, Betsy, and Bessie, or a search for `Liz*`, are the pairs a person would review.
+
+1. Customer 360. Person. Search `*`. Sort by first name. Look at those similar names. Do not merge them by hand yet.
+2. Business 360 Console → New → Jobs → Match and Merge → Create.
+3. Name `Match_Person_Records_Tara`. Put it in your student folder.
+4. Process `MDMMatchMerge`. Process type Match and Merge. Business entity Person. Model `TaraStudent01_C360_Ruleset`. Version Latest.
+5. Save. Click **Run once**. A second click starts a second job. That second job can report zero pairs and then the review tasks never appear.
+6. My Jobs until Success.
+7. Open the job. Match tab. Record pairs for automatic merge: **0**.
+
+Then the review path:
+
+1. Business Events → Add Event → System-Generated Event.
+2. Name `Manual_PersonMerge_Event_Tara`.
+3. Scenario: asset Person, action **Resolve Potential Matches**. Next.
+4. Workflow **MDM One Step Approval**. Final review role **Customer 360 Manager**. Next.
+5. Title `Manual_Person_Merge_Tara`. Save.
+6. New → Jobs → Generate Merge Tasks → Create. Name `Manual_Person_Merge_Tara`, in your folder.
+7. Process stays `MDMGenerateMergeTasks`. Add asset Person from the Customer360 folder. Task limit in the figure is 25. Leave it.
+8. Save. Run once. Wait for Success. The course groups up to 25 pairs. The count can change with the data.
+
+Approve as the manager user, sample name `S01_NA_Manager`:
+
+1. Customer 360 → Workflow Inbox. Open Tasks shows those tasks.
+2. Open one. **Claim**, then **Approve**. Reject skips the merge. Release gives the task back. Send Back returns it to the start.
+3. The course's sample pair is written two ways on the page, Cathe Acebo and Cathie Acebo. Use the name on your own task.
+4. Open the person. Source Records should show one master, with the old source rows underneath. Log out.
+
+### Lab 4-2. Match the small file and download
+
+About 30 minutes. File `Person_Data_For_Match.csv`. It is not stored.
+
+1. File Import → Match and Export Data → Start.
+2. Browse to that file. Next.
+3. Business entity Person. Your match model, not another student's. Next.
+4. Smart mapping runs. The course shows source key `1` and full name Abby Ackins. Map anything still empty. Next.
+5. Fields to export: `sourcePKey` and `fullName` from the file, and Full Name from Person.
+6. Next. Preview can already say MATCHED. Export.
+7. Wait. The text says 5 to 7 minutes. One figure took about 9 minutes.
+8. Match tab, Overview. The sample counts are 110 total, 6 matched, 3 unmatched, 101 skipped, and 6 rows in the download. Your file can differ.
+9. Download. In the sheet, column A is Match Status, column K is the file name, column L is the master name.
+
+Matched sample rows include Abby Ackins, Abigail Ackison, Abigeal Ackland, Nabby Ackins, Ana Weder, and Anna Weder, each with score 100. Unmatched sample rows are Jonathen Smith, Jacob Green, and Carlos Rodriguez. The master side of an unmatched row is blank.
+
+## Module 5. Teach a model what a match looks like
+
+Read this. Do not start training. Training uses **all** the data in the store. In a company org, that is live customer data.
+
+An adaptive model predicts match or not-a-match after people label pairs. You start from a custom model, or from a copy. A hybrid model keeps the declarative rules. An ML-only model deletes them.
+
+Metrics:
+
+| Word | Meaning | Course example |
+|---|---|---|
+| Accuracy | Share of pairs judged correctly | 95 percent |
+| Precision | Of the pairs called a match, how many really are | 80 percent |
+| Recall | Of the real matches, how many the model found | 50 percent |
+
+The error-matrix picture in the course is about 60.6 percent true match, 30.3 percent true non-match, 6.1 percent false match, and 3 percent false miss.
+
+The course gives two size notes, and both are printed. One says a training file should be at least 10,000 rows, best between 50,000 and 100,000, and under 200,000. Another says the training action itself needs at least 1,000 rows and then uses the whole store. Do not "fix" that by loading data. Just remember both lines exist.
+
+Other rules: the role is Admin, Designer, or MDM Designer. The population on the model must be the population of the data. Train at least 20 batches for a strong model. Stop when accuracy, precision, and recall rise and then level off. One batch is 30 pairs you mark Match or Not a Match. **Need More Data** and **Not Sure** do not count toward the 30.
+
+The clicks, if you were in the classroom:
+
+1. Import the training CSV with Customer 360.
+2. Person → Match → open the model.
+3. Match Fields. Add any extra field. A field you add is marked Training. You cannot remove a field that a declarative rule or the candidate selection still uses.
+4. Start Training. When preparation ends, Start Labeling.
+5. Label, Finish Batch, Continue Labeling. Close pauses. Continue Labeling resumes.
+6. Finish Training, then Publish.
+
+Publishing still cannot be undone. If you change candidate selection and publish, only rows loaded **after** that publish use the new selection.
+
+## Module 6. A tree, then a chart
+
+### Model and instance
+
+```mermaid
+flowchart TB
+  org[Organization]
+  person[Person]
+  org -->|Organization to Organization| org
+  org -->|Organization to Person| person
+  person -->|Person to Person| person
+```
+
+The **hierarchy model** is the shape, drawn in the console. One form is the top. Every other form must connect to it, directly or through another form. A relationship can have an attribute. The course example is Status on Organization-to-Person, meaning the company still works with that person.
+
+The **hierarchy instance** is one real tree of records, built in the shop. The shape says an organization can contain a person. The instance says Tilly Jackson sits under Informatica Business Solutions.
+
+The teaching names John Smith under Informatica, and Jane Smith as John's spouse, are the concept pages. The lab uses the names in the steps below.
+
+You can add, remove, move, or delete records in a tree. Delete is permanent. A move can include the children. Import can also load relationship rows, the same way a file import loads people.
+
+### Lab 6-1. Informatica buys GreenBay
+
+About 20 minutes.
+
+In the console:
+
+1. New → Model → Hierarchy → Create.
+2. Display name `Orgs_Hierarchy_Tara`. Location: your student folder. Search on the model can stay Disabled. OK.
+3. Click the empty node. Choose **Organization**.
+4. Hover it, plus, choose **Person**. Leave the default parent relationship.
+5. On Organization, add a recursive relationship so an organization can contain an organization.
+6. On Person, add a recursive relationship so a person can relate to a person.
+7. The top node should show Organization to Person and Organization to Organization. The person node should show parent Organization to Person and child Person to Person.
+8. Save. The hierarchy is saved successfully.
+
+In the shop, log in again or press Ctrl+F5 so the new shape appears:
+
+1. New → Hierarchy → `Orgs_Hierarchy_Tara` → Create. If the list is empty, refresh. Do not pick another student's model.
+2. Name `Org_People_Hierarchy_Tara`. Create.
+3. Add First Level Nodes. Search Informatica. Add **Informatica Business Solutions Pvt Ltd**.
+4. Hover that company. Add a person. Search Tilly. Add **Tilly Jackson**.
+5. The same way, add Karen Jones, Mary Gaskill, and Susan Grimshaw. The course says any people are fine. These are the ones in the figure.
+6. On Informatica, add an organization. Search Greenbay. Add **GreenBay Technologies**.
+7. Under GreenBay, add person **Micah Bell**.
+8. Submit.
+
+Read it:
+
+```mermaid
+flowchart TB
+  infa[Informatica Business Solutions Pvt Ltd]
+  tilly[Tilly Jackson]
+  karen[Karen Jones]
+  mary[Mary Gaskill]
+  susan[Susan Grimshaw]
+  green[GreenBay Technologies]
+  micah[Micah Bell]
+  infa --> tilly
+  infa --> karen
+  infa --> mary
+  infa --> susan
+  infa --> green
+  green --> micah
+```
+
+1. Hierarchies. Open your tree.
+2. Informatica's children are GreenBay plus the four people. GreenBay's child is Micah. GreenBay's parent is Informatica.
+3. Open Informatica → Relationship Graph. Expand. Full screen.
+4. The dashed line from Mary Beth Gaskill to the company is **Organization to Person**.
+5. Hide on Canvas only hides a box in the picture. It does not delete the person.
+
+The same shape can be a management chain: vice president, director, manager, team. That is still one model and many instances.
+
+### Lab 6-2. Two charts, then delete them
+
+About 15 minutes. The concept pages say up to six dashboards. This lab's overview says you can add as many as you want. Remember the conflict. The clicks below are the lab.
+
+A widget is the box. A report is the table behind it. The widget shows when the report last ran and when it will run next. The first dashboard tab is the landing page. At least one widget is required before Home shows a chart.
+
+1. Customer 360 → Home → New Dashboard.
+2. Name `Customer_Details_Tara`. Layout **Grid 2 (4X2)**. Create.
+3. Add Report → **Customer Distribution by State** → Add.
+4. Add Report → **Number of Valid Records by Business Entity** → Add.
+5. Save. View can show Chart, Report, and Data Set.
+6. Home → Add Existing Dashboard → your dashboard → Add.
+7. The course then deletes it: the three dots → Delete → confirm.
+
+There is also a predefined monitoring dashboard for usage and job metrics. The numbered lab does not add that one.
+
+## Module 7. The same work as an API
+
+Read the calls. Do not send them to your company org. A create call writes a master.
+
+A session starts at login and dies after 30 minutes with no use. Later calls send that id in the header `IDS-SESSION-ID`. JSON is the default. Names are case-sensitive. Logout ends the session.
+
+Login, as the course prints it:
+
+| Version | Method and path |
+|---|---|
+| V3 | POST `https://dm-us.informaticacloud.com/saas/public/core/v3/login` |
+| V2 | POST `https://dm-us.informaticacloud.com/ma/api/v2/user/login` |
+
+Body fields are username and password. Keep `sessionId` and the base URL from the response. Do not store a real password in a note.
+
+| Family | What it does |
+|---|---|
+| Search | POST `.../search/public/api/v1/search` |
+| Master record | Create, read by business id, read by source key, update, delete |
+| Source record | Read or update one source row |
+| Relationship | Create, read, update, delete a line |
+| Merge | POST `.../entity-group/<businessEntity>`, up to 10 records |
+| Unmerge | POST `.../entity-group/<businessEntity>/<businessId>` |
+| Job | Start ingress, egress, or match, and read the job |
+
+`<businessEntity>` is the internal id, such as `c360.person`.
+
+Failure in the course table is HTTP 403 for every method. A create often returns 201. A read often returns 200. The same table says a PATCH can return 201. The lab text for the rename says to expect 200. Remember both lines. Do not treat a 200 on that rename as a mistake.
+
+### Lab 7-1. Postman, in this order
+
+About 20 minutes. Tara reads and updates data for Travel Infa. Install Postman, create your own Postman account, and import:
+
+- `Public API Copy.postman_collection`
+- `Preview Pod.postman_environment`
+
+Set the environment to Preview Pod. Then the calls, in order:
+
+1. **Login.** POST `{{Url}}/identity-service/api/v1/Login` with your classroom user. Expect 200 and a session id.
+2. **Search all people.** POST `{{publicURL}}/search/public/api/v1/search` with `entityType` `c360.person` and `search` `*`. One figure shows 101 hits. Yours can differ. Headers that stay on: `IDS-SESSION-ID` and `Content-Type`.
+3. **Search Robert.** Same call, `search` `Robert`. The figure shows 1 hit.
+4. **Filter.** Same URL, filter equals on gender, value Male. The figure shows 55 hits. You can also filter birth date, country, state, or city.
+5. **Create an organization.** POST `.../entity/c360.organization?sourceSystem=c360.default.system`. Name **Infa**. The sample body also has 10 employees, company type Government, incorporation date 2021-06-16, country India, a phone, and `test@infa.com`. Expect 201. Copy `businessId`. The figure's sample id looks like `MDM00000001I0I`. Yours will differ.
+6. In the shop, search Organization for Infa. If search is empty, the index job has not finished. The course says to ask the instructor, not to import the file again.
+7. **Rename.** PATCH the same organization URL with the business id. Body: operation replace, path `name`, value **Informatica**. Expect 200.
+8. Search Infa: nothing. Search Informatica: the renamed row. Source Records can still show the old source value Infa next to the new master name. Survivorship picked the new name. It did not erase the source row.
+9. Search Person for Robert again. Copy his business id.
+10. **Read the master.** GET `.../entity/c360.person/<businessId>?_showContentMeta=true`. In `_contentMeta`, copy `sourcePrimaryKey` for a field such as first name. You also see the trust rule, often Decay, and a trust score.
+11. **Read the source row.** GET `.../entity-xref/c360.person/c360.default.system/<sourcePrimaryKey>?_showContentMeta=true`.
+
+The collection also has folders for relationships, merge, and jobs. The numbered lab does not run those requests. You only need to know they exist.
+
+## Module 8. The workshop: a family form
+
+Travel Infa adds family trip packages. David adds a custom form. The course does not give every click. The shape is the whole custom-form path, and it is the last thing the course asks you to remember.
+
+1. Create a business entity named **Family SJD**.
+2. Add Family Name, Family ID, and Members of the Family.
+3. Mark the fields searchable.
+4. Create a relationship from Person to Family SJD named **Belongs to**.
+5. Create a view-and-edit page and a create page.
+6. Create a search layout.
+7. Add Family SJD to the Customer 360 application, so the shop can see it.
+8. Add one sample family record.
+
+Until step 7, the form exists only in the workshop. The shop does not list it. That is the same rule as any custom form.
+
+```mermaid
+flowchart LR
+  person[Person Robert Davis]
+  family[Family SJD]
+  person -->|Belongs to| family
+```
+
+## The whole course on one page
+
+| Step | Course object | What "done" looks like |
+|---|---|---|
+| Empty the classroom | Person and Organization data | Search `*` finds nothing. Forms remain |
+| Extend Person | TripDetails_Tara | Three fields, canvas Valid |
+| Check a value | MinNoOfTrips, Min_Len_Checker | 1 trip errors. A short passport warns. John and Sasha are discarded |
+| Pick a winner | Three source systems, decay | Rank 1 is Informatica Customer 360 |
+| Rules | TaraStudent01_C360_Ruleset | Published. Rule 1 auto, rule 2 manual |
+| Type records | Robert, Melissa, Trevor | Melissa is Robert's spouse |
+| Import | Person_Data.csv, Organization-Import.csv | Abby Ackins, IBM, and PWC can be searched |
+| Match | Match_Person_Records_Tara | Success, and 0 automatic pairs |
+| Review | 25 tasks, manager approves one | One master, source rows kept |
+| Compare a file | Person_Data_For_Match.csv | Download shows MATCHED and UNMATCHED |
+| Tree | Org_People_Hierarchy_Tara | Tilly under Informatica, Micah under GreenBay |
+| Charts | Customer_Details_Tara | Two reports, then the course deletes the dashboard |
+| API | Infa, then Informatica | 201, then the name on the master changes |
+| Custom form | Family SJD | Not in the shop until it is added to the application |
+
+## Words that get mixed up
+
+| People say | It actually is |
+|---|---|
+| The form is the data model | The form is one business entity. The model is all of the forms, rules, and lines |
+| Match and survivorship are the same | Match finds the pair. Survivorship picks the value |
+| The source system stores the person | It stores the name of the sending system. The person row is stored on the form, stamped with that name |
+| A hierarchy model is the tree of people | The model is the allowed shape. The instance is the real tree |
+| A relationship is a duplicate | Spouse, Employs, and Belongs to keep two records and draw a line |
+| Search reads the database at that second | Search reads an index. The index can be late |
+| Publish can be undone | A published match model stays published |
+| An API rename deletes the old name | The master shows the new name. The source row can still show the old one |
 
 ## Say it back
 
-1. Which app do you draw a form in, and which app does a clerk use to search a person?
-2. Why is Patient a business entity, but not the data model?
-3. What do match, merge, and survivorship each do to Ava and to Noah?
-4. What is the difference between a hierarchy model and a hierarchy instance?
-5. Why must the class purge lab never be run here?
+1. Why does the course purge Organization and Person before Robert Davis is typed, and why must you never do that in a company org?
+2. What does Trip Details hold, and which value fails MinNoOfTrips?
+3. Why is rule 1 allowed to merge by itself, while rule 2 only creates a task?
+4. After the match job, why is zero automatic pairs still a success?
+5. What is the difference between Robert's spouse Melissa and a match of two Robert rows?
+6. What is the difference between Orgs_Hierarchy_Tara and Org_People_Hierarchy_Tara?
+7. After the API renames Infa to Informatica, what can still show the word Infa?
+8. Why is Family SJD invisible in the shop until the last workshop step?
