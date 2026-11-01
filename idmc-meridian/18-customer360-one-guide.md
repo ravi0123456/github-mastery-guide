@@ -470,7 +470,7 @@ If you map one field inside a group, map every required field in that group. Hie
 
 **People**
 
-1. File Import → Start → Browse → `C:\\C360 Dev Data Files\\Person_Data.csv`.
+1. File Import → Start → Browse → `C:\C360 Dev Data Files\Person_Data.csv`.
 2. Next. Plus next to Target Business Entities. Choose **Person**.
 3. Check the map. The course shows `sourcePKey` 493875 on Source Primary Key, and `firstName` Abby on First Name. `lastName` Ackins is also mapped. Leave Business ID empty. The product creates it.
 4. Next. Save the mapping as **Person_File_Import**.
