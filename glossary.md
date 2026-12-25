@@ -60,6 +60,18 @@ Simple one-line definitions. Skim anytime something feels fuzzy.
 | **Compare branch** | The branch with your new commits in a PR. |
 | **Hotfix** | Urgent fix for a serious production problem. |
 | **Squash merge** | Merge method that combines PR commits into one commit on the base. |
+| **Webhook** | Automatic message GitHub sends to Jenkins when something changes in a repo. |
+| **Pipeline** | The list of steps a Jenkins job runs, written in Groovy. |
+| **Pipeline template** | Central pipeline script (for example in `pipeline-templates`) that many Jenkins jobs share. |
+| **Shared library** | Central repo of reusable Groovy functions (for example `jenkins-global-library`, folder `vars/`). |
+| **Division store** | Central config repo (`division-store`) that maps each app to its target environments. |
+| **Nexus** | Storage warehouse for built deployment packages, each with a build number. |
+| **Build number** | Number given to one built package, so the exact same package can be deployed later. |
+| **Secrets vault** | Secure locker that stores passwords, so they are never kept in Git. |
+| **Console Output** | Jenkins log of one build; shows stages, steps, and errors. |
+| **Separation of concerns** | Keeping different responsibilities in different places, so one change cannot break everything. |
+| **Blast radius** | How much damage one mistake can cause. |
+| **RACI** | Responsible, Accountable, Consulted, Informed: a way to show who owns what. |
 
 ---
 

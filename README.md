@@ -34,7 +34,8 @@ If you are an IDMC admin who wants to practice the product, start at [idmc-merid
 | 5 | [05-office-playbook.md](05-office-playbook.md) | Daily office checklist: branch, commit, PR, review, hotfix habits |
 | 6 | [06-idmc-cicd-picture.md](06-idmc-cicd-picture.md) | Our IDMC source control vs Jenkins CI/CD, org by org |
 | 7 | [07-idmc-dev-to-sit-practice.md](07-idmc-dev-to-sit-practice.md) | Safe first steps to deploy a few tagged assets from DEV to SIT |
-| 8 | [idmc-meridian/README.md](idmc-meridian/README.md) | Meridian story as hands-on IDMC and MDM SaaS practice, one session at a time |
+| 8 | [08-why-so-many-repos-and-who-owns-what.md](08-why-so-many-repos-and-who-owns-what.md) | Why there are many repos, whether each team has its own repo and `flo_*.yml`, how teams work at the same time, who owns what, and where to change things |
+| 9 | [idmc-meridian/README.md](idmc-meridian/README.md) | Meridian story as hands-on IDMC and MDM SaaS practice, one session at a time |
 | — | [glossary.md](glossary.md) | One-line definitions of every important term |
 
 ---
@@ -51,6 +52,7 @@ If you are an IDMC admin who wants to practice the product, start at [idmc-merid
 | **Office day** | 05 | 1–2 hours | Reusable playbook every workday |
 | **IDMC practice** | [idmc-meridian](idmc-meridian/README.md) sessions 0–14 | one sitting each | Understand IDMC and MDM by running jobs, not by reading only |
 | **IDMC admin** | 06 then 07, after meridian session 14 | 1–2 hours | See how our orgs deploy, then try one small DEV to SIT test |
+| **IDMC admin** | 08, after 06 and 07 | 30–45 min | Understand why there are many repos, who owns each one, and where to change things safely |
 
 ---
 
@@ -110,6 +112,7 @@ If you are an IDMC admin who wants to practice the product, start at [idmc-merid
 - Practice repo: https://github.com/ravi0123456/hello-world
 - IDMC picture: https://github.com/ravi0123456/github-mastery-guide/blob/main/06-idmc-cicd-picture.md
 - DEV to SIT practice: https://github.com/ravi0123456/github-mastery-guide/blob/main/07-idmc-dev-to-sit-practice.md
+- Why so many repos: https://github.com/ravi0123456/github-mastery-guide/blob/main/08-why-so-many-repos-and-who-owns-what.md
 - Meridian practice (start here for IDMC/MDM hands-on): https://github.com/ravi0123456/github-mastery-guide/blob/main/idmc-meridian/README.md
 
 ---
