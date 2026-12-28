@@ -15,6 +15,7 @@ This repository is your complete, self-paced path from **GitHub beginner** to **
 3. When a screen does not match the guide, take a screenshot and ask your assistant.
 4. Tick the progress checklist on this page as you finish each stage.
 5. Keep `glossary.md` open in another tab — it explains every new word in one line.
+6. **Reading tip:** on a computer, open each chapter on github.com so tables and diagrams show as formatted pages. On a phone, use the github.com page in your browser and turn the phone sideways for wide tables; plain-text (ASCII) diagrams read well on a small screen.
 
 You do **not** need to finish everything in one day. Steady practice beats rushing.
 
@@ -34,7 +35,7 @@ If you are an IDMC admin who wants to practice the product, start at [idmc-merid
 | 5 | [05-office-playbook.md](05-office-playbook.md) | Daily office checklist: branch, commit, PR, review, hotfix habits |
 | 6 | [06-idmc-cicd-picture.md](06-idmc-cicd-picture.md) | Our IDMC source control vs Jenkins CI/CD, org by org |
 | 7 | [07-idmc-dev-to-sit-practice.md](07-idmc-dev-to-sit-practice.md) | Safe first steps to deploy a few tagged assets from DEV to SIT |
-| 8 | [08-why-so-many-repos-and-who-owns-what.md](08-why-so-many-repos-and-who-owns-what.md) | Why there are many repos, whether each team has its own repo and `flo_*.yml`, how teams work at the same time, who owns what, and where to change things |
+| 8 | [08-why-so-many-repos-and-who-owns-what.md](08-why-so-many-repos-and-who-owns-what.md) | Toolbox, Rulebook, Work Order: why there are many repos, how a `flo_*.yml` change starts a deployment, the SIT to PROD flow, field split, ServiceNow patterns, who owns what |
 | 9 | [idmc-meridian/README.md](idmc-meridian/README.md) | Meridian story as hands-on IDMC and MDM SaaS practice, one session at a time |
 | — | [glossary.md](glossary.md) | One-line definitions of every important term |
 

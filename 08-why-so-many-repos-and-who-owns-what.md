@@ -1,20 +1,30 @@
-# Chapter 08: Why so many repositories, and who owns what
+# Chapter 08: Why so many repositories, how a deployment really runs, and who owns what
 
-This chapter answers a common question: *"Why are there so many repositories (app repos, config repos, Jenkins pipeline repos)? Does every team need its own repo and its own `flo_sit.yml` / `flo_master.yml`? How do all teams work at the same time without breaking each other? And where do I go when something needs to be changed?"*
+This chapter answers these questions in plain English:
+
+- Why are there so many repositories (app repos, config repos, shared-library repos)?
+- Does every team need its own repo and its own `flo_sit.yml` / `flo_master.yml`?
+- What actually starts a deployment, and what happens step by step from SIT to PROD?
+- How do many teams work at the same time without breaking each other?
+- Who owns what, and where do I go when something needs to be changed?
+- How could ServiceNow fit in, for deployments and for admin tasks?
 
 It is written for an Informatica IDMC admin who is new to Git and GitHub. Every new word is explained before it is used.
 
-> **Privacy note:** This guide is public, so all names here are made-up, generic examples (for example `EU-CLAIMS-WORKVIEW`). The real names at work look different, but the pattern is the same.
+> **Privacy note:** This guide is public, so all names here are made-up, generic examples, such as `enterprise-devops/jenkins-shared-library`, `data-division/division-config-store`, and `data-division/eu-workview-app`. The real names at work look different, but the pattern is the same.
+
+> **Updated version:** This chapter was revised after a read-only review of the real CI/CD repositories. It corrects two points from the first version: (1) a deployment is **not** started by a GitHub webhook straight into Jenkins; it is started by a **GitHub Actions workflow** that runs only when a `flo_*.yml` file changes. (2) IDMC export, import, and publish are done with Informatica's **`iics` command-line tool (CLI)**, which calls the IDMC REST API underneath.
 
 ---
 
 ## How to read this chapter
 
 1. Read it **top to bottom, one section at a time**. Each section answers one question.
-2. Read it on **github.com**: open this file in the repository, and GitHub shows it as a nicely formatted page with the diagrams drawn as pictures.
-3. Keep [glossary.md](glossary.md) open in another tab for any word you do not know.
-4. When you finish, do the 5 read-only exercises in **"Try it yourself"** on your office GitHub and Jenkins. They are safe: nothing is changed.
-5. If a screen at work looks different from this chapter, take a screenshot and ask your assistant.
+2. **On a computer:** open this file on github.com. GitHub shows it as a formatted page, and the Mermaid diagram is drawn as a picture.
+3. **On a phone:** open the same github.com page in your mobile browser and turn the phone sideways for tables. If a table is still hard to read, use the **ASCII flow** in section 7, which is plain text and does not need a picture. You can also download the file and open it in any Markdown reader.
+4. Keep [glossary.md](glossary.md) open in another tab for any word you do not know.
+5. Lines marked **"Not fully confirmed"** are points the review could not see directly. Treat them as likely, and check with DevOps before relying on them.
+6. When you finish, do the read-only exercises in **"Try it yourself"**. They are safe: nothing is changed.
 
 **Words you will see a lot:**
 
@@ -23,283 +33,421 @@ It is written for an Informatica IDMC admin who is new to Git and GitHub. Every 
 | **Repository (repo)** | One project folder stored in Git, together with its full change history. |
 | **Branch** | A named copy of the repo, such as `sit`, `uat`, or `master`. Each environment usually has its own branch. |
 | **Commit** | One saved change, with a short message saying what changed and why. |
-| **Pull Request (PR)** | A request: "Please review my change on this branch and merge it." Someone else checks it before it goes in. |
+| **Pull Request (PR)** | A request: "Please review my change and merge it." Someone else checks it before it goes in. |
+| **GitHub Actions** | GitHub's built-in automation. A workflow file in `.github/workflows/` runs automatically when something happens in the repo. |
 | **Jenkins** | The automation server (the "robot") that runs builds and deployments. |
-| **Jenkins job** | One saved automation in Jenkins, for example `EU-CLAIMS-WORKVIEW_sit`. |
 | **Pipeline** | The list of steps a Jenkins job runs, written in Groovy code. |
-| **Groovy** | The programming language Jenkins pipelines are written in. |
-| **YAML (`.yml`)** | A simple settings file. Think of it as a filled-in order form, not a program. |
+| **YAML (`.yml`)** | A simple settings file. Think of it as a filled-in form, not a program. |
 | **Nexus** | A storage warehouse where finished deployment packages (zip files) are kept, each with a build number. |
-| **Webhook** | An automatic message GitHub sends to Jenkins: "Something just changed in this repo." |
-| **Secrets vault** | A secure locker that stores passwords, so passwords never sit in GitHub files. |
+| **CLI** | Command-line interface: a tool you run by typing commands, instead of clicking in a screen. |
+| **AWX** | The web version of Ansible Tower. It runs Ansible playbooks (lists of automation steps) on servers, for example copying files to a Linux server. |
+| **Secrets vault** | A secure locker for passwords, so passwords never sit in GitHub files. Examples: Conjur (CyberArk), Azure Key Vault. |
 
 ---
 
-## 1. Why so many repositories?
+## 1. The 3-repo mental model: Toolbox, Rulebook, Work Order
 
-### The short answer
+The CI/CD setup uses three main kinds of repository. Each has one job.
 
-Each repository has **one job** and **one owner**. This idea is called **separation of concerns**: keep different responsibilities in different places, so a change in one place cannot accidentally break another.
-
-If everything were in one giant repository, every team could change the shared deployment logic or the production addresses, and one mistake could stop every team at once.
-
-### The restaurant analogy
-
-Imagine a restaurant chain with many kitchens.
-
-| Restaurant thing | In the CI/CD setup | What it is |
+| Mental model | Repository (generic example) | One-line job |
 |---|---|---|
-| **Each kitchen's own recipe book and order slips** | **App repo** (for example `EU-CLAIMS-WORKVIEW`) | The team's own code (`IICS/`, `SQLDW/`, `SHELL/` folders) and its own order forms `flo_sit.yml` and `flo_master.yml`. |
-| **The central address book**: which branch kitchen delivers to which location | **`division-store`** (central environment-config repo) | Which target IDMC org, server paths, and environment settings belong to each app. |
-| **The standard cooking procedure** that every kitchen follows | **`pipeline-templates`** (central pipeline template repo) | The main pipeline file, for example `v1/pipeline/scalable_module.groovy`. It lists the stages: check out, build, upload, deploy, notify. |
-| **The shared kitchen tools** (knives, ovens, mixers) | **`jenkins-global-library`** (shared Groovy functions under `vars/`) | Reusable functions, for example one that exports and imports IDMC assets, one for database scripts, one for Linux scripts. |
-| **The cook** who reads the order slip and follows the procedure | **The Jenkins job** | It does not hold the recipe itself. It follows the central procedure and uses the shared tools. |
-| **The locked cupboard with the keys** | **The secrets vault** | Holds the service-user passwords Jenkins needs to call IDMC. |
+| **The Toolbox** | Shared library: `enterprise-devops/jenkins-shared-library` | Reusable code that does the real work. |
+| **The Rulebook** | Division config store: `data-division/division-config-store` | Where and how each app is allowed to deploy. |
+| **The Work Order** | App repo: `data-division/eu-workview-app` | The team's code, plus what to do this time. |
 
-The cook (Jenkins job) reads the order slip (the `flo_*.yml` file), checks the address book (`division-store`), follows the standard procedure (`pipeline-templates`), picks up the right tools (`jenkins-global-library`), and gets the keys from the locked cupboard (the vault).
+Two more central pieces take part: the **CI/CD Orchestrator** (`enterprise-devops/CICD-Orchestrator`), which joins the rulebook and the work order and starts Jenkins, and the **pipeline templates**, which the orchestrator picks from. More on these in section 7.
 
-### The four repository types
+### 1a. The Toolbox: `jenkins-shared-library`
 
-| Repo type | What it holds | Who owns it | Who edits it | How often it changes | What breaks if it is wrong |
-|---|---|---|---|---|---|
-| **App repo** (one per application) | The app's code folders and its own `flo_sit.yml`, `flo_uat.yml`, `flo_master.yml` | The application team | Developers on that team, through a branch and PR | Often (every release) | Only that app's deployment fails or deploys the wrong thing. |
-| **`division-store`** (central config) | Per-app environment settings: target org addresses, server paths, which credentials to use | DevOps / platform team | DevOps, usually after a request from a team | Rarely | An app may deploy to the wrong environment or fail to find its target. |
-| **`pipeline-templates`** (central pipeline) | The main pipeline script, for example `v1/pipeline/scalable_module.groovy` | DevOps / platform team | DevOps only | Rarely | Many apps' pipelines can fail at once, because many Jenkins jobs use it. |
-| **`jenkins-global-library`** (shared tools) | Shared Groovy functions under `vars/`, including the IDMC export and import logic | DevOps / platform team | DevOps only | Rarely | Many apps' deployments can fail at once, for example every IDMC import. |
+- Holds reusable **Groovy, Python, and Shell** code.
+- Supports **200+ applications**, so one fix helps every app.
+- Examples of what it contains:
+  - Informatica **`iics` CLI** steps: export, import, publish, and backup.
+  - A **SQL runner** for database scripts, with checks.
+  - **Nexus** upload and download.
+  - **AWX** playbooks that copy Linux files.
+- **Owned by Central DevOps.** A `CODEOWNERS` file names the DevOps team as the owner of these files, so changes need their review.
 
-Notice the pattern: **app teams change their own repo often; the central repos change rarely and are controlled by DevOps.**
+### 1b. The Rulebook: `division-config-store`
+
+- There is **one division store per GitHub organization** (a GitHub organization is a shared account that holds many repos).
+- It holds **one YAML file per app**, under `v1/<app-name>.yml`. For example: `v1/eu-workview-app.yml`.
+- That file holds the app's **environment and security settings**, such as:
+  - which pipeline **template** to use,
+  - the **Jenkins agent label** (which Jenkins worker machine runs the job),
+  - **database hosts**,
+  - **credential IDs** (the *names* of stored credentials, **never the passwords themselves**),
+  - **Ansible** server limits (which servers AWX may touch),
+  - **approver lists**,
+  - the **Jira project** used for approvals.
+
+**Important fact: the division store also has environment branches.**
+
+The division store has its own `sit`, `uat`, and `master` branches. The **same app file** can hold **different values** on each branch. Example for one app:
+
+| Setting in `v1/eu-workview-app.yml` | On the `sit` branch | On the `master` branch (PROD) |
+|---|---|---|
+| SQL server | The SIT SQL host | The PROD SQL host |
+| DB credential ID | The SIT credential name | The PROD credential name |
+| Ansible limit | The SIT server group | The PROD server group |
+| Approvers | None | A list of approver emails |
+
+So the environment decides **which branch of the rulebook** is read, and that branch decides the real servers and approvers.
+
+**The "Division Wins" merge rule.**
+
+Before a run, the orchestrator **merges** two files into one set of settings:
+
+1. the app's settings from the division store (`v1/<app-name>.yml`), and
+2. the app's own `flo_<branch>.yml`.
+
+If both files set the same thing, **the division store value wins**. This means an app team **cannot** change production hosts or approvers by editing its own repo. Those controls stay with the rulebook owners.
+
+### 1c. The Work Order: the app repo
+
+- Holds the team's own code: **SQL scripts, IICS lists, shell scripts, and parameter files**.
+- Holds small **branch control files**: `flo_sit.yml`, `flo_uat.yml`, `flo_master.yml`.
+- These files say **what to do this time**, for example "deploy IICS assets with this tag" or "deploy build 971 from SIT".
+
+### Why split it this way?
+
+- **Control:** environment and security settings sit where app teams cannot change them.
+- **Reuse:** one library fix reaches every app.
+- **Separation:** app teams only touch their own repo.
 
 ---
 
 ## 2. Does every application team have its own repository?
 
-**Yes, usually.** The normal setup is **one repository per application**. Sometimes one team owns several applications; then it has several repos, or one repo that holds a few related apps. Either way, each application keeps its own files and its own `flo_*.yml` files.
-
-### Why separate repos?
+**Yes, usually.** The normal setup is **one repository per application**, and **one file per app** in the division store. Sometimes one team owns several applications; then it has several repos.
 
 | Reason | Plain-English meaning |
 |---|---|
-| **Independent release schedules** | Team A can release on Monday and Team B on Friday. Neither has to wait for the other. |
-| **Permissions** | Each team gets access only to its own repo. A team cannot accidentally change another team's code. |
-| **Clean history** | The history of a repo shows only that app's changes, so it is easy to see who changed what. |
-| **Smaller blast radius** | "Blast radius" means how much damage one mistake can cause. With separate repos, a mistake stays inside one app. |
+| **Independent release schedules** | Team A can release on Monday and Team B on Friday. Neither waits for the other. |
+| **Permissions** | Each team gets access only to its own repo. |
+| **Clean history** | A repo's history shows only that app's changes. |
+| **Smaller blast radius** | "Blast radius" means how much damage one mistake can cause. A mistake stays inside one app. |
 
-### Why not one big shared repo for everyone?
-
-| Problem with one shared repo | What happens |
-|---|---|
-| **Merge conflicts** | Two teams edit the same files at the same time, and Git cannot combine the changes automatically. |
-| **One team's broken change blocks others** | If Team A breaks a shared file, Team B's deployment can fail too. |
-| **Everyone sees and can change everyone's code** | It is harder to control who is allowed to change what. |
-| **Messy history** | Hundreds of unrelated changes are mixed together. |
+**Why not one big shared repo for everyone?** Two teams editing the same files cause merge conflicts, one team's broken change can block others, everyone can see and change everyone's code, and the history becomes a mix of unrelated changes.
 
 ---
 
 ## 3. Does each team need its own `flo_sit.yml` and `flo_master.yml`?
 
-**Yes.** Every app repo carries **its own copies** of these files. Teams do **not** edit one common shared file.
-
-### Why each app needs its own files
-
-Each `flo_*.yml` file describes **that one app**. For example, it holds:
-
-- `deploy_override`: what to deploy, such as `IICS`, `DB`, `LScripts`, or a combination.
-- `tagName`: the IDMC tag that marks the assets to promote.
-- `folderPath`: which folder holds the database scripts.
-- `build_number` and `source_env`: which already-built package to promote (used for higher environments).
-- `notification_users`: who gets the result email.
-- `app.code`: the Jenkins job path for this app.
-
-Team A's tag name, folders, and email list are different from Team B's, so each app needs its own file.
-
-### One file per branch
+**Yes.** Every app repo carries **its own copies**. Teams do **not** edit one common shared file.
 
 The CI/CD framework picks the file by the **branch name**:
 
 | Branch | Control file | Typical job |
 |---|---|---|
-| `sit` | `flo_sit.yml` | Build the package (and deploy to SIT). |
+| `sit` | `flo_sit.yml` | Build the package (`release: build`). |
 | `uat` | `flo_uat.yml` | Promote to UAT. |
-| `master` (or `main`) | `flo_master.yml` | Deploy the tested package to PROD. |
+| `master` | `flo_master.yml` | Deploy the tested package to PROD (`release: deploy`). |
 
-So in one app repo, the `sit` branch has its `flo_sit.yml`, and the `master` branch has its `flo_master.yml`. They can hold different values, because each branch is a separate copy.
+Each branch is a separate copy, so `flo_sit.yml` and `flo_master.yml` can hold different values.
 
-### Why teams only fill in a small "order form"
-
-The **logic** (how to export, import, upload, and notify) is **not** in the `flo_*.yml` file. It lives centrally in `pipeline-templates` and `jenkins-global-library`. The **addresses** (which org, which server path) live in `division-store`.
-
-So the app team only writes a few lines in its own order form. It never copies or edits the pipeline code.
+The **logic** is not in these files. It lives in the shared library and templates. The **where and how** lives in the division store. So the app team only fills in a small work order.
 
 ---
 
-## 4. How do many teams work at the same time without stepping on each other?
+## 4. Field-by-field split: rulebook vs. work order
 
-Several simple rules keep teams apart:
+### Which file holds what
 
-| Rule | How it helps |
+| Division store `v1/<app-name>.yml` ("where and how") | App repo `flo_sit.yml` / `flo_master.yml` ("what, this time") |
 |---|---|
-| **Separate repos** | Each team edits only its own files. |
-| **Separate Jenkins jobs** | Usually one job per app per branch, for example `EU-CLAIMS-WORKVIEW_sit` and `EU-CLAIMS-WORKVIEW_master`. One app's run does not touch another app's job. |
-| **Each run reads its own `flo_*.yml`** | A run for Team A reads Team A's order form only. |
-| **Versioned central templates** | The template lives in a version folder such as `v1/`. DevOps can add a `v2/` later, and teams still on `v1` keep working until they choose to move. |
-| **Branches and Pull Requests inside a repo** | When several developers on one team work at once, each uses a branch and opens a PR, so changes are reviewed before they merge. |
-| **Nexus build numbers** | Each built package gets its own number (for example build 880). Packages from different apps and builds stay separate. |
-| **Jenkins queue** | If many jobs start at the same moment, Jenkins lines them up and runs them one after another (or side by side if it has free workers). No run overwrites another. |
+| `app_type` (for example `iics`) | `release` |
+| `deploy_type` | `deploy_override` |
+| `jenkins_template` (for example `pipeline_managed`) | `folderPath` |
+| Agent label (`override_slave_label`) | `tagName` |
+| `hostEndpoint`, `dbName` | `publishEnabled`, `publishFilePath` |
+| Credential IDs (`credentialId`, `buildCredentialId`, `deployCredentialId`) | `r360_target_path` |
+| `podHostName` | `scripts_target_path` |
+| `ansibleServerLimit`, `ansibleCredentialName` | `params_target_path` |
+| `sql_validation_approvers`, `non-dev-environments` | `notification_users` |
+| `approvers`, `jira.*`, `code_scanner` | `build_number`, `source_env` (`flo_master.yml` only) |
+| | Metadata block: `app.*`, `build_tool`, `artifacts`, `poll_interval` (marked "do not modify") |
 
-```mermaid
-flowchart LR
-    A["Team A app repo<br/>EU-CLAIMS-WORKVIEW"] --> JA["Jenkins job<br/>EU-CLAIMS-WORKVIEW_sit"]
-    B["Team B app repo<br/>EU-POLICY-FEED"] --> JB["Jenkins job<br/>EU-POLICY-FEED_sit"]
-    C["Team C app repo<br/>EU-BROKER-LOAD"] --> JC["Jenkins job<br/>EU-BROKER-LOAD_sit"]
-    JA --> T["Shared central pieces<br/>pipeline-templates<br/>jenkins-global-library<br/>division-store"]
-    JB --> T
-    JC --> T
-    T --> N["Nexus<br/>each app's packages<br/>with their own build numbers"]
-```
+The division file holds credential **IDs** (names), never passwords.
 
-The teams are separate on the left. They share the central pieces in the middle, but they only **read** them; they do not edit them.
+### What each key means
+
+| Key | Plain-English meaning |
+|---|---|
+| `release` | What kind of run this is. `build` = build the package only. `deploy` = deploy an existing package. `build_deploy` = do both. Comments in the app files say: `build` builds only, `deploy` deploys an existing build, `build_deploy` does both. Database scripts run only when `release` is `deploy` or `build_deploy`. |
+| `deploy_override` | What to deploy: `DB`, `IICS`, `LScripts`, or combinations such as `DB,IICS`. The pipeline uses this to choose which steps to run. |
+| `tagName` | The IDMC tag on the assets to promote. The build runs `iics list -q "tag==<tag>"` and then `iics export` for exactly those objects. |
+| `publishEnabled`, `publishFilePath` | For publishing taskflows. The publish step runs `iics publish -f <file>`, and the file is a list of `.TASKFLOW` paths. **Not fully confirmed:** no shared-library code was found that reads `publishEnabled` itself, so the exact switch may live in the template that was not reviewed. |
+| `r360_target_path`, `scripts_target_path`, `params_target_path` | Destination folders on the Linux Informatica server, or `NA` to skip. The AWX Linux deploy playbook uses them. The zip must contain `Param/`, `Scripts/`, and `R360/` folders with no subfolders. Parameter files must be `.par`, `.parm`, or `.prm`. R360 files must be `.csv`. Scripts must be `.sh`, `.ksh`, `.sql`, `.head`, `.template`, `.env`, `.lst`, or `.conf`. |
+| `app.code` | By its comment, the name of the Jenkins job, with the branch added as a suffix. |
+| `app.name` | The **join key**: the name of this app's YAML file in the division store. The orchestrator uses it to fetch `v1/<app-name>.yml`. |
+| `artifacts` | Names the package zip and where to find it, for example `<app-name>.zip: iics/sit`. **Not fully confirmed:** the code that reads this value was not visible. |
+| `poll_interval` | A comment says this is for polling SCM (Jenkins checking Git on a timer). It is set to `disabled`, and the library says polling is disabled. Deployments are started by GitHub Actions instead (section 6). |
+| `build_number` | Which earlier build to promote, for example `971`. Used with `source_env` to find the package in Nexus. |
+| `source_env` | Which environment the build came from, for example `sit`. |
 
 ---
 
 ## 5. Who owns and is responsible for what?
 
-This table is a simple **RACI-style** view. RACI means: who is **Responsible** (does the work), who is **Accountable** (owns the result), who is **Consulted** (asked for advice), and who is **Informed** (told about it).
-
-| Area | Application team | DevOps / platform team | Environment / config owners | Informatica admin team |
-|---|---|---|---|---|
-| Code in `IICS/`, `SQLDW/`, `SHELL/` folders | **Responsible and accountable** | Informed | Not involved | Consulted for IDMC questions |
-| Values in `flo_*.yml` (tag, folder, deploy type, build number, emails) | **Responsible and accountable** | Consulted | Not involved | Consulted |
-| Tagging IDMC assets for deployment | **Responsible** | Not involved | Not involved | Consulted |
-| Raising PRs and testing in SIT | **Responsible** | Not involved | Not involved | Informed, and helps test |
-| Choosing `build_number` for PROD | **Responsible** (with approver sign-off) | Not involved | Not involved | Informed |
-| `pipeline-templates` | Informed | **Responsible and accountable** | Not involved | Consulted |
-| `jenkins-global-library` | Informed | **Responsible and accountable** | Not involved | Consulted for IDMC API behaviour |
-| Jenkins job setup and webhooks | Requests a new job | **Responsible and accountable** | Not involved | Informed |
-| Secrets vault integration | Not involved | **Responsible and accountable** | Not involved | Consulted for service users |
-| `division-store` (org addresses, environments, credential mappings) | Requests changes | Usually **responsible** | **Accountable** (often DevOps) | Consulted |
-| IDMC orgs, service users' roles and permissions | Informed | Consulted | Not involved | **Responsible and accountable** |
-| IDMC connections and runtime environments | Requests them | Not involved | Not involved | **Responsible and accountable** |
-| Admin Jenkins form jobs (groups, users, connections, projects) | Requests them | Consulted | Not involved | **Responsible** |
-| Troubleshooting failed API imports | Reports the failure | Helps with pipeline errors | Helps with config errors | **Responsible** for IDMC-side errors |
+| Owner | What they own or do |
+|---|---|
+| **Central DevOps** | The shared library (protected by `CODEOWNERS`), the division store, the pipeline templates, the orchestrator, Jenkins job setup, and the secrets vault integration. |
+| **Division and admin owners** | Entries in the division store (one division store can hold a few hundred app entries). Changes go through them. |
+| **Application team** | Their code, the `flo_*.yml` fields they are told to edit, the notification list, tagging IDMC assets, PRs, SIT testing, and choosing `build_number` for PROD. |
+| **Approvers (master)** | Approve the Jira "Deploy" ticket before a PROD deployment continues. |
+| **Informatica admin team** | IDMC orgs, service users' roles and permissions, connections, runtime environments, admin jobs (groups, users, connections, projects, Secure Agent restarts), and troubleshooting IDMC-side failures. |
 
 ### Your role as an Informatica admin
 
-You are usually **not** the owner of the app repos or the pipeline code. Your part is the **IDMC side**:
-
 - Make sure the target project, connections, and runtime environment already exist in the target org.
-- Make sure the service user Jenkins uses has the right roles and permissions.
-- Run or support the admin form jobs (create groups, add users, create connections, create projects).
-- When a deployment fails, read the Jenkins **Console Output** and the IDMC Monitor log to find out whether the problem is on the IDMC side (missing project, missing connection, permission, wrong tag) or in the pipeline.
+- Make sure the service user used by the pipeline has the right roles and permissions.
+- Run or support admin tasks (section 9).
+- When a deployment fails, read the Jenkins **Console Output** and the IDMC Monitor log to see whether the problem is on the IDMC side (missing project, missing connection, permission, wrong tag) or in the pipeline.
 
 ---
 
-## 6. Do we really need all these repositories?
+## 6. How jobs actually get triggered
 
-**Yes.** It looks like a lot, but each one protects the others. Here is what would go wrong if they were merged.
+This is the part that is easy to get wrong.
 
-| If we merged... | What would go wrong |
-|---|---|
-| **Pipeline code into every app repo** | If 600 apps each had their own copy, one bug fix would mean editing 600 copies. Some would be missed, and copies would slowly drift apart. With one central `pipeline-templates`, DevOps fixes the bug once. |
-| **Environment addresses into app repos** | Every team could edit PROD addresses. A typo could send a deployment to the wrong org. Keeping them in `division-store` means only the owners change them. |
-| **Shared Groovy tools into app repos** | Same problem as pipeline code: many copies, hard to fix, hard to keep consistent. |
-| **Passwords into any repo** | Anyone who can read the repo could see them, and Git history keeps them forever. That is why passwords live in the secrets vault. |
-| **All apps into one repo** | See section 2: conflicts, blocked teams, and weak permissions. |
+1. A developer edits code and `flo_sit.yml` (or `flo_master.yml`), opens a PR, and merges it.
+2. Each app repo has a **GitHub Actions workflow**: `.github/workflows/trigger-cicd.yml`.
+3. That workflow runs on a push to **any branch**, **but only when a file matching `**/flo_*.yml` changed**.
+4. **A merge that does not touch a `flo_*.yml` file does not start a deployment.** Changing only SQL or IICS files is not enough; the `flo_*.yml` file must change too.
+5. The workflow calls the central **CI/CD Orchestrator**.
+6. Jenkins does not watch GitHub itself: polling is `disabled`, and the GitHub Actions workflow plus the orchestrator drive Jenkins.
 
-### Admin form jobs are different
+**Not fully confirmed:** an older description mentions a different starter ("init-flo"). How that relates to the GitHub Actions workflow was not visible.
 
-The **admin jobs** you run from a Jenkins form (create a group, add users to a group, create a connection, create a project) are **one-time admin tasks**, not application releases.
-
-They do **not** need an app repo or `flo_*.yml` files. They usually have just:
-
-1. **A Jenkins job** with a **Build with Parameters** form, and
-2. **A script** (stored in Jenkins or in a script repo) that calls the IDMC REST API with the values you typed.
-
-There is no package to store in Nexus and no promotion through SIT, UAT, and PROD, because you run the task directly in the org you choose on the form.
+**Manual runs:** none of the files checked describes running a job by hand.
 
 ---
 
-## 7. How they work together: one deployment, step by step
+## 7. The end-to-end flow
 
-Example: a developer wants to deploy IDMC assets for the app `EU-CLAIMS-WORKVIEW` to SIT.
+### Step by step
 
-1. **Developer prepares IDMC.** The developer puts the same tag on the mappings, mapping tasks, and taskflows to deploy.
-2. **Developer edits the app repo.** On the `sit` branch, the developer sets `deploy_override: 'IICS'` and `tagName` in `flo_sit.yml`, then commits (usually through a PR).
-3. **Webhook.** GitHub sends an automatic message to Jenkins: "The `sit` branch of `EU-CLAIMS-WORKVIEW` changed."
-4. **Jenkins job starts.** The job `EU-CLAIMS-WORKVIEW_sit` wakes up.
-5. **Jenkins loads the pipeline template.** It loads `v1/pipeline/scalable_module.groovy` from `pipeline-templates`.
-6. **The pipeline reads the order form.** It reads `flo_sit.yml` and sees what to deploy and which tag.
-7. **The pipeline looks up `division-store`.** It finds the target org and environment settings for this app.
-8. **The pipeline calls shared functions.** It uses the IDMC functions from `jenkins-global-library` (under `vars/`).
-9. **The pipeline gets secrets.** It fetches the service-user password from the secrets vault at run time.
-10. **IDMC REST API calls.** Jenkins logs in to IDMC, exports the tagged assets into a zip, stores the zip in **Nexus** with a build number, and imports it into the target org. In IDMC Monitor, this import shows as started by the API.
-11. **Notification.** Jenkins emails the people listed in `notification_users` with success or failure.
+**Start (both environments)**
 
-For **PROD**, the team later puts the tested `build_number` in `flo_master.yml` on the `master` branch. Jenkins then **downloads that exact package from Nexus** and imports it into PROD. It does not build again.
+1. Developer edits code and `flo_<branch>.yml`, opens a PR, and merges.
+2. If a `flo_*.yml` file changed, `.github/workflows/trigger-cicd.yml` runs.
+3. The workflow calls `CICD-Orchestrator`.
+4. The orchestrator fetches `v1/<app.name>.yml` from the division store. **Not fully confirmed:** that it uses the division-store branch matching the environment is a likely reading, not something the docs state.
+5. It merges that file with `flo_<branch>.yml` (**division wins**) and validates it against `schema_version`.
+6. It picks the pipeline template and creates or runs the Jenkins job.
+7. The job runs on a Jenkins agent. Credentials are looked up **by ID** in the Jenkins folder: either a Conjur (CyberArk) secret or a Jenkins username/password credential.
+
+**On `sit` (`release: build`)**
+
+8. **DB:** SQL syntax check and `DROP` detection. If a `DROP` is found, it emails the approvers and pauses Jenkins for a manual **Proceed** gate (1 hour).
+9. **IICS:** `iics list -q "tag==<tag>"`, then `iics export`.
+10. The result is zipped and uploaded to **Nexus** as a numbered build, for example build `#971`.
+11. An email goes to `notification_users`.
+
+**On `master` / PROD (`release: deploy`)**
+
+12. Later, the team sets `build_number: 971`, `source_env: sit`, and `release: deploy` in `flo_master.yml`, and merges a PR.
+13. The same trigger runs. A **Jira approval gate** creates a Jira **"Deploy"** ticket assigned to the `master` approvers. The ticket goes from **OPEN** to **APPROVED**. **Not fully confirmed:** how an APPROVED status then resumes the deployment was not visible.
+14. Jenkins fetches the **exact tested build zip** from Nexus. It does **not** rebuild.
+15. **DB:** runs the SQL scripts in the order listed in `dynafloDbSeq.txt`, on the PROD database.
+16. **IICS:** first **backs up the existing PROD objects to Nexus**, then runs `iics import`, then optionally `iics publish`. Any WARNING from publish counts as a failure.
+17. **Linux files** (`.PRM` parameter files, shell/SQL scripts, R360 `.csv` files): Jenkins calls **AWX** to validate, back up, and deploy the files onto the Linux Informatica server.
+18. **R360:** deployed with scripts, using a secret from **Azure Key Vault**.
+
+**Two facts worth knowing**
+
+- IDMC is driven through the **`iics` command-line tool**, not by Groovy code calling REST directly. The `iics` tool talks to IDMC's REST API underneath, which is why IDMC Monitor shows **Start Method: API**.
+- No PowerCenter command-line tools (`pmrep`, `infacmd`, `pmcmd`) are used. `.PRM` files are simply **copied as files**.
+
+**Two warnings found in the app files**
+
+- The app files set `artifacts_validation: disable` and `follow_hierarchy: disable`. By the file's own comment, the checks that the artifact exists and was deployed to the previous environment are off. A wrong `build_number` would fail at download rather than being caught up front.
+- The `iics` scripts set the region and pod host themselves.
+
+### ASCII flow (easy to read on a phone)
+
+```
+Developer edits code + flo_<branch>.yml
+        |
+        v
+Open PR  ->  merge
+        |
+        v
+Did a flo_*.yml file change?
+   NO  -> stop (no deployment)
+   YES -> continue
+        |
+        v
+GitHub Actions: .github/workflows/trigger-cicd.yml
+        |
+        v
+CICD-Orchestrator
+   1. fetch v1/<app.name>.yml from division-config-store
+   2. merge with flo_<branch>.yml (division wins)
+   3. validate against schema_version
+   4. pick template, run Jenkins job
+        |
+        v
+Jenkins agent gets credentials by ID
+(Conjur / CyberArk or Jenkins credential store)
+        |
+        +---------------- sit (release: build) ---------------+
+        |  DB:   syntax check + DROP check                     |
+        |        (DROP found -> email + Proceed gate, 1 hour)  |
+        |  IICS: iics list by tag -> iics export               |
+        |  zip -> upload to Nexus (build #971)                 |
+        |  email notification_users                            |
+        +-----------------------------------------------------+
+        |
+        +------------- master / PROD (release: deploy) -------+
+        |  flo_master.yml: build_number 971, source_env sit    |
+        |  Jira "Deploy" ticket -> approvers (OPEN->APPROVED)  |
+        |  download exact build #971 from Nexus (no rebuild)   |
+        |  DB:    run SQL in dynafloDbSeq.txt order            |
+        |  IICS:  back up PROD objects to Nexus                |
+        |         -> iics import -> optional iics publish      |
+        |  Files: AWX validate -> backup -> deploy to Linux    |
+        |  R360:  scripts using Azure Key Vault secret         |
+        +-----------------------------------------------------+
+```
+
+### Mermaid flowchart (drawn as a picture on github.com)
 
 ```mermaid
 flowchart TD
-    D["1. Developer edits flo_sit.yml<br/>in the app repo"] -->|"2. Webhook"| J["3. Jenkins job<br/>EU-CLAIMS-WORKVIEW_sit"]
-    P["pipeline-templates<br/>v1/pipeline/scalable_module.groovy"] -->|"4. loads"| J
-    J -->|"5. reads"| F["flo_sit.yml<br/>what to deploy, tag name"]
-    J -->|"6. looks up"| S["division-store<br/>target org and settings"]
-    J -->|"7. calls"| L["jenkins-global-library<br/>shared IDMC functions"]
-    V["Secrets vault"] -->|"8. password at run time"| J
-    L -->|"9. export / import"| I["IDMC REST API"]
-    L -->|"stores package"| N["Nexus<br/>build number"]
-    J -->|"10. result email"| M["notification_users"]
+    A["Developer edits code and flo branch yml"] --> B["Open PR and merge"]
+    B --> C{"Did a flo yml file change?"}
+    C -->|"No"| Z["No deployment"]
+    C -->|"Yes"| D["GitHub Actions trigger-cicd.yml"]
+    D --> E["CICD-Orchestrator"]
+    F["division-config-store v1 app yml"] --> E
+    E --> G["Merge settings, division wins, validate schema"]
+    G --> H["Pick template and run Jenkins job"]
+    V["Credentials by ID: Conjur or Jenkins store"] --> H
+    H --> S["sit branch: release build"]
+    H --> M["master branch: release deploy"]
+    S --> S1["DB checks, IICS list and export by tag"]
+    S1 --> N["Zip uploaded to Nexus as build 971"]
+    M --> M1["Jira Deploy ticket to approvers"]
+    N --> M2["Download exact build 971 from Nexus"]
+    M1 --> M2
+    M2 --> M3["DB scripts, IICS backup import publish, AWX file copy, R360"]
 ```
 
 ---
 
-## 8. Best way to modify things when needed
+## 8. How do many teams work at the same time without stepping on each other?
 
-First ask: **"What exactly do I want to change?"** Then use this table.
+| Rule | How it helps |
+|---|---|
+| **One repo per app, one division-store file per app** | Different teams edit different files. |
+| **Environment branches** | `sit`, `uat`, and `master` values stay apart, in both the app repo and the division store. |
+| **Division Wins** | App teams cannot override division settings. |
+| **Shared library is read, not edited, by app teams** | Central code stays consistent. |
+| **Separate Jenkins jobs** | Usually one job per app per branch. |
+| **Nexus build numbers** | Each package has its own number. |
+| **Branches and PRs inside a team** | Changes are reviewed before they merge. |
+
+**Not fully confirmed:** the review found no direct evidence of how two runs of the same app at the same moment are handled.
+
+---
+
+## 9. ServiceNow: deployments vs. admin tasks
+
+There are two clean patterns. Keep them separate in your mind.
+
+### Pattern A: Deployments started from ServiceNow (GitOps)
+
+**GitOps** means Git is the source of truth, and a change in Git is what starts the automation.
+
+1. A user raises a **ServiceNow catalog request** for a deployment.
+2. ServiceNow calls the **GitHub Enterprise API** to open a PR (or commit) that updates `flo_master.yml`.
+3. The merge changes a `flo_*.yml` file, so `.github/workflows/trigger-cicd.yml` runs.
+4. `CICD-Orchestrator` runs, the **Jira approval** gate still applies, and Jenkins deploys.
+
+Because the change still goes through Git, **all the normal controls stay in place**: history, review, the Division Wins rule, and approval.
+
+**Important:** this is a **design proposal**. The review found no API entry point for ServiceNow in the shared library, and said this design is its own analysis, not something the repos describe.
+
+Inputs such a request would need: `release`, `build_number`, `source_env`, `deploy_override`, `folderPath`, `tagName`, `publishEnabled`, `publishFilePath`, the three target paths, and at least one `notification_users` email. The metadata block should be left as it is.
+
+Preconditions: the division file must already exist on the right branch, the Jenkins job and credentials must exist, and the build must already be in Nexus.
+
+### Pattern B: Non-deployment admin tasks (direct)
+
+Tasks such as **restarting a Secure Agent, creating a user, or resetting a password** are **not deployments**. They do not build or promote a package.
+
+They go **ServiceNow -> AWX or Jenkins directly**, outside the deployment pipeline. They do not need an app repo or `flo_*.yml` files.
+
+The review noted that calling AWX or Jenkins directly would skip the Jira approval gate and the promotion-order check that the central CI/CD path applies. That is fine for admin tasks, but it is a reason **not** to use this direct path for deployments.
+
+| | Pattern A: Deployment | Pattern B: Admin task |
+|---|---|---|
+| Examples | Promote build 971 to PROD | Restart Secure Agent, create user, reset password |
+| Path | ServiceNow -> GitHub PR on `flo_master.yml` -> GitHub Actions -> Orchestrator -> Jira approval -> Jenkins | ServiceNow -> AWX or Jenkins directly |
+| Uses app repo and `flo_*.yml`? | Yes | No |
+| Keeps approval and promotion checks? | Yes | No (not needed for admin tasks) |
+
+---
+
+## 10. Do we really need all these repositories?
+
+**Yes.**
+
+| If we merged... | What would go wrong |
+|---|---|
+| **Shared library code into every app repo** | Hundreds of copies to fix when a bug is found. |
+| **Division settings into app repos** | App teams could change PROD hosts and approvers. The Division Wins rule would be lost. |
+| **Passwords into any repo** | Anyone who can read the repo could see them, and Git history keeps them forever. |
+| **All apps into one repo** | Conflicts, blocked teams, and weak permissions. |
+
+---
+
+## 11. Best way to modify things when needed
 
 | I want to change... | Go to... | Who approves | How |
 |---|---|---|---|
-| **What my app deploys** (tag name, folder path, deploy type, build number, email list) | The app's own repo: its `flo_sit.yml` / `flo_master.yml` on the right branch | The app team's reviewer (a tech lead for `master`) | Create a branch, edit, open a PR, get review, merge. Test in SIT first. |
-| **Add a new application** | Ask DevOps for a new app repo, Jenkins jobs (one per branch), and a `division-store` entry | DevOps / platform team | Raise a request or ticket. Do not create these by hand unless you are asked to. |
-| **Target org or environment settings** | `division-store` | The `division-store` owners (usually DevOps) | Raise a request to the owners. Do not edit it yourself unless you own it. |
-| **A bug in how the IDMC import works** | `jenkins-global-library` (or `pipeline-templates`) | DevOps / platform team | Open a PR if you have access, or raise a ticket with the Console Output attached. |
-| **An admin form job** (group, user, connection, project) | That job's script (in Jenkins or its script repo) | The owner of that admin job | Change through a branch and PR in the script repo, and test in a lower org first. |
-| **Service user permissions in IDMC** | IDMC Administrator | Informatica admin team | Change in IDMC, following your change process. |
+| **What my app deploys this time** (tag, deploy type, build number, emails, target paths) | The app repo's `flo_sit.yml` / `flo_master.yml` | The app team's reviewer; `master` also goes through the Jira approval gate | Branch, edit, PR, review, merge. Remember: the deployment starts only if a `flo_*.yml` file changes. |
+| **Where or how my app deploys** (DB host, credential ID, approvers, agent label) | `division-config-store`, the right environment branch | Division store owners / Central DevOps | Raise a request. App teams cannot override these from their own repo. |
+| **A bug in export, import, SQL, Nexus, or AWX steps** | `jenkins-shared-library` | Central DevOps (`CODEOWNERS`) | PR or ticket, with the Console Output attached. |
+| **How triggering or orchestration works** | `.github/workflows/trigger-cicd.yml` or `CICD-Orchestrator` | Central DevOps | Raise a ticket. |
+| **An admin task job** | That job's AWX template or Jenkins script | The admin job owner | Branch and PR, test in a lower environment first. |
 
 ### Golden rules
 
-1. **Never edit `master` / `main` directly in shared repos.** Use a branch and a Pull Request.
-2. **Always use a branch and a PR**, even for a one-line change. Someone else reviews it.
-3. **Test in SIT first**, then move up.
-4. **Read the Console Output before changing anything.** It tells you which stage and which step failed.
-5. **One change per PR**, and put the ticket number in the commit message, so the history explains why.
-6. **Never put passwords in Git.**
-7. **If you are not the owner, raise a request** instead of editing.
+1. Never edit `master` directly in shared repos. Use a branch and a PR.
+2. Test in SIT first.
+3. Read the Console Output before changing anything.
+4. One change per PR, with the ticket number in the commit message.
+5. Never put passwords in Git.
+6. If you are not the owner, raise a request instead of editing.
 
 ---
 
-## 9. Try it yourself (5 read-only exercises)
+## 12. Try it yourself (read-only exercises)
 
-All five are **read-only**. You only look; you do not change, commit, or run anything.
+All of these are **read-only**. You only look.
 
-- [ ] **Exercise 1: Find both control files.** On the company GitHub server, open an app repo you can see. Switch the branch dropdown to `sit` and find `flo_sit.yml`. Then switch to `master` and find `flo_master.yml`. Compare `release` and `build_number`.
-- [ ] **Exercise 2: See which template a job uses.** In the company Jenkins, open a CI/CD job (often named like `<APP>_sit`) and click **Configure** (or **View Configuration**). Scroll to the **Pipeline** section. Note the repository and the **Script Path** (for example `v1/pipeline/scalable_module.groovy`).
-- [ ] **Exercise 3: Search the shared library.** In `jenkins-global-library`, open the `vars/` folder and look for file names related to IDMC or IICS. Just read; do not edit.
-- [ ] **Exercise 4: Compare two teams.** Open `flo_sit.yml` from two different app repos. Notice they are separate files with different values, but the same structure.
-- [ ] **Exercise 5: Read a run.** In Jenkins, open a finished build of a CI/CD job and click **Console Output**. Look for the stage names (checkout, build, upload, deploy, notify) and any error message.
-
-After each exercise, write one line about what you saw. If something does not match this chapter, take a screenshot and ask your assistant.
+- [ ] **Exercise 1:** In an app repo, open `.github/workflows/trigger-cicd.yml`. Find the rule that limits the run to changes in `**/flo_*.yml`.
+- [ ] **Exercise 2:** In the same app repo, switch between the `sit` and `master` branches and compare `flo_sit.yml` and `flo_master.yml` (`release`, `build_number`, `source_env`).
+- [ ] **Exercise 3:** In the division store, switch between `sit` and `master` and open the same `v1/<app-name>.yml`. Note which values differ.
+- [ ] **Exercise 4:** In the shared library, open `vars/` and look for file names about `iics`, Nexus, or AWX.
+- [ ] **Exercise 5:** In an app repo, open the **Actions** tab and look at a past run of the trigger workflow.
+- [ ] **Exercise 6:** In Jenkins, open a finished build's **Console Output** and find the `iics` commands and the Nexus upload or download.
 
 ---
 
-## 10. Recap
+## 13. Recap
 
-1. There are many repos because each one has **one job and one owner**: app repos, `division-store`, `pipeline-templates`, and `jenkins-global-library`.
-2. Each application usually has **its own repo**, so teams release independently and mistakes stay small.
-3. Each app repo has **its own** `flo_sit.yml` and `flo_master.yml`. Teams never edit one shared order form.
-4. The shared logic lives centrally, so app teams only fill in a few lines.
-5. Teams work at the same time safely because of separate repos, separate Jenkins jobs, versioned templates, PRs, Nexus build numbers, and the Jenkins queue.
-6. App teams own their code and `flo_*.yml` values; DevOps owns the central pipeline and library; config owners manage `division-store`; the Informatica admin team owns the IDMC side.
-7. Admin form jobs need only a Jenkins job and a script, not app repos or `flo_*.yml` files.
-8. To change something, find the right repo from the decision table, and always use a branch, a PR, and a SIT test first.
+1. Think of three repos: the **Toolbox** (shared library), the **Rulebook** (division config store), and the **Work Order** (app repo).
+2. The division store has its own `sit`, `uat`, and `master` branches with different values, and **division values win** over the app's `flo_*.yml`.
+3. Each app has its own repo and its own `flo_*.yml` files.
+4. A deployment starts only when a **`flo_*.yml`** file changes; a **GitHub Actions workflow** then calls the **CI/CD Orchestrator**, which runs Jenkins.
+5. On `sit`, the build exports by tag and stores a numbered zip in **Nexus**. On `master`, after **Jira approval**, the exact zip is downloaded and deployed.
+6. IDMC work is done by the **`iics` CLI**; Linux files are copied by **AWX**; there are no PowerCenter command-line tools.
+7. ServiceNow deployments should go **through Git** (Pattern A); admin tasks can go **directly** to AWX or Jenkins (Pattern B).
+8. Change only what you own, through a branch and PR, and test in SIT first.
 
 ---
 

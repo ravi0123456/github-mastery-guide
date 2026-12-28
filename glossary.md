@@ -63,8 +63,8 @@ Simple one-line definitions. Skim anytime something feels fuzzy.
 | **Webhook** | Automatic message GitHub sends to Jenkins when something changes in a repo. |
 | **Pipeline** | The list of steps a Jenkins job runs, written in Groovy. |
 | **Pipeline template** | Central pipeline script (for example in `pipeline-templates`) that many Jenkins jobs share. |
-| **Shared library** | Central repo of reusable Groovy functions (for example `jenkins-global-library`, folder `vars/`). |
-| **Division store** | Central config repo (`division-store`) that maps each app to its target environments. |
+| **Shared library** | The "Toolbox": central repo of reusable Groovy, Python, and Shell code (for example `jenkins-shared-library`, folder `vars/`) used by many apps. |
+| **Division store** | The "Rulebook": central config repo (`division-config-store`) with one YAML per app under `v1/`, and its own `sit`, `uat`, and `master` branches. |
 | **Nexus** | Storage warehouse for built deployment packages, each with a build number. |
 | **Build number** | Number given to one built package, so the exact same package can be deployed later. |
 | **Secrets vault** | Secure locker that stores passwords, so they are never kept in Git. |
@@ -72,6 +72,18 @@ Simple one-line definitions. Skim anytime something feels fuzzy.
 | **Separation of concerns** | Keeping different responsibilities in different places, so one change cannot break everything. |
 | **Blast radius** | How much damage one mistake can cause. |
 | **RACI** | Responsible, Accountable, Consulted, Informed: a way to show who owns what. |
+| **GitHub Actions trigger workflow** | Workflow file `.github/workflows/trigger-cicd.yml` in an app repo; runs on a push only when a `flo_*.yml` file changed, and calls the CI/CD Orchestrator. |
+| **CI/CD Orchestrator** | Central automation (`CICD-Orchestrator`) that fetches the division YAML, merges it with `flo_<branch>.yml`, validates it, and runs the Jenkins job. |
+| **Division-Wins merge rule** | When division settings and app `flo_*.yml` settings conflict, the division store value wins, so app teams cannot override hosts or approvers. |
+| **Work order** | The app repo's `flo_<branch>.yml`, which says what to deploy this time. |
+| **iics CLI** | Informatica's command-line tool for IDMC (`iics list`, `export`, `import`, `publish`); it calls the IDMC REST API underneath. |
+| **AWX (Ansible Tower)** | Web tool that runs Ansible playbooks, used here to validate, back up, and copy files onto Linux servers. |
+| **Conjur (CyberArk)** | A secrets vault; pipelines look up credentials by ID instead of storing passwords in Git. |
+| **Azure Key Vault** | Microsoft's secrets vault; used here for the R360 deployment secret. |
+| **Jira approval gate** | A Jira "Deploy" ticket for `master` approvers; PROD deployment waits until it is approved. |
+| **CODEOWNERS** | GitHub file that names who must review changes to certain files. |
+| **GitOps** | Way of working where Git is the source of truth and a change in Git starts the automation. |
+| **ServiceNow** | IT service tool where users raise catalog requests and tickets. |
 
 ---
 
