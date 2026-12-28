@@ -11,7 +11,7 @@ This chapter answers these questions in plain English:
 
 It is written for an Informatica IDMC admin who is new to Git and GitHub. Every new word is explained before it is used.
 
-> **Privacy note:** This guide is public, so all names here are made-up, generic examples, such as `enterprise-devops/jenkins-shared-library`, `data-division/division-config-store`, and `data-division/eu-workview-app`. The real names at work look different, but the pattern is the same.
+> **Start here if you are new to Git & GitHub:** Read the [Complete Git, GitHub & Informatica CI/CD Master Guide](00-complete-git-github-informatica-masterguide.md) and watch the narrated animated video at [`videos/git_github_informatica_complete_guide.mp4`](videos/git_github_informatica_complete_guide.mp4) first. This chapter uses your real office org and repository names (`Digital-DevOps/jenkins-global-library`, `AIP/dynaflo-division-store`, `AIP/AIP-EU-COG-WORKVIEW`, and `Digital-DevOps/CICD-Orchestrator`) with zero passwords, tokens, or private IPs.
 
 > **Updated version:** This chapter was revised after a read-only review of the real CI/CD repositories. It corrects two points from the first version: (1) a deployment is **not** started by a GitHub webhook straight into Jenkins; it is started by a **GitHub Actions workflow** that runs only when a `flo_*.yml` file changes. (2) IDMC export, import, and publish are done with Informatica's **`iics` command-line tool (CLI)**, which calls the IDMC REST API underneath.
 
@@ -51,13 +51,13 @@ The CI/CD setup uses three main kinds of repository. Each has one job.
 
 | Mental model | Repository (generic example) | One-line job |
 |---|---|---|
-| **The Toolbox** | Shared library: `enterprise-devops/jenkins-shared-library` | Reusable code that does the real work. |
-| **The Rulebook** | Division config store: `data-division/division-config-store` | Where and how each app is allowed to deploy. |
-| **The Work Order** | App repo: `data-division/eu-workview-app` | The team's code, plus what to do this time. |
+| **The Toolbox** | Shared library: `Digital-DevOps/jenkins-global-library` | Reusable code that does the real work. |
+| **The Rulebook** | Division config store: `AIP/dynaflo-division-store` | Where and how each app is allowed to deploy. |
+| **The Work Order** | App repo: `AIP/AIP-EU-COG-WORKVIEW` | The team's code, plus what to do this time. |
 
-Two more central pieces take part: the **CI/CD Orchestrator** (`enterprise-devops/CICD-Orchestrator`), which joins the rulebook and the work order and starts Jenkins, and the **pipeline templates**, which the orchestrator picks from. More on these in section 7.
+Two more central pieces take part: the **CI/CD Orchestrator** (`Digital-DevOps/CICD-Orchestrator`), which joins the rulebook and the work order and starts Jenkins, and the **pipeline templates**, which the orchestrator picks from. More on these in section 7.
 
-### 1a. The Toolbox: `jenkins-shared-library`
+### 1a. The Toolbox: `jenkins-global-library`
 
 - Holds reusable **Groovy, Python, and Shell** code.
 - Supports **200+ applications**, so one fix helps every app.
@@ -68,10 +68,10 @@ Two more central pieces take part: the **CI/CD Orchestrator** (`enterprise-devop
   - **AWX** playbooks that copy Linux files.
 - **Owned by Central DevOps.** A `CODEOWNERS` file names the DevOps team as the owner of these files, so changes need their review.
 
-### 1b. The Rulebook: `division-config-store`
+### 1b. The Rulebook: `dynaflo-division-store`
 
 - There is **one division store per GitHub organization** (a GitHub organization is a shared account that holds many repos).
-- It holds **one YAML file per app**, under `v1/<app-name>.yml`. For example: `v1/eu-workview-app.yml`.
+- It holds **one YAML file per app**, under `v1/<app-name>.yml`. For example: `v1/AIP-EU-COG-WORKVIEW.yml`.
 - That file holds the app's **environment and security settings**, such as:
   - which pipeline **template** to use,
   - the **Jenkins agent label** (which Jenkins worker machine runs the job),
@@ -85,7 +85,7 @@ Two more central pieces take part: the **CI/CD Orchestrator** (`enterprise-devop
 
 The division store has its own `sit`, `uat`, and `master` branches. The **same app file** can hold **different values** on each branch. Example for one app:
 
-| Setting in `v1/eu-workview-app.yml` | On the `sit` branch | On the `master` branch (PROD) |
+| Setting in `v1/AIP-EU-COG-WORKVIEW.yml` | On the `sit` branch | On the `master` branch (PROD) |
 |---|---|---|
 | SQL server | The SIT SQL host | The PROD SQL host |
 | DB credential ID | The SIT credential name | The PROD credential name |
@@ -283,7 +283,7 @@ GitHub Actions: .github/workflows/trigger-cicd.yml
         |
         v
 CICD-Orchestrator
-   1. fetch v1/<app.name>.yml from division-config-store
+   1. fetch v1/<app.name>.yml from dynaflo-division-store
    2. merge with flo_<branch>.yml (division wins)
    3. validate against schema_version
    4. pick template, run Jenkins job
@@ -321,7 +321,7 @@ flowchart TD
     C -->|"No"| Z["No deployment"]
     C -->|"Yes"| D["GitHub Actions trigger-cicd.yml"]
     D --> E["CICD-Orchestrator"]
-    F["division-config-store v1 app yml"] --> E
+    F["dynaflo-division-store v1 app yml"] --> E
     E --> G["Merge settings, division wins, validate schema"]
     G --> H["Pick template and run Jenkins job"]
     V["Credentials by ID: Conjur or Jenkins store"] --> H
@@ -398,57 +398,3 @@ The review noted that calling AWX or Jenkins directly would skip the Jira approv
 | If we merged... | What would go wrong |
 |---|---|
 | **Shared library code into every app repo** | Hundreds of copies to fix when a bug is found. |
-| **Division settings into app repos** | App teams could change PROD hosts and approvers. The Division Wins rule would be lost. |
-| **Passwords into any repo** | Anyone who can read the repo could see them, and Git history keeps them forever. |
-| **All apps into one repo** | Conflicts, blocked teams, and weak permissions. |
-
----
-
-## 11. Best way to modify things when needed
-
-| I want to change... | Go to... | Who approves | How |
-|---|---|---|---|
-| **What my app deploys this time** (tag, deploy type, build number, emails, target paths) | The app repo's `flo_sit.yml` / `flo_master.yml` | The app team's reviewer; `master` also goes through the Jira approval gate | Branch, edit, PR, review, merge. Remember: the deployment starts only if a `flo_*.yml` file changes. |
-| **Where or how my app deploys** (DB host, credential ID, approvers, agent label) | `division-config-store`, the right environment branch | Division store owners / Central DevOps | Raise a request. App teams cannot override these from their own repo. |
-| **A bug in export, import, SQL, Nexus, or AWX steps** | `jenkins-shared-library` | Central DevOps (`CODEOWNERS`) | PR or ticket, with the Console Output attached. |
-| **How triggering or orchestration works** | `.github/workflows/trigger-cicd.yml` or `CICD-Orchestrator` | Central DevOps | Raise a ticket. |
-| **An admin task job** | That job's AWX template or Jenkins script | The admin job owner | Branch and PR, test in a lower environment first. |
-
-### Golden rules
-
-1. Never edit `master` directly in shared repos. Use a branch and a PR.
-2. Test in SIT first.
-3. Read the Console Output before changing anything.
-4. One change per PR, with the ticket number in the commit message.
-5. Never put passwords in Git.
-6. If you are not the owner, raise a request instead of editing.
-
----
-
-## 12. Try it yourself (read-only exercises)
-
-All of these are **read-only**. You only look.
-
-- [ ] **Exercise 1:** In an app repo, open `.github/workflows/trigger-cicd.yml`. Find the rule that limits the run to changes in `**/flo_*.yml`.
-- [ ] **Exercise 2:** In the same app repo, switch between the `sit` and `master` branches and compare `flo_sit.yml` and `flo_master.yml` (`release`, `build_number`, `source_env`).
-- [ ] **Exercise 3:** In the division store, switch between `sit` and `master` and open the same `v1/<app-name>.yml`. Note which values differ.
-- [ ] **Exercise 4:** In the shared library, open `vars/` and look for file names about `iics`, Nexus, or AWX.
-- [ ] **Exercise 5:** In an app repo, open the **Actions** tab and look at a past run of the trigger workflow.
-- [ ] **Exercise 6:** In Jenkins, open a finished build's **Console Output** and find the `iics` commands and the Nexus upload or download.
-
----
-
-## 13. Recap
-
-1. Think of three repos: the **Toolbox** (shared library), the **Rulebook** (division config store), and the **Work Order** (app repo).
-2. The division store has its own `sit`, `uat`, and `master` branches with different values, and **division values win** over the app's `flo_*.yml`.
-3. Each app has its own repo and its own `flo_*.yml` files.
-4. A deployment starts only when a **`flo_*.yml`** file changes; a **GitHub Actions workflow** then calls the **CI/CD Orchestrator**, which runs Jenkins.
-5. On `sit`, the build exports by tag and stores a numbered zip in **Nexus**. On `master`, after **Jira approval**, the exact zip is downloaded and deployed.
-6. IDMC work is done by the **`iics` CLI**; Linux files are copied by **AWX**; there are no PowerCenter command-line tools.
-7. ServiceNow deployments should go **through Git** (Pattern A); admin tasks can go **directly** to AWX or Jenkins (Pattern B).
-8. Change only what you own, through a branch and PR, and test in SIT first.
-
----
-
-Previous chapter: [07-idmc-dev-to-sit-practice.md](07-idmc-dev-to-sit-practice.md) | Back to the guide home: [README.md](README.md) | Word list: [glossary.md](glossary.md)

@@ -2,6 +2,16 @@
 
 Welcome, **Ravi** (`ravi0123456`)!
 
+## Start Here (#1 Recommended Starting Point)
+
+If you want the **complete, start-from-scratch picture** connecting Git, GitHub, your real office repositories (`Digital-DevOps/jenkins-global-library`, `AIP/dynaflo-division-store`, `AIP/AIP-EU-COG-WORKVIEW`, `Digital-DevOps/CICD-Orchestrator`), and real-time Informatica automations:
+
+1. **Read the Complete Master Guide:** [`00-complete-git-github-informatica-masterguide.md`](00-complete-git-github-informatica-masterguide.md) — plain English, zero jargon, mobile-friendly diagrams, SIT-to-PROD flow, automation playbook, security rules, and a 7-day action plan.
+2. **Watch the Narrated Animated Video (~5 min):** [`videos/git_github_informatica_complete_guide.mp4`](videos/git_github_informatica_complete_guide.mp4) — moving animations and voiceover walking through Git basics, the 3-repo Toolbox/Rulebook/Work Order model, SIT Build & PROD Promote flows, ServiceNow/GitHub automations, and security rules.
+   - *How to watch:* Click the video link on GitHub and click **View raw** / **Download** to play smoothly on your laptop or phone with full audio.
+
+---
+
 This repository is your complete, self-paced path from **GitHub beginner** to **office-ready professional**. Everything you need is written here. Work at your own speed, tick the checklist as you go, and message your assistant with screenshots whenever you get stuck.
 
 **Practice repo:** [hello-world](https://github.com/ravi0123456/hello-world) — use this for almost every hands-on task.
@@ -27,6 +37,8 @@ If you are an IDMC admin who wants to practice the product, start at [idmc-merid
 
 | # | Chapter | What you learn |
 |---|---------|----------------|
+| **START** | **[00-complete-git-github-informatica-masterguide.md](00-complete-git-github-informatica-masterguide.md)** | **Complete Master Guide:** Git & GitHub from zero, your real 3-repo setup, SIT→PROD flow, real-time automations, security rules, 7-day plan |
+| **VIDEO** | **[videos/git_github_informatica_complete_guide.mp4](videos/git_github_informatica_complete_guide.mp4)** | **Narrated Animated Video (~5 min):** Visual walkthrough with voiceover & moving data flows |
 | 0 | [00-git-cicd-from-scratch.md](00-git-cicd-from-scratch.md) | Git, GitHub, YAML, Groovy, Jenkins, CI/CD from zero, tied to our IDMC path |
 | 1 | [01-foundations.md](01-foundations.md) | Account, repos, README, public/private, commits, editing on github.com, branches |
 | 2 | [02-daily-workflow.md](02-daily-workflow.md) | Git on Windows, clone, commit, push, pull, .gitignore, GitHub Flow, common errors |
@@ -118,4 +130,4 @@ If you are an IDMC admin who wants to practice the product, start at [idmc-merid
 
 ---
 
-**Start here if Git is new →** [Chapter 00 — From scratch](00-git-cicd-from-scratch.md)
+**Start here first →** [Complete Git, GitHub & Informatica Master Guide](00-complete-git-github-informatica-masterguide.md) & [Animated Video](videos/git_github_informatica_complete_guide.mp4)
