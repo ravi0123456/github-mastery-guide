@@ -7,8 +7,27 @@ Welcome, **Ravi** (`ravi0123456`)!
 If you want the **complete, start-from-scratch picture** connecting Git, GitHub, your real office repositories (`Digital-DevOps/jenkins-global-library`, `AIP/dynaflo-division-store`, `AIP/AIP-EU-COG-WORKVIEW`, `Digital-DevOps/CICD-Orchestrator`), and real-time Informatica automations:
 
 1. **Read the Complete Master Guide:** [`00-complete-git-github-informatica-masterguide.md`](00-complete-git-github-informatica-masterguide.md) — plain English, zero jargon, mobile-friendly diagrams, SIT-to-PROD flow, automation playbook, security rules, and a 7-day action plan.
-2. **Watch the Narrated Animated Video (~5 min):** [`videos/git_github_informatica_complete_guide.mp4`](videos/git_github_informatica_complete_guide.mp4) — moving animations and voiceover walking through Git basics, the 3-repo Toolbox/Rulebook/Work Order model, SIT Build & PROD Promote flows, ServiceNow/GitHub automations, and security rules.
+2. **Watch the Complete Narrated Animated Video (~14 min, 18 scenes — Indian English voice):** [`videos/git_github_informatica_complete_guide.mp4`](videos/git_github_informatica_complete_guide.mp4) — brisk, clear walkthrough (`en-IN-PrabhatNeural` at `+8%`) with moving animations, live terminal typing, and data flows.
    - *How to watch:* Click the video link on GitHub and click **View raw** / **Download** to play smoothly on your laptop or phone with full audio.
+   - *18 Scenes Covered:*
+     1. Complete Git, GitHub & Informatica CI/CD Roadmap
+     2. What Is Git? (Version History Engine & Commit Timeline)
+     3. What Is GitHub? Organizations (`AIP`, `Digital-DevOps`, `AIP-DataBricks`), Repos & Visibility
+     4. Branches (`sit`, `uat`, `master` & Feature Lanes)
+     5. Commit, Pull Request, Review & Merge (`AIPDSD-28885`)
+     6. Essential Git Commands Hands-On (`clone`, `status`, `checkout -b`, `add`, `commit`, `push`, `pull`)
+     7. Why Three Repos? Toolbox, Rulebook, Work Order
+     8. Inside `AIP/dynaflo-division-store` & The Division-Wins Merge Lock
+     9. Inside `AIP/AIP-EU-COG-WORKVIEW` (`IICS/`, `SHELL/`, `SQLDW/`, `flo_sit.yml` vs. `flo_master.yml`)
+     10. How Deployments Trigger (`.github/workflows/trigger-cicd.yml` → `CICD-Orchestrator` → Jenkins)
+     11. Stage 1: SIT Build Flow (`release: build` — Conjur, SQL `DROP` Gate, `iics` CLI, Nexus `#971`)
+     12. Stage 2: PROD Promote Flow (`release: deploy` — Jira `AIPDSD`, Nexus `#971`, Backup, `iics`, AWX, R360/Key Vault)
+     13. Who Owns What Across 100+ Parallel Teams?
+     14. Automation Idea A: ServiceNow GitOps Deployments
+     15. Automation Idea B: Day-to-Day Admin Automations (AWX / Jenkins / IDMC API)
+     16. Automation Idea C: Proactive GitHub Actions (PR Validators, Cron Audits, Config-as-Code)
+     17. Security Golden Rules (6 Habits for Safe Automation)
+     18. Recap & Your 7-Day Action Plan
 
 ---
 
@@ -38,7 +57,7 @@ If you are an IDMC admin who wants to practice the product, start at [idmc-merid
 | # | Chapter | What you learn |
 |---|---------|----------------|
 | **START** | **[00-complete-git-github-informatica-masterguide.md](00-complete-git-github-informatica-masterguide.md)** | **Complete Master Guide:** Git & GitHub from zero, your real 3-repo setup, SIT→PROD flow, real-time automations, security rules, 7-day plan |
-| **VIDEO** | **[videos/git_github_informatica_complete_guide.mp4](videos/git_github_informatica_complete_guide.mp4)** | **Narrated Animated Video (~5 min):** Visual walkthrough with voiceover & moving data flows |
+| **VIDEO** | **[videos/git_github_informatica_complete_guide.mp4](videos/git_github_informatica_complete_guide.mp4)** | **Complete Narrated Animated Video (~14 min, 18 scenes):** Brisk Indian English walkthrough covering Git basics, CLI, 3-repo architecture, SIT→PROD pipeline, 3 automation patterns, security & 7-day plan |
 | 0 | [00-git-cicd-from-scratch.md](00-git-cicd-from-scratch.md) | Git, GitHub, YAML, Groovy, Jenkins, CI/CD from zero, tied to our IDMC path |
 | 1 | [01-foundations.md](01-foundations.md) | Account, repos, README, public/private, commits, editing on github.com, branches |
 | 2 | [02-daily-workflow.md](02-daily-workflow.md) | Git on Windows, clone, commit, push, pull, .gitignore, GitHub Flow, common errors |
