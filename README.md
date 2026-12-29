@@ -1,5 +1,15 @@
 # GitHub Mastery Guide
 
+## Slide deck (PowerPoint + PDF) with speaker notes
+
+A 24-slide deck that follows one SQL fix in `AIP/AIP-EU-COG-WORKVIEW` from laptop to PROD, with full speaker notes on every slide.
+
+- [Download the PowerPoint (.pptx)](slides/git-github-informatica-journey-v1.pptx) — open in PowerPoint, View > Normal, click **Notes** to read the explanation under each slide.
+- [Download the PDF](slides/git-github-informatica-journey-v1.pdf) — slides only, handy for quick viewing.
+
+To download on GitHub: open the file link, then click the **Download raw file** button (down-arrow icon) at the top right of the file view.
+
+
 Welcome, **Ravi** (`ravi0123456`)!
 
 ## Start Here (#1 Recommended Starting Point)
