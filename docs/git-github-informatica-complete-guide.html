@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Git, GitHub &amp; Your Informatica CI/CD — Complete Learning Guide</title>
+<style>
+@page {
+  size: A4 portrait;
+  margin: 16mm 15.5mm 16mm 15.5mm;
+  @top-left {
+    content: "Git, GitHub & Informatica CI/CD — Complete Learning Guide";
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 8.5pt;
+    color: #64748B;
+    border-bottom: 0.5pt solid #CBD5E1;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+  }
+  @top-right {
+    content: string(chapter-title);
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: #3F37C9;
+    border-bottom: 0.5pt solid #CBD5E1;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+  }
+  @bottom-left {
+    content: "Prepared for Ravi Kambalapally";
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 8.5pt;
+    color: #64748B;
+    border-top: 0.5pt solid #CBD5E1;
+    padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: #1F3044;
+    border-top: 0.5pt solid #CBD5E1;
+    padding-top: 5pt;
+  }
+}
+
+@page :first {
+  margin: 0;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left { content: none; border: none; }
+  @bottom-right { content: none; border: none; }
+}
+
+@page frontmatter {
+  @top-right { content: "Contents & How to Read"; }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "IBM Plex Sans", "Noto Sans", sans-serif;
+  font-size: 12pt;
+  line-height: 1.43;
+  color: #1E293B;
+  margin: 0;
+  padding: 0;
+  orphans: 3;
+  widows: 3;
+}
+
+/* Cover Page */
+.cover-page {
+  width: 210mm;
+  height: 297mm;
+  background: linear-gradient(155deg, #162334 0%, #1F3044 58%, #2A3B6E 100%);
+  color: #FFFFFF;
+  padding: 26mm 22mm 22mm 22mm;
+  position: relative;
+  page-break-after: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cover-badge {
+  display: inline-block;
+  background: rgba(99, 102, 241, 0.28);
+  border: 1pt solid #818CF8;
+  color: #E0E7FF;
+  font-size: 10pt;
+  font-weight: 600;
+  letter-spacing: 1.2pt;
+  text-transform: uppercase;
+  padding: 5pt 12pt;
+  border-radius: 4pt;
+  margin-bottom: 18pt;
+}
+
+.cover-title {
+  font-size: 30pt;
+  font-weight: 700;
+  line-height: 1.18;
+  color: #FFFFFF;
+  margin: 0 0 14pt 0;
+}
+
+.cover-subtitle {
+  font-size: 14.5pt;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #CBD5E1;
+  margin: 0 0 24pt 0;
+  max-width: 155mm;
+}
+
+.cover-story-box {
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 4pt solid #818CF8;
+  padding: 14pt 16pt;
+  border-radius: 0 6pt 6pt 0;
+  margin: 10pt 0 22pt 0;
+}
+
+.cover-story-box h3 {
+  font-size: 10.5pt;
+  text-transform: uppercase;
+  letter-spacing: 1pt;
+  color: #A5B4FC;
+  margin: 0 0 6pt 0;
+}
+
+.cover-story-box p {
+  font-size: 11.5pt;
+  line-height: 1.55;
+  color: #F1F5F9;
+  margin: 0;
+}
+
+.cover-story-box code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #E0E7FF;
+  padding: 1pt 4pt;
+}
+
+.cover-roadmap {
+  background: rgba(15, 23, 42, 0.45);
+  border: 1pt solid rgba(148, 163, 184, 0.25);
+  border-radius: 8pt;
+  padding: 11pt 15pt;
+}
+
+.cover-roadmap-title {
+  font-size: 10pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1pt;
+  color: #93C5FD;
+  margin: 0 0 10pt 0;
+}
+
+.cover-chapters {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cover-chapters td {
+  padding: 4.5pt 4pt;
+  font-size: 11pt;
+  color: #E2E8F0;
+  vertical-align: top;
+}
+
+.cover-chapters td.ch-num {
+  width: 28pt;
+  font-weight: 700;
+  color: #818CF8;
+}
+
+.cover-footer {
+  border-top: 1pt solid rgba(148, 163, 184, 0.3);
+  padding-top: 12pt;
+  font-size: 10.5pt;
+  color: #CBD5E1;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Frontmatter */
+.frontmatter {
+  page: frontmatter;
+}
+
+/* Table of Contents */
+.toc-page {
+  page: frontmatter;
+  page-break-before: always;
+}
+
+.toc-title {
+  font-size: 22pt;
+  font-weight: 700;
+  color: #1F3044;
+  border-bottom: 2.5pt solid #3F37C9;
+  padding-bottom: 6pt;
+  margin: 0 0 16pt 0;
+  bookmark-level: 1;
+}
+
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.toc-chapter {
+  margin-top: 11pt;
+  margin-bottom: 3pt;
+  font-weight: 700;
+  font-size: 12pt;
+  color: #1F3044;
+}
+
+.toc-section {
+  margin-left: 16pt;
+  margin-bottom: 2.5pt;
+  font-weight: 400;
+  font-size: 11pt;
+  color: #334155;
+}
+
+.toc-list a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  border-bottom: 0.5pt dotted #CBD5E1;
+  padding-bottom: 2pt;
+}
+
+.toc-list a::after {
+  content: target-counter(attr(href url), page);
+  float: right;
+  font-weight: 700;
+  color: #3F37C9;
+  padding-left: 8pt;
+}
+
+/* Chapters and Headings */
+.chapter-start {
+  page-break-before: always;
+}
+
+.chapter-banner {
+  background: #F4F7FB;
+  border-left: 5pt solid #3F37C9;
+  border-radius: 0 6pt 6pt 0;
+  padding: 11pt 15pt;
+  margin: 0 0 12pt 0;
+  break-after: avoid;
+}
+
+.chapter-kicker {
+  font-size: 10pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2pt;
+  color: #3F37C9;
+  margin: 0 0 4pt 0;
+}
+
+h1.chapter-heading {
+  font-size: 21pt;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #1F3044;
+  margin: 0;
+  string-set: chapter-title content();
+  bookmark-level: 1;
+}
+
+h2 {
+  font-size: 15.5pt;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1F3044;
+  margin: 12pt 0 6pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1pt solid #E2E8F0;
+  break-after: avoid;
+  bookmark-level: 2;
+}
+
+h3 {
+  font-size: 13pt;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #28364A;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  bookmark-level: 3;
+}
+
+p {
+  margin: 0 0 6.5pt 0;
+  text-align: left;
+}
+
+/* Where Our Fix Is Ribbon */
+.fix-status {
+  background: #EEF2FF;
+  border: 1pt solid #C7D2FE;
+  border-left: 4pt solid #3F37C9;
+  border-radius: 4pt;
+  padding: 6.5pt 11pt;
+  margin: 0 0 8pt 0;
+  font-size: 11pt;
+  line-height: 1.5;
+  color: #1E293B;
+  break-inside: avoid;
+}
+
+.fix-status strong {
+  color: #3730A3;
+}
+
+/* In One Line Summary Box */
+.one-line-box {
+  background: #F0FDF4;
+  border: 1pt solid #BBF7D0;
+  border-left: 4pt solid #15803D;
+  border-radius: 4pt;
+  padding: 8pt 12pt;
+  margin: 10pt 0 12pt 0;
+  font-size: 11.5pt;
+  line-height: 1.55;
+  color: #14532D;
+  break-inside: avoid;
+}
+
+.one-line-box .box-label {
+  font-size: 9.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9pt;
+  color: #15803D;
+  display: block;
+  margin-bottom: 3pt;
+}
+
+/* Informatica Analogy Box */
+.analogy-box {
+  background: #F8FAFC;
+  border: 1pt solid #CBD5E1;
+  border-left: 4pt solid #0284C7;
+  border-radius: 4pt;
+  padding: 8pt 12pt;
+  margin: 12pt 0 14pt 0;
+  font-size: 11.5pt;
+  line-height: 1.55;
+  color: #1E293B;
+  break-inside: avoid;
+}
+
+.analogy-box .box-label {
+  font-size: 9.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9pt;
+  color: #0369A1;
+  display: block;
+  margin-bottom: 3pt;
+}
+
+/* Warning Box */
+.warning-box {
+  background: #FEF2F2;
+  border: 1pt solid #FECACA;
+  border-left: 4pt solid #DC2626;
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 10pt 0 11pt 0;
+  font-size: 11.5pt;
+  line-height: 1.55;
+  color: #7F1D1D;
+  break-inside: avoid;
+}
+
+.warning-box .box-label {
+  font-size: 9.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9pt;
+  color: #B91C1C;
+  display: block;
+  margin-bottom: 4pt;
+}
+
+/* Not Yet Confirmed Box */
+.unconfirmed-box {
+  background: #FFFBEB;
+  border: 1pt solid #FDE68A;
+  border-left: 4pt solid #D97706;
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 10pt 0 11pt 0;
+  font-size: 11.5pt;
+  line-height: 1.55;
+  color: #78350F;
+  break-inside: avoid;
+}
+
+.unconfirmed-box .box-label {
+  font-size: 9.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9pt;
+  color: #B45309;
+  display: block;
+  margin-bottom: 4pt;
+}
+
+/* Chapter Recap Box */
+.recap-box {
+  background: #1F3044;
+  color: #F8FAFC;
+  border-radius: 6pt;
+  padding: 11pt 15pt;
+  margin: 11pt 0 8pt 0;
+  break-inside: avoid;
+}
+
+.recap-box h3 {
+  color: #A5B4FC;
+  font-size: 11pt;
+  text-transform: uppercase;
+  letter-spacing: 1pt;
+  margin: 0 0 6.5pt 0;
+}
+
+.recap-box p {
+  color: #F1F5F9;
+  font-size: 11.5pt;
+  line-height: 1.58;
+  margin: 0 0 6.5pt 0;
+}
+
+.recap-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* Inline Code & Code Blocks */
+code {
+  font-family: "JetBrains Mono", "IBM Plex Mono", "DejaVu Sans Mono", monospace;
+  font-size: 10.2pt;
+  background: #F1F5F9;
+  color: #0F172A;
+  padding: 1pt 3.5pt;
+  border-radius: 3pt;
+  overflow-wrap: anywhere;
+}
+
+.recap-box code {
+  background: rgba(255, 255, 255, 0.14);
+  color: #E0E7FF;
+}
+
+pre {
+  font-family: "JetBrains Mono", "IBM Plex Mono", "DejaVu Sans Mono", monospace;
+  font-size: 9.8pt;
+  line-height: 1.5;
+  background: #0F172A;
+  color: #F8FAFC;
+  padding: 9pt 12pt;
+  border-radius: 5pt;
+  margin: 11pt 0 14pt 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+}
+
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+}
+
+.code-caption {
+  font-size: 9.5pt;
+  font-weight: 600;
+  color: #475569;
+  margin: 12pt 0 3pt 0;
+  break-after: avoid;
+}
+
+.code-caption + pre {
+  margin-top: 3pt;
+}
+
+/* Tables */
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 9pt 0 11pt 0;
+  font-size: 10.3pt;
+  line-height: 1.4;
+  table-layout: fixed;
+}
+
+table.data-table thead th {
+  background: #1F3044;
+  color: #FFFFFF;
+  font-weight: 600;
+  text-align: left;
+  padding: 6.5pt 8pt;
+  border: 0.5pt solid #1F3044;
+}
+
+table.data-table tbody td {
+  padding: 5.5pt 8pt;
+  border: 0.5pt solid #CBD5E1;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+table.data-table tbody tr:nth-child(even) {
+  background: #F8FAFC;
+}
+
+table.data-table tr {
+  break-inside: avoid;
+}
+
+/* Diagrams */
+.diagram-figure {
+  margin: 10pt 0 12pt 0;
+  padding: 10pt 10pt 8pt 10pt;
+  background: #FFFFFF;
+  border: 1pt solid #CBD5E1;
+  border-radius: 6pt;
+  break-inside: avoid;
+  text-align: center;
+}
+
+.diagram-figure svg {
+  width: 94%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.diagram-caption {
+  font-size: 10pt;
+  font-weight: 600;
+  color: #475569;
+  margin-top: 7pt;
+  text-align: center;
+}
+
+/* Lists (used sparingly) */
+ul, ol {
+  margin: 6pt 0 12pt 0;
+  padding-left: 18pt;
+}
+
+li {
+  margin-bottom: 5pt;
+}
+
+table.data-table thead th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #E0E7FF;
+}
+
+table.glossary-table {
+  font-size: 9.7pt;
+  line-height: 1.35;
+}
+table.glossary-table tbody td {
+  padding: 4pt 7pt;
+}
+
+</style>
+</head>
+<body>
+
+<div class="cover-page">
+  <div>
+    <div class="cover-badge">Complete Book-Style Learning Guide</div>
+    <h1 class="cover-title">Git, GitHub &amp; Your Informatica CI/CD</h1>
+    <p class="cover-subtitle">One complete, plain-English journey from a single SQL fix on your laptop to a safe production deployment — written specifically for an Informatica Administrator.</p>
+
+    <div class="cover-story-box">
+      <h3>One Continuous Story</h3>
+      <p>Instead of disconnected definitions or terse slide headings, this book follows one real change inside <code>AIP/AIP-EU-COG-WORKVIEW</code> — editing <code>SQLDW/LA_1_5/prePostValidation.sql</code>, checking <code>dynafloDbSeq.txt</code>, and promoting it through <code>flo_sit.yml</code> and <code>flo_master.yml</code> all the way to PROD.</p>
+    </div>
+  </div>
+
+  <div class="cover-roadmap">
+    <div class="cover-roadmap-title">What You Will Master Across Six Chapters</div>
+    <table class="cover-chapters">
+      <tr><td class="ch-num">01</td><td><strong>The Story and the Big Map</strong> — Your running SQL fix and all 10 tools in 5 stages.</td></tr>
+      <tr><td class="ch-num">02</td><td><strong>Git Basics on Your Laptop</strong> — Repositories, commits, branches, and 6 daily commands.</td></tr>
+      <tr><td class="ch-num">03</td><td><strong>GitHub and Teamwork</strong> — On-prem GitHub Enterprise, 3 orgs, Pull Requests, and Jira IDs.</td></tr>
+      <tr><td class="ch-num">04</td><td><strong>Why Three Repositories</strong> — Toolbox, Rulebook, Work Order, and "Division Wins".</td></tr>
+      <tr><td class="ch-num">05</td><td><strong>Your Change Travels to PROD</strong> — Triggers, SIT Build #971, Jira gate, IDMC &amp; AWX.</td></tr>
+      <tr><td class="ch-num">06</td><td><strong>Automation and Security</strong> — Three safe patterns, 5 golden rules, and a 7-day plan.</td></tr>
+    </table>
+  </div>
+
+  <div class="cover-footer">
+    <span>Prepared for <strong>Ravi Kambalapally</strong> · Informatica Admin (IDMC, PowerCenter, MDM)</span>
+    <span>December 2026</span>
+  </div>
+</div>
+
+<div class="frontmatter">
+  <h1 style="font-size: 20pt; color: #1F3044; margin: 0 0 12pt 0; border-bottom: 2pt solid #3F37C9; padding-bottom: 6pt;">Welcome, Ravi — How to Read This Book</h1>
+
+  <p>If you have spent more than nine years administering Informatica platforms — keeping PowerCenter repositories healthy, configuring IDMC Secure Agents, managing MDM environments, running AWX playbooks, and handling ServiceNow tickets — then you already understand enterprise change control, version history, and production safety far better than most beginners realize. The reason Git and GitHub often feel uncomfortable at first is not because the ideas are harder than Informatica. It is because DevOps documentation throws twenty unfamiliar words at you at once without ever sitting down and explaining how they connect into one real workday.</p>
+
+  <p>This book was written to replace that fragmented feeling with a calm, complete conversation. Think of it as sitting beside a patient senior colleague who walks you through your company's actual GitHub and Jenkins CI/CD setup from start to finish. Every single time a new word appears — whether it is <em>commit</em>, <em>branch</em>, <em>YAML</em>, <em>orchestrator</em>, or <em>Nexus</em> — we pause and explain it in plain English, usually by comparing it to an Informatica concept you already know by heart.</p>
+
+  <p>To keep everything grounded in reality, we use your real internal organization and repository names throughout: <code>AIP</code>, <code>Digital-DevOps</code>, <code>AIP-DataBricks</code>, <code>AIP/AIP-EU-COG-WORKVIEW</code>, <code>AIP/dynaflo-division-store</code>, <code>Digital-DevOps/jenkins-global-library</code>, and <code>Digital-DevOps/CICD-Orchestrator</code>. There are no passwords, no private tokens, and no invented technical claims anywhere in these pages. Whenever a low-level detail could not be directly verified from the files reviewed in your environment, this book explicitly marks it as <strong>Not Yet Confirmed</strong> so you always know what is proven fact and what is worth verifying with Central DevOps.</p>
+
+  <p>You do not need to finish this guide in a single evening. Every section begins with a short note reminding you where our running SQL fix currently sits on its journey, and every section ends with a green <strong>In One Line</strong> box so you can pause, close the PDF, and pick right back up tomorrow without losing the thread. If a term ever feels fuzzy later on, flip straight to the Plain-English Glossary at the back of the book.</p>
+</div>
+
+<div class="toc-page">
+  <h1 class="toc-title">Table of Contents</h1>
+  <ul class="toc-list">
+    <li class="toc-chapter"><a href="#ch1">Chapter 1 — The Story and the Big Map</a></li>
+    <li class="toc-section"><a href="#sec1-1">1.1 One Real SQL Fix, Start to Finish</a></li>
+    <li class="toc-section"><a href="#sec1-2">1.2 The Big Map: Ten Tools Grouped Into Five Stages</a></li>
+
+    <li class="toc-chapter"><a href="#ch2">Chapter 2 — Git Basics Using That Change</a></li>
+    <li class="toc-section"><a href="#sec2-1">2.1 What Git Really Is (Compared to IDMC Asset Versions)</a></li>
+    <li class="toc-section"><a href="#sec2-2">2.2 Inside a Repository: Folders, Commits, and History</a></li>
+    <li class="toc-section"><a href="#sec2-3">2.3 Branches: Three Safe Lanes to Production</a></li>
+    <li class="toc-section"><a href="#sec2-4">2.4 Six Everyday Git Commands Explained Step by Step</a></li>
+
+    <li class="toc-chapter"><a href="#ch3">Chapter 3 — GitHub and Teamwork</a></li>
+    <li class="toc-section"><a href="#sec3-1">3.1 On-Prem GitHub Enterprise, Three Organizations, and Visibility</a></li>
+    <li class="toc-section"><a href="#sec3-2">3.2 Pull Requests, Peer Review, and Merging With an AIPDSD Jira ID</a></li>
+
+    <li class="toc-chapter"><a href="#ch4">Chapter 4 — Your Real Setup and Why Three Repositories</a></li>
+    <li class="toc-section"><a href="#sec4-1">4.1 The Factory Model: Toolbox, Rulebook, and Work Order</a></li>
+    <li class="toc-section"><a href="#sec4-2">4.2 Inside the Rulebook: Per-Environment Branches and "Division Wins"</a></li>
+    <li class="toc-section"><a href="#sec4-3">4.3 Inside the Work Order: Reading flo_sit.yml and flo_master.yml Key by Key</a></li>
+    <li class="toc-section"><a href="#sec4-4">4.4 Who Owns What — and Why 100+ Teams Never Collide</a></li>
+
+    <li class="toc-chapter"><a href="#ch5">Chapter 5 — Your Change Travels to PROD</a></li>
+    <li class="toc-section"><a href="#sec5-1">5.1 How Deployments Wake Up (and Why Jenkins Trigger Boxes Are Unchecked)</a></li>
+    <li class="toc-section"><a href="#sec5-2">5.2 Stage 1 — The SIT Build (release: build) and Nexus Build #971</a></li>
+    <li class="toc-section"><a href="#sec5-3">5.3 Stage 2 — Promoting Build #971 to PROD (release: deploy)</a></li>
+    <li class="toc-section"><a href="#sec5-4">5.4 The Complete Journey, Confirmed Warnings, and Items Not Yet Confirmed</a></li>
+
+    <li class="toc-chapter"><a href="#ch6">Chapter 6 — Automation and Security</a></li>
+    <li class="toc-section"><a href="#sec6-1">6.1 Three Safe Automation Patterns for Informatica Admins</a></li>
+    <li class="toc-section"><a href="#sec6-2">6.2 Five Golden Security Rules You Must Never Break</a></li>
+    <li class="toc-section"><a href="#sec6-3">6.3 Your 7-Day Practical Ramp-Up Plan and First Three Safe Automations</a></li>
+
+    <li class="toc-chapter"><a href="#glossary">Appendix — Plain-English Glossary</a></li>
+  </ul>
+</div>
+
+
+<div class="chapter-start" id="ch1">
+  <div class="chapter-banner">
+    <div class="chapter-kicker">Chapter 1</div>
+    <h1 class="chapter-heading">The Story and the Big Map</h1>
+  </div>
+
+  <h2 id="sec1-1">1.1 One Real SQL Fix, Start to Finish</h2>
+
+  <div class="fix-status">
+    <strong>Where our SQL fix is right now:</strong> At the very beginning — it is still an idea on your desk, waiting to be edited on your laptop inside <code>AIP/AIP-EU-COG-WORKVIEW</code>.
+  </div>
+
+  <p>The hardest way to learn Git, GitHub, and CI/CD is to memorize isolated vocabulary words. When someone tells you that a "pipeline" runs a "Groovy shared library" triggered by a "YAML workflow," those words float in the air with nothing to attach to. So in this book, we are going to do the exact opposite. We are going to anchor every single concept to one concrete, real-world change inside your company's actual repository, <code>AIP/AIP-EU-COG-WORKVIEW</code>.</p>
+
+  <p>Imagine it is a normal Tuesday morning at work. A business team reports a small issue in a database validation query that runs as part of the WORKVIEW application. Your job — or an application developer's job that you are supporting as an Informatica administrator — is to ship a clean SQL fix inside the file <code>SQLDW/LA_1_5/prePostValidation.sql</code>. Alongside that SQL script sits a plain text file called <code>dynafloDbSeq.txt</code>, which tells the deployment engine the exact order in which database scripts must run so one query never executes before the table or view it depends on.</p>
+
+  <p>In addition to the SQL files, the repository holds two small settings files written in a format called <strong>YAML</strong> (which stands for <em>YAML Ain't Markup Language</em> — think of a <code>.yml</code> file simply as a clean, human-readable filled-in form, not a computer program). Those two files are <code>flo_sit.yml</code> and <code>flo_master.yml</code>. As you will see in detail later, <code>flo_sit.yml</code> tells the automation platform when to build and package your change in the System Integration Testing (<strong>SIT</strong>) environment, and <code>flo_master.yml</code> tells it when to promote that exact tested package into Production (<strong>PROD</strong>).</p>
+
+  <p>Pause for a moment and think about how a change like this used to move in the old manual world. Years ago, someone might have emailed a SQL script to an administrator, run it by hand in SIT, zipped up parameter files and shell scripts into a shared folder, copied them manually onto a Linux server, and hoped that the exact same version made it to PROD without a stray typo or a missing file. That manual process worked when teams were small, but across hundreds of applications it is fragile, slow, and hard to audit.</p>
+
+  <p>In your company's modern <strong>CI/CD</strong> setup — short for <strong>Continuous Integration and Continuous Deployment</strong>, meaning an automated assembly line that checks, packages, and delivers software changes consistently — that single edit to <code>prePostValidation.sql</code> travels through a disciplined chain of version control, peer review, automated packaging, secret vaults, and formal approvals. That brings us to the central question that guides every chapter of this book:</p>
+
+  <div class="analogy-box">
+    <span class="box-label">Our Central Question</span>
+    How does one SQL fix sitting on your laptop — inside <code>AIP/AIP-EU-COG-WORKVIEW</code> — travel all the way to PROD safely, repeatably, and with a complete audit trail?
+  </div>
+
+  <p>Keep this exact SQL fix in mind as you read. Every section from here onward moves <code>prePostValidation.sql</code> and <code>dynafloDbSeq.txt</code> one clear step closer to PROD. Before we zoom into step one on your laptop, let us step back and look at the entire landscape on a single page so you never lose your bearings.</p>
+
+  <div class="one-line-box">
+    <span class="box-label">In One Line</span>
+    We are following one real SQL fix — <code>SQLDW/LA_1_5/prePostValidation.sql</code> and <code>dynafloDbSeq.txt</code> inside <code>AIP/AIP-EU-COG-WORKVIEW</code> — from your laptop through <code>flo_sit.yml</code> and <code>flo_master.yml</code> all the way to PROD.
+  </div>
+
+  <h2 id="sec1-2">1.2 The Big Map: Ten Tools Grouped Into Five Stages</h2>
+
+  <div class="fix-status">
+    <strong>Where our SQL fix is right now:</strong> Still waiting on your laptop while we trace the five-stage highway it is about to travel.
+  </div>
+
+  <p>When Informatica administrators first peek behind the scenes of an enterprise deployment, it can look like a maze of ten different tools: Git, GitHub, GitHub Actions, CICD-Orchestrator, Jenkins, Conjur, Nexus, Jira, the Informatica <code>iics</code> command-line tool, and AWX. The secret to feeling completely comfortable with this landscape is realizing that you do not have to remember ten unrelated tools. They group cleanly into just <strong>five connected stages</strong>, each handing the baton to the next.</p>
+
+  
+<div class="diagram-figure">
+<svg viewBox="0 0 680 390" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif">
+  <defs>
+    <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3F37C9"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="390" fill="#FAFCFF" rx="6"/>
+  <text x="340" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1F3044">The Big Map: 10 Tools Grouped Into 5 Connected Stages</text>
+  <text x="340" y="48" text-anchor="middle" font-size="12.5" fill="#475569">Follow your SQL fix in AIP/AIP-EU-COG-WORKVIEW from laptop to PROD</text>
+
+  <!-- Stage 1 -->
+  <rect x="20" y="68" width="195" height="122" rx="8" fill="#EEF2FF" stroke="#3F37C9" stroke-width="1.8"/>
+  <rect x="20" y="68" width="195" height="30" rx="8" fill="#3F37C9"/>
+  <rect x="20" y="88" width="195" height="10" fill="#3F37C9"/>
+  <text x="117" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">STAGE 1 · LAPTOP</text>
+  <text x="117" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#1F3044">1. Git</text>
+  <text x="117" y="140" text-anchor="middle" font-size="12" fill="#334155">Edit prePostValidation.sql</text>
+  <text x="117" y="158" text-anchor="middle" font-size="12" fill="#334155">&amp; dynafloDbSeq.txt.</text>
+  <text x="117" y="176" text-anchor="middle" font-size="12" fill="#334155">Save versioned snapshot.</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="215" y1="129" x2="238" y2="129" stroke="#3F37C9" stroke-width="2.2" marker-end="url(#arr1)"/>
+
+  <!-- Stage 2 -->
+  <rect x="243" y="68" width="195" height="122" rx="8" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.8"/>
+  <rect x="243" y="68" width="195" height="30" rx="8" fill="#0284C7"/>
+  <rect x="243" y="88" width="195" height="10" fill="#0284C7"/>
+  <text x="340" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">STAGE 2 · TEAM HOME</text>
+  <text x="340" y="118" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F3044">2. GitHub  ·  3. Actions</text>
+  <text x="340" y="140" text-anchor="middle" font-size="12" fill="#334155">Push to on-prem GHES.</text>
+  <text x="340" y="158" text-anchor="middle" font-size="12" fill="#334155">PR review + merge.</text>
+  <text x="340" y="176" text-anchor="middle" font-size="12" fill="#334155">trigger-cicd.yml fires.</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="438" y1="129" x2="461" y2="129" stroke="#3F37C9" stroke-width="2.2" marker-end="url(#arr1)"/>
+
+  <!-- Stage 3 -->
+  <rect x="466" y="68" width="195" height="122" rx="8" fill="#F8FAFC" stroke="#1F3044" stroke-width="1.8"/>
+  <rect x="466" y="68" width="195" height="30" rx="8" fill="#1F3044"/>
+  <rect x="466" y="88" width="195" height="10" fill="#1F3044"/>
+  <text x="563" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">STAGE 3 · ENGINE</text>
+  <text x="563" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#1F3044">4. Orchestrator · 5. Jenkins</text>
+  <text x="563" y="140" text-anchor="middle" font-size="12" fill="#334155">Merges Work Order +</text>
+  <text x="563" y="158" text-anchor="middle" font-size="12" fill="#334155">Division Rulebook.</text>
+  <text x="563" y="176" text-anchor="middle" font-size="12" fill="#334155">Launches Jenkins job.</text>
+
+  <!-- Arrow 3 -> 4 (down and left) -->
+  <path d="M 563 190 L 563 216 L 185 216 L 185 234" fill="none" stroke="#3F37C9" stroke-width="2.2" marker-end="url(#arr1)"/>
+
+  <!-- Stage 4 -->
+  <rect x="55" y="239" width="265" height="130" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+  <rect x="55" y="239" width="265" height="30" rx="8" fill="#B45309"/>
+  <rect x="55" y="259" width="265" height="10" fill="#B45309"/>
+  <text x="187" y="259" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">STAGE 4 · SAFETY &amp; STORAGE</text>
+  <text x="187" y="290" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F3044">6. Conjur · 7. Nexus · 8. Jira</text>
+  <text x="187" y="313" text-anchor="middle" font-size="12" fill="#334155">Conjur supplies secrets at runtime.</text>
+  <text x="187" y="332" text-anchor="middle" font-size="12" fill="#334155">Nexus stores tested ZIP (Build #971).</text>
+  <text x="187" y="351" text-anchor="middle" font-size="12" fill="#334155">Jira AIPDSD approves PROD deploy.</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="320" y1="304" x2="356" y2="304" stroke="#3F37C9" stroke-width="2.2" marker-end="url(#arr1)"/>
+
+  <!-- Stage 5 -->
+  <rect x="361" y="239" width="265" height="130" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+  <rect x="361" y="239" width="265" height="30" rx="8" fill="#15803D"/>
+  <rect x="361" y="259" width="265" height="10" fill="#15803D"/>
+  <text x="493" y="259" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">STAGE 5 · TARGET SYSTEMS</text>
+  <text x="493" y="290" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F3044">9. IDMC (iics CLI) · 10. AWX</text>
+  <text x="493" y="313" text-anchor="middle" font-size="12" fill="#334155">SQL runs in dynafloDbSeq.txt order.</text>
+  <text x="493" y="332" text-anchor="middle" font-size="12" fill="#334155">iics CLI imports &amp; publishes IDMC.</text>
+  <text x="493" y="351" text-anchor="middle" font-size="12" fill="#334155">AWX copies Linux .PRM &amp; scripts.</text>
+</svg>
+<div class="diagram-caption">Figure 1.1 — The Big Map: all ten tools grouped into five connected stages from your laptop to PROD.</div>
+</div>
+
+
+  <p>Let us walk across those five stages slowly, like tracing a road trip on a map before turning the ignition key. In <strong>Stage 1 (Your Laptop)</strong>, <strong>Git</strong> is the local history-tracking software installed on your computer. When you edit <code>prePostValidation.sql</code> and verify its entry in <code>dynafloDbSeq.txt</code>, Git records that work as a clean, labeled snapshot so you always know what changed and why.</p>
+
+  <p>In <strong>Stage 2 (Your Team's Shared Home)</strong>, you upload that saved snapshot to <strong>GitHub</strong> — specifically, your company's private, on-premises GitHub Enterprise Server inside the corporate network. There, teammates review your exact line-by-line changes before merging them. The moment your merged change updates a <code>flo_*.yml</code> file, <strong>GitHub Actions</strong> (GitHub's built-in automation runner) wakes up automatically and runs a small tripwire workflow called <code>trigger-cicd.yml</code>.</p>
+
+  <p>In <strong>Stage 3 (The Automation Engine)</strong>, that workflow calls a central traffic controller called <strong>CICD-Orchestrator</strong>. The orchestrator combines your team's deployment request with your division's locked security rules and starts the right job on <strong>Jenkins</strong>, the automation server that actually executes the build and deployment steps.</p>
+
+  <p>In <strong>Stage 4 (Safety, Secrets, and Storage)</strong>, three specialized guardians protect your change. <strong>Conjur (CyberArk)</strong> — or Jenkins's own credential store — hands Jenkins the real database and IDMC passwords at runtime so passwords never sit inside Git files. <strong>Nexus</strong> is the storage warehouse where Jenkins seals your tested build into a numbered ZIP package, such as Build <code>#971</code>, so PROD later deploys the exact tested package without rebuilding. And <strong>Jira</strong> enforces a human approval gate inside the <code>AIPDSD</code> project before anything is allowed to touch PROD.</p>
+
+  <p>Finally, in <strong>Stage 5 (The Target Systems)</strong>, the approved package lands in the live environment. Database scripts run in the exact sequence listed in <code>dynafloDbSeq.txt</code>; Informatica Intelligent Data Management Cloud (<strong>IDMC</strong>) assets are imported and optionally published using Informatica's <strong><code>iics</code> CLI</strong> (command-line interface), which calls the IDMC REST API underneath; and Linux parameter files (<code>.PRM</code>), shell scripts, and Reference 360 (<code>R360</code>) CSV files are safely copied onto Linux Informatica servers by <strong>AWX</strong> (the web interface for Ansible Tower).</p>
+
+  <p>Do not worry about memorizing all ten tool names right now. This map is your home base — you can flip back to Figure 1.1 whenever you want to see where you are. Now that we have the big picture in front of us, let us step into Stage 1 in Chapter 2 and see what Git actually does on your laptop.</p>
+
+  <div class="one-line-box">
+    <span class="box-label">In One Line</span>
+    Your SQL fix touches ten tools, but they form one simple five-stage relay: Laptop (Git) → Team Home (GitHub &amp; Actions) → Engine (Orchestrator &amp; Jenkins) → Safety &amp; Storage (Conjur, Nexus, Jira) → Target Systems (SQL, IDMC <code>iics</code> CLI, AWX).
+  </div>
+</div>
+
+
+<div class="chapter-start" id="ch2">
+  <div class="chapter-banner">
+    <div class="chapter-kicker">Chapter 2</div>
+    <h1 class="chapter-heading">Git Basics Using That Change</h1>
+  </div>
+
+  <h2 id="sec2-1">2.1 What Git Really Is (Compared to IDMC Asset Versions)</h2>
+
+  <div class="fix-status">
+    <strong>Where our SQL fix is right now:</strong> On your laptop, where you are about to open <code>prePostValidation.sql</code> and save your first tracked change using Git.
+  </div>
+
+  <p>The easiest way to understand <strong>Git</strong> as an Informatica administrator is to compare it to something you already trust every day: <strong>IDMC asset versions</strong> and <strong>Informatica PowerCenter's versioned repository</strong>. Inside PowerCenter, you check out an object, make an edit, and check it back in with a check-in comment so the repository remembers who changed it and when. Inside IDMC, you can inspect the version history of an individual mapping or taskflow.</p>
+
+  <p>That built-in Informatica versioning is helpful for single objects, but a real enterprise deployment is almost never just one mapping. Look at our running example in <code>AIP/AIP-EU-COG-WORKVIEW</code>. Your SQL validation fix in <code>SQLDW/LA_1_5/prePostValidation.sql</code> does not travel alone. It lives alongside the execution-order file <code>dynafloDbSeq.txt</code>, Linux shell scripts, parameter files such as <code>GEN_PARAM_FILE_IT.PRM</code>, IDMC asset lists, and YAML deployment files (<code>flo_sit.yml</code> and <code>flo_master.yml</code>). IDMC's internal version history cannot bundle a SQL script, a Linux parameter file, and a YAML configuration file together into one unified release snapshot.</p>
+
+  <div class="analogy-box">
+    <span class="box-label">Informatica Comparison</span>
+    Think of <strong>Git</strong> as a versioned repository engine for an <em>entire project folder</em> on your computer — like PowerCenter check-out/check-in and Deployment Groups combined, except it tracks every SQL script, shell script, <code>.PRM</code> parameter file, and YAML config file together in one single snapshot.
+  </div>
+
+  <p>Git is software installed directly on your laptop. It does not even need the internet to record your work. Whenever you finish a logical edit and save it in Git, Git takes a whole-project snapshot called a <strong>commit</strong>. Every single commit permanently records four crucial facts: a unique commit ID (a fingerprint that identifies that exact state), the name of the person who made the change, the exact date and time, and a short human-written message explaining <em>why</em> the change was made.</p>
+
+  <p>Because Git bundles your edit to <code>prePostValidation.sql</code> and your check of <code>dynafloDbSeq.txt</code> inside the exact same commit, you never have to guess which SQL script belonged to which release. You can compare any two dates line by line (a view called a <strong>diff</strong>, showing added lines in green and removed lines in red), and if a change ever causes trouble, you can roll back cleanly without hunting through emailed ZIP files. Next, let us open up <code>AIP/AIP-EU-COG-WORKVIEW</code> itself and see what a real Git repository looks like on disk.</p>
+
+  <div class="one-line-box">
+    <span class="box-label">In One Line</span>
+    Git is the local version-history engine on your laptop that saves whole-project snapshots (commits) across SQL, shell, <code>.PRM</code>, and YAML files together.
+  </div>
+
+  <h2 id="sec2-2">2.2 Inside a Repository: Folders, Commits, and History</h2>
+
+  <div class="fix-status">
+    <strong>Where our SQL fix is right now:</strong> Inside your local copy of the <code>AIP/AIP-EU-COG-WORKVIEW</code> repository folder on your laptop.
+  </div>
+
+  <p>A <strong>repository</strong> — almost everyone shortens this to <strong>repo</strong> — is simply one project folder that Git is watching, together with a hidden <code>.git</code> subfolder where Git stores the project's entire change history. When you open <code>AIP/AIP-EU-COG-WORKVIEW</code> on your computer, you will not see anything mysterious. It is a clean, organized tree of folders that maps directly to the Informatica and database assets your team already manages:</p>
+
+  <div class="code-caption">Real folder layout inside AIP/AIP-EU-COG-WORKVIEW</div>
+  <pre><code>AIP-EU-COG-WORKVIEW/
+├── .github/
+│   └── workflows/
+│       └── trigger-cicd.yml       # Automatic switch that starts CI/CD on flo_*.yml changes
+├── IICS/                          # IDMC asset lists, publish lists, and tag references
+├── SHELL/                         # Linux shell scripts and parameter files
+│   └── GEN_PARAM_FILE_IT.PRM      # Example parameter file copied to Linux via AWX
+├── SQLDW/
+│   └── LA_1_5/
+│       ├── prePostValidation.sql  # Our running SQL fix!
+│       └── dynafloDbSeq.txt       # Exact execution order for database scripts
+├── flo_sit.yml                    # Work Order for SIT builds (on the sit branch)
+└── flo_master.yml                 # Work Order for PROD deploys (on the master branch)</code></pre>
+
+  <p>Notice how clear the lifecycle of your edit is inside this repository. First, you have the <strong>repository</strong> itself holding all those files together. Second, you make a <strong>working edit</strong> on your laptop: you open <code>SQLDW/LA_1_5/prePostValidation.sql</code> in an editor such as VS Code, fix the validation query, and confirm that <code>prePostValidation.sql</code> is listed in the right spot inside <code>dynafloDbSeq.txt</code>. At this exact moment, the file on your disk has changed — Git calls your live files on disk the <strong>working tree</strong>. Git notices that those files are modified, but nothing has been recorded in permanent history yet.</p>
+
+  <p>Third, once you are happy with your SQL fix, you create a <strong>commit</strong>. That locks your edited <code>prePostValidation.sql</code> and <code>dynafloDbSeq.txt</code> together into a single, signed save point with a clear commit message — for example, <code>AIPDSD-28885: Fix validation query in prePostValidation.sql</code>. Fourth, over weeks and months, each new commit chains onto the previous one to form the repository's <strong>history</strong>: an unbroken, auditable timeline where any teammate or auditor can see every edit ever made, who made it, when it happened, and why.</p>
+
+  <p>Now imagine a practical problem. If ten teammates are all adding commits to the exact same timeline, what happens when you are halfway through testing your SQL fix and another teammate needs to ship an urgent production hotfix? That is exactly the problem <strong>branches</strong> solve — and where we head next.</p>
+
+  <div class="one-line-box">
+    <span class="box-label">In One Line</span>
+    A repository is your project folder plus its full history; each commit adds one permanent, labeled snapshot to that timeline.
+  </div>
+
+  <h2 id="sec2-3">2.3 Branches: Three Safe Lanes to Production</h2>
+
+  <div class="fix-status">
+    <strong>Where our SQL fix is right now:</strong> Ready to be edited safely without risking live PROD — we just need to make sure we are working in the right lane.
+  </div>
+
+  <p>Think about how Informatica environments are separated in your office. You would never edit an untested mapping directly inside your Production IDMC org while nightly loads are running. You build and test in SIT, validate in UAT, and promote to PROD only after sign-off. Git gives your code and configuration files that exact same safety separation using <strong>branches</strong>.</p>
+
+  <p>A <strong>branch</strong> is an isolated, parallel copy of the repository's timeline — think of it as a separate highway lane where changes can move forward without colliding with traffic in the other lanes. In <code>AIP/AIP-EU-COG-WORKVIEW</code>, your team relies on three main environment branches plus short-lived feature branches:</p>
+
+  
+<div class="diagram-figure">
+<svg viewBox="0 0 680 315" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif">
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="315" fill="#FAFCFF" rx="6"/>
+  <text x="340" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1F3044">Branches: Three Safe Environment Lanes (Plus Your Feature Lane)</text>
+
+  <!-- Feature lane -->
+  <rect x="18" y="48" width="128" height="34" rx="6" fill="#EEF2FF" stroke="#3F37C9" stroke-width="1.5"/>
+  <text x="82" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3730A3">feature/... lane</text>
+  <line x1="160" y1="65" x2="345" y2="65" stroke="#6366F1" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <circle cx="215" cy="65" r="7" fill="#6366F1"/>
+  <circle cx="290" cy="65" r="7" fill="#6366F1"/>
+  <text x="252" y="51" text-anchor="middle" font-size="11.5" fill="#3730A3">Edit SQL &amp; commit</text>
+  <path d="M 290 72 C 305 95, 330 112, 358 122" fill="none" stroke="#3F37C9" stroke-width="2" marker-end="url(#arr2)"/>
+  <text x="372" y="96" font-size="11.5" font-weight="600" fill="#3F37C9">PR + Review -&gt; Merge</text>
+
+  <!-- sit lane -->
+  <rect x="18" y="108" width="128" height="38" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+  <text x="82" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#0369A1">sit branch</text>
+  <line x1="160" y1="127" x2="648" y2="127" stroke="#0284C7" stroke-width="3.5"/>
+  <circle cx="190" cy="127" r="7" fill="#0284C7"/>
+  <circle cx="365" cy="127" r="8.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="480" cy="127" r="7" fill="#0284C7"/>
+  <rect x="498" y="109" width="155" height="36" rx="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.2"/>
+  <text x="575" y="125" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369A1">Build &amp; Test Lane</text>
+  <text x="575" y="139" text-anchor="middle" font-size="11" fill="#334155">Packages Build #971</text>
+
+  <!-- uat lane -->
+  <rect x="18" y="176" width="128" height="38" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="82" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#92400E">uat branch</text>
+  <line x1="160" y1="195" x2="648" y2="195" stroke="#D97706" stroke-width="3.5"/>
+  <circle cx="240" cy="195" r="7" fill="#D97706"/>
+  <circle cx="430" cy="195" r="8" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="498" y="177" width="155" height="36" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2"/>
+  <text x="575" y="193" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">QA &amp; Sign-Off Lane</text>
+  <text x="575" y="207" text-anchor="middle" font-size="11" fill="#334155">Isolated from new dev</text>
+
+  <!-- master lane -->
+  <rect x="18" y="244" width="128" height="42" rx="6" fill="#1F3044" stroke="#1F3044" stroke-width="1.8"/>
+  <text x="82" y="264" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">master branch</text>
+  <text x="82" y="279" text-anchor="middle" font-size="10.5" fill="#A5B4FC">(PROD · Protected)</text>
+  <line x1="160" y1="265" x2="648" y2="265" stroke="#1F3044" stroke-width="4"/>
+  <circle cx="220" cy="265" r="7" fill="#1F3044"/>
+  <circle cx="465" cy="265" r="9" fill="#15803D" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="498" y="245" width="155" height="40" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.4"/>
+  <text x="575" y="262" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803D">PROD Source of Truth</text>
+  <text x="575" y="277" text-anchor="middle" font-size="11" fill="#14532D">PR + Jira AIPDSD Gate</text>
+
+  <!-- Promotion arrow from sit build to master deploy -->
+  <path d="M 365 136 C 365 215, 420 248, 454 261" fill="none" stroke="#15803D" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr2)"/>
+  <rect x="200" y="220" width="194" height="20" rx="4" fill="#FAFCFF"/>
+  <text x="297" y="234" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803D">Promote #971 via flo_master.yml</text>
+</svg>
+<div class="diagram-caption">Figure 2.1 — Parallel branches keep unfinished edits in your feature or SIT lane from ever touching PROD.</div>
+</div>
+
+
+  <p>First is the <strong><code>sit</code> branch</strong>, which is your build and testing lane. When your SQL fix is ready to be compiled and checked by Jenkins, it lands on <code>sit</code> first. Because <code>sit</code> is completely separate from production, Jenkins can run SQL syntax checks, scan for dangerous statements, and package a versioned build — such as Build <code>#971</code> — with zero risk to live users.</p>
+
+  <p>Second is the <strong><code>uat</code> branch</strong>, which provides a clean middle lane for User Acceptance Testing and business sign-off. Keeping <code>uat</code> separate means brand-new development work happening on <code>sit</code> never contaminates the version that QA testers are currently signing off.</p>
+
+  <p>Third is the <strong><code>master</code> branch</strong> (many newer Git repositories call this <code>main</code>, while your office repos use the established name <code>master</code>). The <code>master</code> branch is your protected production lane — the single source of truth for PROD. Branch protection rules forbid anyone from pushing unreviewed edits directly onto <code>master</code>; every change must pass through peer review and Jira approval first.</p>
+
+  <p>Finally, when you sit down to edit <code>prePostValidation.sql</code>, good daily practice is to create a temporary <strong>feature branch</strong> off <code>sit</code> — for example, <code>feature/AIPDSD-28885-sql-fix</code>. You do your work cleanly in that side lane, and once your SQL fix is tested and ready, you ask your teammates to review and merge it into <code>sit</code>. Because each lane is isolated, your work-in-progress can never accidentally break PROD. Next, let us look at the exact six commands you type on your laptop to move your SQL fix through Git.</p>
+
+  <div class="one-line-box">
+    <span class="box-label">In One Line</span>
+    Branches (<code>sit</code>, <code>uat</code>, <code>master</code>, plus temporary feature branches) are isolated parallel lanes that keep unfinished SQL edits away from PROD.
+  </div>
+
+  <h2 id="sec2-4">2.4 Six Everyday Git Commands Explained Step by Step</h2>
+
+  <div class="fix-status">
+    <strong>Where our SQL fix is right now:</strong> Being downloaded, edited, staged, committed on your laptop, and pushed up to your company's GitHub server.
+  </div>
+
+  <p>One of the biggest myths about Git is that you need to memorize dozens of cryptic terminal commands. In reality, <strong>just six everyday commands</strong> handle roughly ninety-five percent of everything you will ever do. Even better, once you see what each command actually does to our SQL fix in <code>AIP/AIP-EU-COG-WORKVIEW</code>, they read like plain English.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 24%;">Command</th>
+        <th style="width: 34%;">Plain-English Meaning</th>
+        <th style="width: 42%;">What It Does to Our SQL Fix</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>git clone &lt;url&gt;</code></td>
+        <td>Download a repo to your laptop for the very first time.</td>
+        <td>Creates a local copy of <code>AIP/AIP-EU-COG-WORKVIEW</code> and its full history on your PC.</td>
+      </tr>
+      <tr>
+        <td><code>git pull</code></td>
+        <td>Fetch and merge newer commits from GitHub.</td>
+        <td>Brings down any changes your teammates merged into <code>sit</code> since you last worked.</td>
+      </tr>
+      <tr>
+        <td><code>git status</code></td>
+        <td>Show which files are modified or staged right now.</td>
+        <td>Confirms only <code>prePostValidation.sql</code>, <code>dynafloDbSeq.txt</code>, and <code>flo_sit.yml</code> changed — no stray scratch files.</td>
+      </tr>
+      <tr>
+        <td><code>git add &lt;file&gt;</code></td>
+        <td>Stage specific files for your next snapshot.</td>
+        <td>Places your edited SQL, sequence file, and <code>flo_sit.yml</code> into the "shipping box" before sealing it.</td>
+      </tr>
+      <tr>
+        <td><code>git commit -m "..."</code></td>
+        <td>Seal the staged files into a permanent local snapshot.</td>
+        <td>Saves the snapshot on your laptop with your name, timestamp, and Jira ID (<code>AIPDSD-28885</code>).</td>
+      </tr>
+      <tr>
+        <td><code>git push</code></td>
+        <td>Upload your local commits to GitHub.</td>
+        <td>Sends your committed branch from your laptop up to on-prem GitHub Enterprise for review.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Let us walk through that exact sequence as it looks in your terminal (or inside VS Code's Source Control panel, which runs these exact same commands behind the scenes when you click buttons). First, if you do not yet have the repository on your laptop, you run <code>git clone</code> once to download it. From that day forward, whenever you start a new task, you switch to <code>sit</code> and run <code>git pull</code> so you are starting from the freshest version of the team's code. Then you create your safe feature branch using <code>git checkout -b</code>:</p>
+
+  <div class="code-caption">Step-by-step terminal workflow for our SQL fix</div>
+  <pre><code># 1. First time only: copy the repo onto your laptop
+git clone https://&lt;your-ghes-host&gt;/AIP/AIP-EU-COG-WORKVIEW.git
+cd AIP-EU-COG-WORKVIEW
+
+# 2. Make sure your sit lane is up to date, then create a feature branch
+git checkout sit
+git pull
+git checkout -b feature/AIPDSD-28885-sql-fix
+
+# ... Edit SQLDW/LA_1_5/prePostValidation.sql, check dynafloDbSeq.txt, and update flo_sit.yml ...
+
+# 3. Check exactly what changed before saving
+git status
+
+# 4. Stage ("box up") the exact files you want in this snapshot
+git add SQLDW/LA_1_5/prePostValidation.sql SQLDW/LA_1_5/dynafloDbSeq.txt flo_sit.yml
+
+# 5. Seal the snapshot locally with a clear message and Jira ID
+git commit -m "AIPDSD-28885: Fix validation query in prePostValidation.sql and update flo_sit.yml"
+
+# 6. Upload your feature branch to on-prem GitHub Enterprise
+git push -u origin feature/AIPDSD-28885-sql-fix</code></pre>
+
+  <p>Notice one subtle, reassuring detail: <code>git status</code> is completely read-only and safe to run as often as you like. Think of it as checking your mirrors before changing lanes. Also notice the word <code>origin</code> in the final command: that is simply Git's default nickname for the remote GitHub server you cloned the repository from. Until you run <code>git push</code>, every edit and commit stays strictly on your own laptop — nobody else is affected.</p>
+
+  <div class="one-line-box">
+    <span class="box-label">In One Line</span>
+    Six daily commands — <code>clone</code>, <code>pull</code>, <code>status</code>, <code>add</code>, <code>commit</code>, and <code>push</code> (plus <code>checkout -b</code> for a feature branch) — move your SQL fix cleanly off your laptop.
+  </div>
+
+  <div class="recap-box">
+    <h3>Chapter 2 Recap — Where Our SQL Fix Is Now</h3>
+    <p>You now have all four Git fundamentals under your belt. First, Git saves whole-repository snapshots so SQL scripts, shell scripts, <code>.PRM</code> files, and YAML work orders always stay in sync. Second, you know the real folder structure inside <code>AIP/AIP-EU-COG-WORKVIEW</code>. Third, branches give your team isolated lanes — <code>sit</code>, <code>uat</code>, and <code>master</code> — so half-finished work never touches PROD. Fourth, six daily commands are enough to save and share your work confidently.</p>
+    <p><strong>Current status of our SQL fix:</strong> Edited, committed with Jira ID <code>AIPDSD-28885</code>, and pushed off your laptop! Next, in Chapter 3, let us see where that pushed branch actually lands — your company's on-premises GitHub Enterprise Server — and how your team reviews and merges it.</p>
+  </div>
+</div>
+
+
+<div class="chapter-start" id="ch3">
+  <div class="chapter-banner">
+    <div class="chapter-kicker">Chapter 3</div>
+    <h1 class="chapter-heading">GitHub and Teamwork</h1>
+  </div>
+
+  <h2 id="sec3-1">3.1 On-Prem GitHub Enterprise, Three Organizations, and Visibility</h2>
+
+  <div class="fix-status">
+    <strong>Where our SQL fix is right now:</strong> Just pushed off your laptop via <code>git push</code> — it has now landed on your company's GitHub server, waiting for your teammates to see it.
+  </div>
+
+  <p>A common point of confusion for beginners is treating <strong>Git</strong> and <strong>GitHub</strong> as the same thing. Now that you have run <code>git push</code>, the difference becomes effortless to see. <strong>Git</strong> is the version-history engine running locally on your laptop. <strong>GitHub</strong> is the shared web server where teams store their Git repositories online, inspect each other's changes, enforce permissions, and trigger automations.</p>
+
+  <p>Just as important: at work, your code does <strong>not</strong> live on public <code>github.com</code> on the open internet. Your company runs its own private <strong>on-premises GitHub Enterprise Server (GHES)</strong> hosted inside the corporate network behind the company firewall. That distinction matters whenever you read a visibility label on a repository, because even a "Public" repository inside your company's on-prem GHES is still inside your corporate firewall — never exposed to the outside internet. (On your personal <code>github.com</code> account, by contrast, "Public" really does mean visible to the entire world, which is why you keep any personal practice repo containing internal names strictly Private.)</p>
+
+  <p>Inside your on-premises GitHub Enterprise Server, repositories are grouped into top-level department folders called <strong>Organizations</strong> (usually shortened to <strong>orgs</strong>). Think of an organization like a top-level Informatica domain or IDMC sub-org that groups related teams, permissions, and projects together. Across your Informatica and data-platform work, you will regularly encounter three key organizations:</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 24%;">Organization</th>
+        <th style="width: 34%;">What Lives Here</th>
+        <th style="width: 42%;">Why It Matters to You</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>AIP</code></td>
+        <td>Roughly <strong>610 repositories</strong>, including your application repo <code>AIP/AIP-EU-COG-WORKVIEW</code> and the division rulebook <code>AIP/dynaflo-division-store</code>.</td>
+        <td>Your division's home base. Every Informatica/IDMC application repo and its division-level deployment settings live here.</td>
+      </tr>
+      <tr>
+        <td><code>Digital-DevOps</code></td>
+        <td>Central CI/CD platform repos: <code>jenkins-global-library</code>, <code>CICD-Orchestrator</code>, and reusable job templates (such as <code>job-config-flo-templates</code>).</td>
+        <td>Owned by Central DevOps. This is the shared "Dynaflo" automation factory that builds and deploys over 200+ apps.</td>
+      </tr>
+      <tr>
+        <td><code>AIP-DataBricks</code></td>
+        <td>Repositories dedicated to Databricks workloads within the broader platform ecosystem.</td>
+        <td>Separate organization so Databricks teams and Informatica teams keep permissions and tooling neatly partitioned.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Every repository inside those organizations also carries a <strong>visibility</strong> setting that controls who inside your company can read it. A <strong>Private</strong> repository restricts access strictly to explicitly approved team members and admins. An <strong>Internal</strong> repository lets anyone signed into your company's GitHub Enterprise Server view it — useful for shared documentation or internal standards. A <strong>Public</strong> repository inside on-prem GHES is open to everyone on that internal GitHub Enterprise instance, while still staying safely inside the corporate network.</p>
+
+  <p>Knowing these three organizations immediately clears up a mystery that trips up almost every newcomer: why your SQL fix lives under <code>AIP</code> while the Jenkins pipeline code that deploys it lives under <code>Digital-DevOps</code>. Now that your pushed branch is sitting inside <code>AIP/AIP-EU-COG-WORKVIEW</code> on GHES, how does it safely join the team's shared <code>sit</code> branch? That brings us to Pull Requests.</p>
+
+  <div class="one-line-box">
+    <span class="box-label">In One Line</span>
+    Your work code lives on an internal, on-premises GitHub Enterprise Server organized into <code>AIP</code> (~610 repos), <code>Digital-DevOps</code>, and <code>AIP-DataBricks</code>, with Private, Internal, or Public (in-network) visibility.
+  </div>
+
+  <h2 id="sec3-2">3.2 Pull Requests, Peer Review, and Merging With an AIPDSD Jira ID</h2>
+
+  <div class="fix-status">
+    <strong>Where our SQL fix is right now:</strong> Pushed on your feature branch <code>feature/AIPDSD-28885-sql-fix</code> inside <code>AIP/AIP-EU-COG-WORKVIEW</code> on on-prem GitHub Enterprise, ready for teammates to inspect.
+  </div>
+
+  <p>Remember how we said earlier that important branches like <code>sit</code> and <code>master</code> are protected so nobody can push untested changes straight into them? Instead of pushing directly, your team uses a <strong>Pull Request</strong> — almost always called a <strong>PR</strong>. A Pull Request is simply a formal, polite request inside GitHub saying to your teammates: <em>"I finished my SQL fix on my feature branch. Please look over the exact lines I changed, and if everything looks solid, let us merge it into <code>sit</code>."</em></p>
+
+  <div class="analogy-box">
+    <span class="box-label">Informatica Comparison</span>
+    If you have ever walked a peer through an Informatica Deployment Group or asked a senior admin to double-check your PowerCenter XML export before promoting it, a Pull Request is the exact same peer-review checkpoint — except GitHub displays every changed line automatically and permanently records who signed off.
+  </div>
+
+  <p>Moving our SQL fix through a Pull Request follows four calm, predictable steps. In <strong>Step 1 (Open the PR)</strong>, you open <code>AIP/AIP-EU-COG-WORKVIEW</code> in Chrome on your company's GitHub Enterprise Server and click to open a Pull Request comparing your feature branch (the <em>compare branch</em>) against <code>sit</code> (the <em>base branch</em>). GitHub immediately renders a clean, side-by-side <strong>diff</strong> showing every line added in green and every line removed in red across <code>SQLDW/LA_1_5/prePostValidation.sql</code>, <code>dynafloDbSeq.txt</code>, and <code>flo_sit.yml</code>.</p>
+
+  <p>In <strong>Step 2 (Link the Jira Ticket)</strong>, you include your <code>AIPDSD</code> Jira ticket ID — for example, <code>AIPDSD-28885</code> — right in the Pull Request title and commit message. That small habit is pure gold during audits and troubleshooting: months later, anyone looking at the Jira ticket can trace directly to the exact SQL lines that changed, and anyone looking at GitHub history can trace straight back to the business ticket that authorized the fix.</p>
+
+  <p>In <strong>Step 3 (Peer Review)</strong>, one or more teammates inspect your diff. They check that your SQL logic in <code>prePostValidation.sql</code> is sound, that <code>dynafloDbSeq.txt</code> lists the script in the right sequence, and that no accidental typo or unintended file crept in. If they spot an issue, they leave a comment directly on the exact line of SQL and click <em>Request changes</em>; you push a quick follow-up commit to the same feature branch, and the PR updates automatically. When everything looks right, they click <em>Approve</em>.</p>
+
+  <p>Finally, in <strong>Step 4 (Merge)</strong>, once required approvals are green and any automated checks pass, you (or a reviewer) click <strong>Merge</strong>. GitHub combines your feature branch's commits cleanly into <code>sit</code>, permanently logs who requested the change, who approved it, and the exact timestamp, and hands the baton straight to your automated CI/CD pipeline.</p>
+
+  <div class="one-line-box">
+    <span class="box-label">In One Line</span>
+    A Pull Request links your SQL diff to an <code>AIPDSD</code> Jira ticket (like <code>AIPDSD-28885</code>), gives a teammate a clean side-by-side review, and records a permanent approval trail when merged.
+  </div>
+
+  <div class="recap-box">
+    <h3>Chapter 3 Recap — Where Our SQL Fix Is Now</h3>
+    <p>In Chapter 3, your SQL fix left your laptop and entered the team workflow. You now know that your code stays inside your corporate firewall on an on-prem GitHub Enterprise Server, split cleanly across <code>AIP</code>, <code>Digital-DevOps</code>, and <code>AIP-DataBricks</code>. You also saw how a Pull Request ties your change to an <code>AIPDSD</code> Jira ticket and puts a human pair of eyes between your edit and the shared branch.</p>
+    <p><strong>Current status of our SQL fix:</strong> Peer-reviewed, approved, and merged into the <code>sit</code> branch of <code>AIP/AIP-EU-COG-WORKVIEW</code>! Before we watch Jenkins wake up and build it, let us answer the single biggest question Informatica admins ask when they explore this setup: <em>why does one deployment involve three separate repositories?</em> That is Chapter 4.</p>
+  </div>
+</div>
+
+
+<div class="chapter-start" id="ch4">
+  <div class="chapter-banner">
+    <div class="chapter-kicker">Chapter 4</div>
+    <h1 class="chapter-heading">Your Real Setup and Why Three Repositories</h1>
+  </div>
+
+  <h2 id="sec4-1">4.1 The Factory Model: Toolbox, Rulebook, and Work Order</h2>
+
+  <div class="fix-status">
+    <strong>Where our SQL fix is right now:</strong> Merged into <code>sit</code> inside <code>AIP/AIP-EU-COG-WORKVIEW</code>. Before automation runs, let us see the three repositories that work together to deploy it.
+  </div>
+
+  <p>Almost every Informatica administrator who opens office GitHub for the first time asks the exact same sensible question: <em>"Why isn't everything in one repository? Why are there hundreds of repos just to deploy Informatica and SQL changes?"</em> The answer becomes crystal clear the moment you picture a well-run factory with three separate roles — a <strong>Toolbox</strong>, a <strong>Rulebook</strong>, and a <strong>Work Order</strong> — coordinated by a central <strong>Traffic Controller</strong>.</p>
+
+  
+<div class="diagram-figure">
+<svg viewBox="0 0 680 390" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif">
+  <defs>
+    <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F3044"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="390" fill="#FAFCFF" rx="6"/>
+  <text x="340" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1F3044">Why Three Repositories? Toolbox, Rulebook, and Work Order</text>
+
+  <!-- Box 1: Toolbox -->
+  <rect x="18" y="46" width="202" height="170" rx="8" fill="#F8FAFC" stroke="#1F3044" stroke-width="1.8"/>
+  <rect x="18" y="46" width="202" height="34" rx="8" fill="#1F3044"/>
+  <rect x="18" y="70" width="202" height="10" fill="#1F3044"/>
+  <text x="119" y="68" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">1. THE TOOLBOX</text>
+  <text x="119" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3F37C9">Digital-DevOps/</text>
+  <text x="119" y="116" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3F37C9">jenkins-global-library</text>
+  <text x="119" y="138" text-anchor="middle" font-size="11.5" fill="#334155">Owner: Central DevOps</text>
+  <text x="119" y="158" text-anchor="middle" font-size="11.5" fill="#334155">Reusable Groovy, Python</text>
+  <text x="119" y="175" text-anchor="middle" font-size="11.5" fill="#334155">&amp; Shell steps (200+ apps).</text>
+  <text x="119" y="198" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">App teams do NOT edit this.</text>
+
+  <!-- Box 2: Rulebook -->
+  <rect x="239" y="46" width="202" height="170" rx="8" fill="#EEF2FF" stroke="#3F37C9" stroke-width="2"/>
+  <rect x="239" y="46" width="202" height="34" rx="8" fill="#3F37C9"/>
+  <rect x="239" y="70" width="202" height="10" fill="#3F37C9"/>
+  <text x="340" y="68" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">2. THE RULEBOOK</text>
+  <text x="340" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F3044">AIP/</text>
+  <text x="340" y="116" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F3044">dynaflo-division-store</text>
+  <text x="340" y="138" text-anchor="middle" font-size="11.5" fill="#334155">Owner: AIP Division</text>
+  <text x="340" y="158" text-anchor="middle" font-size="11.5" fill="#334155">v1/AIP-EU-COG-WORKVIEW.yml</text>
+  <text x="340" y="175" text-anchor="middle" font-size="11.5" fill="#334155">Hosts, cred IDs, approvers.</text>
+  <text x="340" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3F37C9">Separate sit / uat / master</text>
+
+  <!-- Box 3: Work Order -->
+  <rect x="460" y="46" width="202" height="170" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+  <rect x="460" y="46" width="202" height="34" rx="8" fill="#15803D"/>
+  <rect x="460" y="70" width="202" height="10" fill="#15803D"/>
+  <text x="561" y="68" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">3. THE WORK ORDER</text>
+  <text x="561" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532D">AIP/</text>
+  <text x="561" y="116" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532D">AIP-EU-COG-WORKVIEW</text>
+  <text x="561" y="138" text-anchor="middle" font-size="11.5" fill="#334155">Owner: App Team</text>
+  <text x="561" y="158" text-anchor="middle" font-size="11.5" fill="#334155">SQL, IICS, SHELL, .PRM</text>
+  <text x="561" y="175" text-anchor="middle" font-size="11.5" fill="#334155">+ flo_sit.yml / flo_master.yml</text>
+  <text x="561" y="198" text-anchor="middle" font-size="11" font-weight="600" fill="#15803D">Says WHAT to run this time.</text>
+
+  <!-- Arrows down into Traffic Controller -->
+  <path d="M 340 216 L 340 250" fill="none" stroke="#1F3044" stroke-width="2.2" marker-end="url(#arr3)"/>
+  <path d="M 561 216 L 561 236 L 455 236 L 455 250" fill="none" stroke="#1F3044" stroke-width="2.2" marker-end="url(#arr3)"/>
+  <path d="M 119 216 L 119 312 L 152 312" fill="none" stroke="#1F3044" stroke-width="2.2" marker-end="url(#arr3)"/>
+
+  <!-- Traffic Controller Box -->
+  <rect x="158" y="255" width="465" height="114" rx="8" fill="#1F3044" stroke="#1F3044"/>
+  <text x="390" y="281" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">4. THE TRAFFIC CONTROLLER: Digital-DevOps/CICD-Orchestrator</text>
+  <text x="390" y="304" text-anchor="middle" font-size="12.5" fill="#E0E7FF">Joins Rulebook + Work Order using app.name (AIP-EU-COG-WORKVIEW)</text>
+  <rect x="172" y="317" width="436" height="36" rx="5" fill="#3F37C9"/>
+  <text x="390" y="340" text-anchor="middle" font-size="12.2" font-weight="700" fill="#FFFFFF">SECURITY LOCK: "DIVISION WINS" — App cannot override PROD rules</text>
+</svg>
+<div class="diagram-caption">Figure 4.1 — The 3-repository architecture plus CICD-Orchestrator, enforcing the "Division Wins" security lock.</div>
+</div>
+
+
+  <p>The first repository is <strong>The Toolbox: <code>Digital-DevOps/jenkins-global-library</code></strong>. Owned by Central DevOps, this shared library holds reusable Groovy, Python, and Shell scripts that know how to perform every heavy deployment task: validating SQL scripts, running Informatica's <code>iics</code> CLI for export, import, publish, and backup, uploading and downloading ZIP packages in Nexus, pulling secrets from Conjur and Azure Key Vault, invoking AWX playbooks to copy Linux files, and creating Jira approval tickets. Over <strong>200+ applications</strong> share this single toolbox. When Central DevOps fixes a bug or upgrades an <code>iics</code> step once here, every single application benefits immediately — and application teams never have to write or maintain Jenkins pipeline code themselves.</p>
+
+  <p>The second repository is <strong>The Rulebook: <code>AIP/dynaflo-division-store</code></strong>. There is one division store per GitHub organization, owned by AIP division leads and platform administrators. Inside its <code>v1/</code> folder sits one YAML file per application — for our running example, <code>v1/AIP-EU-COG-WORKVIEW.yml</code>. This file defines <em>where and how</em> the application is allowed to deploy: which pipeline template to use, which Jenkins worker machine (agent label) runs the job, which database hosts belong to SIT versus PROD, which credential IDs to fetch, which Linux servers AWX is permitted to touch, and who must approve PROD deployments in Jira.</p>
+
+  <p>The third repository is <strong>The Work Order: <code>AIP/AIP-EU-COG-WORKVIEW</code></strong> (and every other application team's own repository). Owned by the application team, it holds the team's actual code — SQL scripts, IDMC asset lists, shell scripts, and <code>.PRM</code> parameter files — plus tiny branch control files named <code>flo_sit.yml</code> (on <code>sit</code>), <code>flo_uat.yml</code> (on <code>uat</code>), and <code>flo_master.yml</code> (on <code>master</code>). Notice that the Work Order contains zero deployment logic and zero passwords. It simply fills in a short form saying <em>what</em> to run this time.</p>
+
+  <p>Tying those three repositories together is <strong>The Traffic Controller: <code>Digital-DevOps/CICD-Orchestrator</code></strong>. Whenever a deployment starts, the orchestrator fetches the app's Rulebook entry from <code>AIP/dynaflo-division-store</code>, merges it with the app's Work Order (<code>flo_&lt;branch&gt;.yml</code>), validates the combined settings, selects the right pipeline template, and launches Jenkins using tools from the shared Toolbox. Next, let us open the Rulebook itself and see why its branch structure and merge rule are such a strong security lock.</p>
+
+  <div class="one-line-box">
+    <span class="box-label">In One Line</span>
+    Your CI/CD factory separates <em>how</em> to deploy (Toolbox: <code>jenkins-global-library</code>), <em>where and under what rules</em> (Rulebook: <code>dynaflo-division-store</code>), and <em>what to ship today</em> (Work Order: <code>AIP-EU-COG-WORKVIEW</code>).
+  </div>
+
+  <h2 id="sec4-2">4.2 Inside the Rulebook: Per-Environment Branches and "Division Wins"</h2>
+
+  <div class="fix-status">
+    <strong>Where our SQL fix is right now:</strong> Ready on <code>sit</code>, where the orchestrator is about to look up its matching rules inside <code>AIP/dynaflo-division-store</code>.
+  </div>
+
+  <p>When you open <code>AIP/dynaflo-division-store</code> on your company's GitHub Enterprise Server, two design choices immediately stand out — and both exist specifically to protect production from human error.</p>
+
+  <p>The first crucial detail is that <strong>the Rulebook has its own <code>sit</code>, <code>uat</code>, and <code>master</code> branches</strong>. That means the exact same filename, <code>v1/AIP-EU-COG-WORKVIEW.yml</code>, holds completely different environment settings depending on which branch you are viewing. Compare the two branches side by side for our WORKVIEW application:</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 28%;">Setting in <code>v1/AIP-EU-COG-WORKVIEW.yml</code></th>
+        <th style="width: 34%;">On the <code>sit</code> Branch</th>
+        <th style="width: 38%;">On the <code>master</code> Branch (PROD)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>SQL Database Host</strong></td>
+        <td><code>aip-eu-explore-sit-sqldw-server</code></td>
+        <td><code>aip-eu-prod-sqldw-server</code></td>
+      </tr>
+      <tr>
+        <td><strong>DB Credential ID</strong></td>
+        <td>SIT credential name (ID only)</td>
+        <td>PROD credential name (ID only)</td>
+      </tr>
+      <tr>
+        <td><strong>Ansible Server Limit</strong></td>
+        <td>SIT Linux server group</td>
+        <td>PROD Linux server group</td>
+      </tr>
+      <tr>
+        <td><strong>PROD Approvers</strong></td>
+        <td>None (so SIT builds stay fast)</td>
+        <td>List of ~20+ master approvers for Jira <code>AIPDSD</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Look carefully at the second row of that table: <strong>the Rulebook never stores real passwords</strong>. It stores only <strong>credential IDs</strong> — short labels such as <code>credentialId</code>, <code>buildCredentialId</code>, or <code>deployCredentialId</code>. When Jenkins actually runs the job later, it hands that ID to CyberArk Conjur or the Jenkins credential store and receives the real password strictly in memory at runtime. Even if someone reads the YAML file in Git, there is not a single secret exposed.</p>
+
+  <p>The second crucial detail is the <strong>"Division Wins" merge rule</strong>, which acts as an ironclad governance lock. Right before Jenkins starts, <code>CICD-Orchestrator</code> combines two YAML files into one effective configuration: the division store's <code>v1/AIP-EU-COG-WORKVIEW.yml</code> and the app repo's <code>flo_&lt;branch&gt;.yml</code>. If both files happen to define the same setting, <strong>the division store value always wins</strong>. Even if a developer accidentally — or intentionally — typed a production server name into <code>flo_sit.yml</code> or tried to erase the approver list inside <code>flo_master.yml</code>, <code>AIP/dynaflo-division-store</code> silently overwrites it. Application teams can never bypass division governance, point a SIT job at PROD, or skip PROD approvals.</p>
+
+  <p>Now that you have seen the locked Rulebook, let us open your own application repository's Work Order files — <code>flo_sit.yml</code> and <code>flo_master.yml</code> — and read every key in plain English.</p>
+
+  <div class="one-line-box">
+    <span class="box-label">In One Line</span>
+    <code>AIP/dynaflo-division-store</code> stores environment hosts, credential IDs (never passwords), and approvers on separate <code>sit</code>/<code>uat</code>/<code>master</code> branches — and under the "Division Wins" rule, an app repo can never override them.
+  </div>
+
+  <h2 id="sec4-3">4.3 Inside the Work Order: Reading <code>flo_sit.yml</code> and <code>flo_master.yml</code> Key by Key</h2>
+
+  <div class="fix-status">
+    <strong>Where our SQL fix is right now:</strong> Paired with its Work Order in <code>AIP/AIP-EU-COG-WORKVIEW</code> — <code>flo_sit.yml</code> for our SIT build, and later <code>flo_master.yml</code> for PROD.
+  </div>
+
+  <p>Every application repository carries its own copies of the branch control files — teams never share one common <code>flo</code> file. The CI/CD framework automatically picks the right file based on the branch name: <code>flo_sit.yml</code> on <code>sit</code>, <code>flo_uat.yml</code> on <code>uat</code>, and <code>flo_master.yml</code> on <code>master</code>. Because the deployment logic lives in the Toolbox and the environment servers live in the Rulebook, these Work Order files stay short and focused.</p>
+
+  <p>To make this completely concrete, compare what our WORKVIEW Work Order looks like during a SIT build versus a PROD promotion:</p>
+
+  <div class="code-caption">Work Order 1 — flo_sit.yml (on the sit branch: build and package our SQL fix)</div>
+  <pre><code>release: build
+deploy_override: DB          # Can be DB, IICS, LScripts, or combinations like DB,IICS
+folderPath: SQLDW/LA_1_5/    # Points directly to prePostValidation.sql &amp; dynafloDbSeq.txt
+tagName: "&lt;idmc-asset-tag&gt;"  # Used when exporting tagged IDMC assets via iics CLI
+publishEnabled: false
+publishFilePath: ""
+r360_target_path: NA
+scripts_target_path: NA
+params_target_path: NA
+notification_users: "team-email@company.com"
+
+# --- Metadata block (marked "do not modify") ---
+app:
+  code: AIP_EU_COG_WORKVIEW  # Jenkins job name prefix (branch added as suffix)
+  name: AIP-EU-COG-WORKVIEW  # JOIN KEY -> v1/AIP-EU-COG-WORKVIEW.yml
+artifacts: "AIP-EU-COG-WORKVIEW.zip: iics/sit"
+poll_interval: disable       # GitHub Actions pushes; Jenkins never polls</code></pre>
+
+  <div class="code-caption">Work Order 2 — flo_master.yml (on the master branch: promote tested Build #971 to PROD)</div>
+  <pre><code>release: deploy           # Deploy existing ZIP (NO rebuild!)
+build_number: 971         # Exact Nexus build tested on SIT
+source_env: sit           # Which env's Nexus ZIP to fetch
+deploy_override: DB
+folderPath: SQLDW/LA_1_5/
+notification_users: "team-email@company.com"
+# (Same metadata block: app.code, app.name: AIP-EU-COG-WORKVIEW, poll_interval: disable)</code></pre>
+
+  <p>Let us walk through every key you will ever see across these Work Order files so none of them ever feel mysterious when you review a teammate's Pull Request:</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 28%;">Key in <code>flo_*.yml</code></th>
+        <th style="width: 72%;">Plain-English Meaning</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>release</code></td>
+        <td>Chooses what kind of run this is. <code>build</code> builds and packages the artifact only; <code>deploy</code> deploys an existing built package from Nexus; <code>build_deploy</code> does both. Database scripts execute only when <code>release</code> is <code>deploy</code> or <code>build_deploy</code>.</td>
+      </tr>
+      <tr>
+        <td><code>deploy_override</code></td>
+        <td>Tells the pipeline which deployment modules to run: <code>DB</code> (database scripts), <code>IICS</code> (IDMC assets), <code>LScripts</code> (Linux files), or combinations such as <code>DB,IICS</code>.</td>
+      </tr>
+      <tr>
+        <td><code>folderPath</code></td>
+        <td>Points to the folder holding the SQL scripts for this run — for our fix, <code>SQLDW/LA_1_5/</code>.</td>
+      </tr>
+      <tr>
+        <td><code>tagName</code></td>
+        <td>The IDMC tag attached to the mappings or taskflows you want to promote. During a build, Jenkins runs <code>iics list -q "tag==&lt;tag&gt;"</code> and then <code>iics export</code> for those exact objects.</td>
+      </tr>
+      <tr>
+        <td><code>publishEnabled</code> &amp; <code>publishFilePath</code></td>
+        <td>Controls publishing IDMC taskflows after import via <code>iics publish -f &lt;file&gt;</code>, where the file lists <code>.TASKFLOW</code> paths. <em>(Note: no shared-library code was found reading <code>publishEnabled</code> directly — see our "Not Yet Confirmed" list in Chapter 5.)</em></td>
+      </tr>
+      <tr>
+        <td><code>r360_target_path</code>, <code>scripts_target_path</code>, <code>params_target_path</code></td>
+        <td>Destination folders on the Linux Informatica server, or <code>NA</code> to skip. When used by the AWX Linux playbook, the ZIP must contain flat <code>Param/</code>, <code>Scripts/</code>, and <code>R360/</code> folders (no subfolders). Allowed extensions are strict: parameter files must be <code>.par</code>, <code>.parm</code>, or <code>.prm</code>; R360 files must be <code>.csv</code>; scripts must be <code>.sh</code>, <code>.ksh</code>, <code>.sql</code>, <code>.head</code>, <code>.template</code>, <code>.env</code>, <code>.lst</code>, or <code>.conf</code>.</td>
+      </tr>
+      <tr>
+        <td><code>notification_users</code></td>
+        <td>Email address(es) that receive build and deployment status notifications.</td>
+      </tr>
+      <tr>
+        <td><code>build_number</code> &amp; <code>source_env</code></td>
+        <td>Used on <code>flo_master.yml</code> (for example, <code>build_number: 971</code> and <code>source_env: sit</code>) to pull the exact tested ZIP package from Nexus without rebuilding from source.</td>
+      </tr>
+      <tr>
+        <td><code>app.name</code> <em>(metadata)</em></td>
+        <td><strong>The join key!</strong> <code>CICD-Orchestrator</code> uses <code>app.name</code> (<code>AIP-EU-COG-WORKVIEW</code>) to locate and fetch <code>v1/AIP-EU-COG-WORKVIEW.yml</code> from <code>AIP/dynaflo-division-store</code>. Never modify the metadata block casually.</td>
+      </tr>
+      <tr>
+        <td><code>app.code</code> <em>(metadata)</em></td>
+        <td>Per the file's own comment, the base name of the Jenkins job, with the branch name added as a suffix (for example, <code>_sit</code>).</td>
+      </tr>
+      <tr>
+        <td><code>artifacts</code> &amp; <code>poll_interval</code> <em>(metadata)</em></td>
+        <td><code>artifacts</code> names the package ZIP and path (e.g., <code>&lt;app-name&gt;.zip: iics/sit</code>; the code reading it was not visible). <code>poll_interval</code> is set to <code>disable</code> / <code>disabled</code> because Jenkins never polls Git on a timer — GitHub Actions triggers it instead.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>By contrast, fields like <code>app_type</code> (e.g., <code>iics</code>), <code>deploy_type</code>, <code>jenkins_template</code> (e.g., <code>pipeline_managed</code>), <code>override_slave_label</code>, <code>hostEndpoint</code>, <code>dbName</code>, <code>podHostName</code>, <code>ansibleServerLimit</code>, <code>ansibleCredentialName</code>, <code>sql_validation_approvers</code>, <code>non-dev-environments</code>, <code>approvers</code>, <code>jira.*</code>, and <code>code_scanner</code> all stay locked inside the Rulebook (<code>v1/&lt;app-name&gt;.yml</code>). Next, let us zoom out and see who owns each piece — and how more than a hundred teams use this architecture every day without ever stepping on each other.</p>
+
+  <div class="one-line-box">
+    <span class="box-label">In One Line</span>
+    <code>flo_sit.yml</code> requests a new packaged build (<code>release: build</code>) while <code>flo_master.yml</code> promotes a tested Nexus number (<code>release: deploy</code>, <code>build_number: 971</code>) — and <code>app.name</code> links both to the division Rulebook.
+  </div>
+
+  <h2 id="sec4-4">4.4 Who Owns What — and Why 100+ Teams Never Collide</h2>
+
+  <div class="fix-status">
+    <strong>Where our SQL fix is right now:</strong> Properly scoped inside its own isolated repository, ready to enter the shared pipeline alongside ~300 other AIP applications without colliding with any of them.
+  </div>
+
+  <p>With roughly 610 repositories in the <code>AIP</code> organization, roughly 300 application entries in <code>AIP/dynaflo-division-store</code>, and over a hundred application teams releasing every week, you might wonder why teams do not constantly break each other's deployments. The secret is clear ownership combined with four built-in anti-collision guardrails.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 26%;">Owner</th>
+        <th style="width: 74%;">What They Own and Control</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Central DevOps</strong></td>
+        <td>The shared Toolbox (<code>Digital-DevOps/jenkins-global-library</code>, protected by a <code>CODEOWNERS</code> file that requires DevOps review), pipeline templates, <code>CICD-Orchestrator</code>, Jenkins job setup, and secrets vault integration.</td>
+      </tr>
+      <tr>
+        <td><strong>AIP Division &amp; Platform Owners</strong></td>
+        <td>Entries inside <code>AIP/dynaflo-division-store</code> (~300 app files). Changes to target hosts, credential IDs, or approver lists go through them.</td>
+      </tr>
+      <tr>
+        <td><strong>Application Team</strong></td>
+        <td>Their own app repo code (<code>SQLDW/</code>, <code>IICS/</code>, <code>SHELL/</code>), editable <code>flo_*.yml</code> fields, notification lists, tagging IDMC assets, opening PRs, SIT testing, and picking <code>build_number</code> for PROD.</td>
+      </tr>
+      <tr>
+        <td><strong>Master Approvers</strong></td>
+        <td>Review and approve the Jira "Deploy" ticket in <code>AIPDSD</code> before any PROD deployment can proceed.</td>
+      </tr>
+      <tr>
+        <td><strong>Informatica Admin Team (Your Role)</strong></td>
+        <td>IDMC orgs, service-user roles and permissions, connections, runtime environments, operational admin tasks (users, groups, connections, projects, Secure Agent restarts), and troubleshooting IDMC-side failures using Jenkins Console Output and IDMC Monitor.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Those clear boundaries create <strong>four anti-collision guardrails</strong> that keep parallel work peaceful. First is <strong>Repository Isolation</strong>: because each application gets its own repository, your edit to <code>prePostValidation.sql</code> in <code>AIP/AIP-EU-COG-WORKVIEW</code> cannot possibly touch another team's files or release schedule — Team A can ship on Monday while Team B ships on Friday, keeping the <em>blast radius</em> (the maximum damage one mistake can cause) strictly inside one app. Second is <strong>One File Per App</strong> inside the Rulebook: ~300 division YAML files sit neatly side by side under <code>v1/</code> without merge conflicts. Third is <strong><code>CODEOWNERS</code></strong> on the shared library, guaranteeing Central DevOps reviews every change to shared automation code. Fourth is <strong>Division Wins</strong>, preventing any app Work Order from overriding another environment's hosts or approvers. Separate Jenkins jobs (typically one per app per branch) and unique Nexus build numbers complete the isolation.</p>
+
+  <p>Why not merge everything into one giant repository to simplify things? Because if you copied shared library code into 200+ app repos, fixing one bug would require 200+ manual edits; and if you put all teams into one shared repo, everyone would constantly hit merge conflicts, expose each other's code, and mix unrelated histories together. Keeping three clean layers is actually what makes the whole system simple to operate.</p>
+
+  <div class="one-line-box">
+    <span class="box-label">In One Line</span>
+    Clear ownership across Central DevOps, AIP Division, App Teams, and Informatica Admins — backed by Repo Isolation, One File Per App, <code>CODEOWNERS</code>, and Division Wins — lets 100+ teams deploy daily without colliding.
+  </div>
+
+  <div class="recap-box">
+    <h3>Chapter 4 Recap — Where Our SQL Fix Is Now</h3>
+    <p>You now understand the entire three-repository architecture: the Toolbox (<code>Digital-DevOps/jenkins-global-library</code>), the Rulebook (<code>AIP/dynaflo-division-store</code> with separate <code>sit</code>/<code>uat</code>/<code>master</code> branches and "Division Wins"), and the Work Order (<code>AIP/AIP-EU-COG-WORKVIEW</code> with <code>flo_sit.yml</code> and <code>flo_master.yml</code> linked by <code>app.name</code>). You also know exactly where your Informatica Admin responsibilities fit.</p>
+    <p><strong>Current status of our SQL fix:</strong> Merged on <code>sit</code> with <code>flo_sit.yml</code> updated. Now comes the most exciting part of the entire journey — Chapter 5, where we watch the automation wake up and carry your SQL fix through SIT Build <code>#971</code> all the way to PROD.</p>
+  </div>
+</div>
+
+
+<div class="chapter-start" id="ch5">
+  <div class="chapter-banner">
+    <div class="chapter-kicker">Chapter 5</div>
+    <h1 class="chapter-heading">Your Change Travels to PROD</h1>
+  </div>
+
+  <h2 id="sec5-1">5.1 How Deployments Wake Up (and Why Jenkins Trigger Boxes Are Unchecked)</h2>
+
+  <div class="fix-status">
+    <strong>Where our SQL fix is right now:</strong> Just merged into the <code>sit</code> branch of <code>AIP/AIP-EU-COG-WORKVIEW</code>, with <code>flo_sit.yml</code> updated. Now the automated assembly line wakes up.
+  </div>
+
+  <p>This is the part of your company's CI/CD setup that trips up almost everyone at first — and once you see it clearly, a major mystery disappears overnight. Earlier, when you looked inside Jenkins job configurations such as <code>AIP_EU_COG_BROKER_sit</code>, you may have noticed that <strong>all of the Build Trigger checkboxes were completely unchecked</strong>, and inside <code>flo_sit.yml</code> you saw <code>poll_interval: disable</code>. If Jenkins is not checking GitHub on a timer and has no trigger boxes checked, how on earth does a deployment ever start?</p>
+
+  <p>The answer is that <strong>Jenkins does not watch GitHub at all — GitHub pushes the trigger to Jenkins through GitHub Actions and <code>CICD-Orchestrator</code></strong>. Here is the exact four-step chain that fires the second your Pull Request merges:</p>
+
+  
+<div class="diagram-figure">
+<svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif">
+  <defs>
+    <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3F37C9"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="330" fill="#FAFCFF" rx="6"/>
+  <text x="340" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1F3044">How a Merged Pull Request Wakes Up Jenkins (Push, Not Poll)</text>
+
+  <!-- Step 1 -->
+  <rect x="24" y="48" width="185" height="86" rx="7" fill="#EEF2FF" stroke="#3F37C9" stroke-width="1.8"/>
+  <text x="116" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3F37C9">1. PR Merged</text>
+  <text x="116" y="90" text-anchor="middle" font-size="12" fill="#1E293B">Push lands on sit or</text>
+  <text x="116" y="108" text-anchor="middle" font-size="12" fill="#1E293B">master in WORKVIEW.</text>
+
+  <line x1="209" y1="91" x2="238" y2="91" stroke="#3F37C9" stroke-width="2.2" marker-end="url(#arr4)"/>
+
+  <!-- Decision Diamond / Filter Box -->
+  <rect x="243" y="48" width="195" height="86" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+  <text x="340" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B45309">2. Smart Path Filter</text>
+  <text x="340" y="90" text-anchor="middle" font-size="12" fill="#1E293B">Did **/flo_*.yml</text>
+  <text x="340" y="108" text-anchor="middle" font-size="12" fill="#1E293B">actually change?</text>
+
+  <!-- NO path -->
+  <line x1="438" y1="91" x2="480" y2="91" stroke="#DC2626" stroke-width="2"/>
+  <text x="459" y="83" text-anchor="middle" font-size="11.5" font-weight="700" fill="#DC2626">NO</text>
+  <rect x="482" y="58" width="174" height="66" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+  <text x="569" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B91C1C">Stop — No Deploy</text>
+  <text x="569" y="104" text-anchor="middle" font-size="11.5" fill="#7F1D1D">README or SQL-only edits</text>
+  <text x="569" y="118" text-anchor="middle" font-size="11.5" fill="#7F1D1D">never launch a build.</text>
+
+  <!-- YES path down and left to Step 3 -->
+  <path d="M 340 134 L 340 154 L 126 154 L 126 168" fill="none" stroke="#15803D" stroke-width="2.4" marker-end="url(#arr4)"/>
+  <text x="235" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#15803D">YES — fire workflow</text>
+
+  <!-- Step 3: GitHub Actions -->
+  <rect x="24" y="173" width="205" height="132" rx="7" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.8"/>
+  <text x="126" y="196" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0369A1">3. GitHub Actions</text>
+  <text x="126" y="218" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1E293B">.github/workflows/</text>
+  <text x="126" y="235" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1E293B">trigger-cicd.yml</text>
+  <text x="126" y="260" text-anchor="middle" font-size="11.5" fill="#334155">Calls central orchestrator</text>
+  <text x="126" y="278" text-anchor="middle" font-size="11.5" fill="#334155">automatically on push.</text>
+
+  <!-- Connect YES line into Step 3 or Step 4: actually Step 3 is triggered by YES -->
+  <line x1="229" y1="239" x2="256" y2="239" stroke="#3F37C9" stroke-width="2.2" marker-end="url(#arr4)"/>
+
+  <!-- Step 4: Orchestrator -->
+  <rect x="261" y="173" width="205" height="132" rx="7" fill="#1F3044" stroke="#1F3044"/>
+  <text x="363" y="196" text-anchor="middle" font-size="12.5" font-weight="700" fill="#A5B4FC">4. CICD-Orchestrator</text>
+  <text x="363" y="219" text-anchor="middle" font-size="11.5" fill="#F1F5F9">1. Fetch v1/WORKVIEW.yml</text>
+  <text x="363" y="238" text-anchor="middle" font-size="11.5" fill="#F1F5F9">2. Merge (Division Wins)</text>
+  <text x="363" y="257" text-anchor="middle" font-size="11.5" fill="#F1F5F9">3. Validate schema_version</text>
+  <text x="363" y="276" text-anchor="middle" font-size="11.5" fill="#F1F5F9">4. Pick template &amp; call API</text>
+  <text x="363" y="294" text-anchor="middle" font-size="11" fill="#93C5FD">(e.g. iics_dbdeployment)</text>
+
+  <line x1="466" y1="239" x2="493" y2="239" stroke="#3F37C9" stroke-width="2.2" marker-end="url(#arr4)"/>
+
+  <!-- Step 5: Jenkins -->
+  <rect x="498" y="173" width="160" height="132" rx="7" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+  <text x="578" y="196" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803D">5. Jenkins Job</text>
+  <text x="578" y="220" text-anchor="middle" font-size="11.5" fill="#1E293B">Starts immediately</text>
+  <text x="578" y="238" text-anchor="middle" font-size="11.5" fill="#1E293B">via API call.</text>
+  <text x="578" y="264" text-anchor="middle" font-size="11" font-weight="700" fill="#14532D">Trigger boxes stay</text>
+  <text x="578" y="281" text-anchor="middle" font-size="11" font-weight="700" fill="#14532D">UNCHECKED!</text>
+</svg>
+<div class="diagram-caption">Figure 5.1 — Why Jenkins trigger checkboxes are unchecked: GitHub Actions pushes to Jenkins through CICD-Orchestrator.</div>
+</div>
+
+
+  <p>In <strong>Step 1</strong>, your Pull Request merges into <code>sit</code> (or later into <code>master</code>), creating a push event inside <code>AIP/AIP-EU-COG-WORKVIEW</code>. Inside every AIP application repository sits a small <strong>GitHub Actions</strong> workflow file at <code>.github/workflows/trigger-cicd.yml</code>. (GitHub Actions is GitHub's built-in automation runner that watches for events in a repository.)</p>
+
+  <p>In <strong>Step 2</strong>, that workflow checks a smart path filter: <strong>did a file matching <code>**/flo_*.yml</code> actually change in this push?</strong> This single rule is enormously practical. If a developer merges a Pull Request that only updates a <code>README.md</code>, adds a comment to a scratch note, or even edits a SQL file <em>without</em> touching <code>flo_sit.yml</code> or <code>flo_master.yml</code>, <strong>no deployment starts</strong>. Changing a <code>flo_*.yml</code> Work Order is the deliberate switch that tells the platform, "We are ready to run."</p>
+
+  <p>In <strong>Step 3</strong>, because our Pull Request did update <code>flo_sit.yml</code>, <code>trigger-cicd.yml</code> fires and calls the central Traffic Controller: <strong><code>Digital-DevOps/CICD-Orchestrator</code></strong>. The orchestrator reads <code>app.name</code> (<code>AIP-EU-COG-WORKVIEW</code>) from our Work Order, fetches <code>v1/AIP-EU-COG-WORKVIEW.yml</code> from <code>AIP/dynaflo-division-store</code>, merges the two YAML files together under the strict <strong>Division Wins</strong> rule, and validates the merged result against <code>schema_version</code>.</p>
+
+  <p>In <strong>Step 4</strong>, once validation passes, <code>CICD-Orchestrator</code> picks the right reusable pipeline template — for example, <code>iics_dbdeployment</code> (or <code>pipeline_managed</code> as configured in the division store) — and calls the Jenkins API directly to create or launch the Jenkins job. That is why the Jenkins trigger checkboxes stay unchecked and <code>poll_interval</code> stays disabled: GitHub Actions pushes the start signal straight into Jenkins on demand, instead of Jenkins wasting resources polling hundreds of repositories every few minutes.</p>
+
+  <div class="one-line-box">
+    <span class="box-label">In One Line</span>
+    A deployment starts only when a push changes <code>**/flo_*.yml</code>: <code>trigger-cicd.yml</code> calls <code>CICD-Orchestrator</code>, which merges the Rulebook (Division Wins) and starts Jenkins via API — which is why Jenkins trigger checkboxes stay unchecked.
+  </div>
+
+  <h2 id="sec5-2">5.2 Stage 1 — The SIT Build (<code>release: build</code>) and Nexus Build #971</h2>
+
+  <div class="fix-status">
+    <strong>Where our SQL fix is right now:</strong> Running inside a Jenkins worker machine (agent) on the <code>sit</code> branch with <code>release: build</code>.
+  </div>
+
+  <p>Your company follows one of the most valuable rules in software engineering: <strong>"Build Once, Deploy Many."</strong> Instead of rebuilding your code separately for SIT, UAT, and PROD (which risks subtle differences creeping in between environments), Stage 1 builds and validates your package <em>once</em> on <code>sit</code>, seals it into an immutable, numbered ZIP file inside <strong>Nexus</strong> (your company's artifact storage warehouse), and lets you test that exact package before ever touching PROD.</p>
+
+  
+<div class="diagram-figure">
+<svg viewBox="0 0 680 345" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif">
+  <defs>
+    <marker id="arr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="345" fill="#FAFCFF" rx="6"/>
+  <rect x="18" y="14" width="644" height="36" rx="6" fill="#0284C7"/>
+  <text x="340" y="37" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">STAGE 1: SIT BUILD  (branch: sit  ·  flo_sit.yml  ·  release: build)</text>
+
+  <!-- Step 1 -->
+  <rect x="20" y="70" width="148" height="145" rx="7" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+  <circle cx="94" cy="94" r="14" fill="#0284C7"/>
+  <text x="94" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="94" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F3044">Resolve Secrets</text>
+  <text x="94" y="147" text-anchor="middle" font-size="11.5" fill="#334155">Jenkins looks up</text>
+  <text x="94" y="164" text-anchor="middle" font-size="11.5" fill="#334155">credential IDs in</text>
+  <text x="94" y="181" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0369A1">Conjur (CyberArk)</text>
+  <text x="94" y="198" text-anchor="middle" font-size="11.5" fill="#334155">or Jenkins store.</text>
+
+  <line x1="168" y1="142" x2="184" y2="142" stroke="#0284C7" stroke-width="2" marker-end="url(#arr5)"/>
+
+  <!-- Step 2 -->
+  <rect x="188" y="70" width="148" height="145" rx="7" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+  <circle cx="262" cy="94" r="14" fill="#0284C7"/>
+  <text x="262" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="262" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F3044">SQL Safety Check</text>
+  <text x="262" y="147" text-anchor="middle" font-size="11.5" fill="#334155">Checks syntax on</text>
+  <text x="262" y="164" text-anchor="middle" font-size="11.5" fill="#334155">prePostValidation</text>
+  <text x="262" y="181" text-anchor="middle" font-size="11.5" fill="#334155">and scans for any</text>
+  <text x="262" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B91C1C">DROP statement.</text>
+
+  <line x1="336" y1="142" x2="352" y2="142" stroke="#0284C7" stroke-width="2" marker-end="url(#arr5)"/>
+
+  <!-- Step 3 -->
+  <rect x="356" y="70" width="148" height="145" rx="7" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+  <circle cx="430" cy="94" r="14" fill="#0284C7"/>
+  <text x="430" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="430" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F3044">IICS Export</text>
+  <text x="430" y="147" text-anchor="middle" font-size="11.5" fill="#334155">Runs /opt/iics CLI:</text>
+  <text x="430" y="164" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0369A1">iics list by tag</text>
+  <text x="430" y="181" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0369A1">iics export</text>
+  <text x="430" y="198" text-anchor="middle" font-size="11" fill="#475569">(IDMC REST API)</text>
+
+  <line x1="504" y1="142" x2="520" y2="142" stroke="#0284C7" stroke-width="2" marker-end="url(#arr5)"/>
+
+  <!-- Step 4 -->
+  <rect x="524" y="70" width="138" height="145" rx="7" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+  <circle cx="593" cy="94" r="14" fill="#15803D"/>
+  <text x="593" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="593" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532D">Seal in Nexus</text>
+  <text x="593" y="147" text-anchor="middle" font-size="11.5" fill="#1E293B">Zips all assets,</text>
+  <text x="593" y="164" text-anchor="middle" font-size="11.5" fill="#1E293B">uploads immutable</text>
+  <text x="593" y="182" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803D">Build #971</text>
+  <text x="593" y="200" text-anchor="middle" font-size="11" fill="#334155">&amp; emails team.</text>
+
+  <!-- DROP safety callout bar below Step 2 -->
+  <line x1="262" y1="215" x2="262" y2="246" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3"/>
+  <rect x="42" y="248" width="596" height="76" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="340" y="272" text-anchor="middle" font-size="13" font-weight="700" fill="#B91C1C">Built-In SQL Safety Net: What Happens If a DROP Statement Is Found?</text>
+  <text x="340" y="294" text-anchor="middle" font-size="12" fill="#7F1D1D">Jenkins pauses immediately, emails sql_validation_approvers, and waits up to 1 hour</text>
+  <text x="340" y="312" text-anchor="middle" font-size="12" fill="#7F1D1D">for a human to click "Proceed" — preventing accidental table drops.</text>
+</svg>
+<div class="diagram-caption">Figure 5.2 — Stage 1 (SIT Build): secrets from Conjur, SQL safety checks, iics export, and immutable Build #971 in Nexus.</div>
+</div>
+
+
+  <p>Inside Jenkins, the job runs on a worker machine selected by the division store's agent label (<code>override_slave_label</code>) and executes four structured steps drawn from the shared Toolbox (<code>Digital-DevOps/jenkins-global-library</code>):</p>
+
+  <p><strong>Step 1 — Resolve Credentials Safely at Runtime.</strong> Jenkins reads the credential IDs from the merged Rulebook and looks up the real passwords inside the Jenkins folder using either <strong>Conjur (CyberArk)</strong> — your enterprise secrets vault — or the Jenkins username/password credential store. Passwords exist only in memory during the job and never appear in GitHub.</p>
+
+  <p><strong>Step 2 — Database SQL Syntax Check and the <code>DROP</code> Safety Net.</strong> Before packaging your database changes from <code>SQLDW/LA_1_5/prePostValidation.sql</code>, the pipeline checks SQL syntax and scans every script for <code>DROP</code> statements. Think of how reassuring this safety net is for an administrator: if a <code>DROP</code> statement is detected anywhere in the SQL, Jenkins immediately pauses the job, sends an alert email to <code>sql_validation_approvers</code>, and waits up to <strong>1 hour</strong> for an authorized human to click <strong>Proceed</strong>. Nobody can wipe out a table silently by mistake.</p>
+
+  <p><strong>Step 3 — Export Tagged IDMC Assets via the <code>iics</code> CLI.</strong> Whenever a run includes IDMC assets (<code>IICS</code> in <code>deploy_override</code>), Jenkins invokes Informatica's official <strong><code>iics</code> command-line tool</strong> (installed at <code>/opt/iics</code> on the Jenkins agent). First it runs <code>iics list -q "tag==&lt;tagName&gt;"</code> to discover every mapping, mapping task, or taskflow carrying your release tag, and then it runs <code>iics export</code> to pull those exact objects from IDMC. Under the hood, the <code>iics</code> CLI talks to the <strong>IDMC REST API</strong> — which is why when you check IDMC Monitor as an admin, you see <code>Start Method: API</code>.</p>
+
+  <p><strong>Step 4 — Seal the Package in Nexus and Notify the Team.</strong> Jenkins zips the validated SQL scripts, exported IDMC assets, and any Linux files into one versioned package and uploads it to <strong>Nexus</strong> under a unique build number — in our story, <strong>Build <code>#971</code></strong>. Finally, Jenkins sends a completion email to everyone listed in <code>notification_users</code>. Your SQL fix is now validated, tested in SIT, and locked safely inside Nexus Build <code>#971</code>. Next, let us promote that exact package to PROD.</p>
+
+  <div class="one-line-box">
+    <span class="box-label">In One Line</span>
+    During the SIT build (<code>release: build</code>), Jenkins fetches secrets from Conjur, runs SQL syntax and 1-hour <code>DROP</code> checks, exports tagged IDMC assets via the <code>iics</code> CLI, and seals immutable Build <code>#971</code> into Nexus.
+  </div>
+
+  <h2 id="sec5-3">5.3 Stage 2 — Promoting Build #971 to PROD (<code>release: deploy</code>)</h2>
+
+  <div class="fix-status">
+    <strong>Where our SQL fix is right now:</strong> Tested and signed off in SIT, sealed inside Nexus as Build <code>#971</code>, and ready for controlled promotion to Production.
+  </div>
+
+  <p>Once your team has verified Build <code>#971</code> in SIT (and UAT, when applicable) and business sign-off is complete, promoting our SQL fix to PROD is remarkably clean because <strong>nothing is rebuilt from scratch</strong>. You simply instruct the production Work Order to deploy Build <code>#971</code>.</p>
+
+  
+<div class="diagram-figure">
+<svg viewBox="0 0 680 395" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif">
+  <defs>
+    <marker id="arr6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="395" fill="#FAFCFF" rx="6"/>
+  <rect x="18" y="14" width="644" height="36" rx="6" fill="#1F3044"/>
+  <text x="340" y="37" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">STAGE 2: PROD PROMOTE  (branch: master  ·  release: deploy  ·  Build #971)</text>
+
+  <!-- Top Row: 3 Steps -->
+  <rect x="20" y="66" width="195" height="106" rx="7" fill="#EEF2FF" stroke="#3F37C9" stroke-width="1.7"/>
+  <text x="117" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3F37C9">1. Edit flo_master.yml</text>
+  <text x="117" y="110" text-anchor="middle" font-size="11.5" fill="#1E293B">release: deploy</text>
+  <text x="117" y="128" text-anchor="middle" font-size="11.5" fill="#1E293B">build_number: 971</text>
+  <text x="117" y="146" text-anchor="middle" font-size="11.5" fill="#1E293B">source_env: sit</text>
+  <text x="117" y="164" text-anchor="middle" font-size="11" font-weight="600" fill="#3730A3">Merge PR to master</text>
+
+  <line x1="215" y1="119" x2="237" y2="119" stroke="#15803D" stroke-width="2.2" marker-end="url(#arr6)"/>
+
+  <rect x="242" y="66" width="195" height="106" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="1.7"/>
+  <text x="339" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B45309">2. Jira Approval Gate</text>
+  <text x="339" y="110" text-anchor="middle" font-size="11.5" fill="#1E293B">Creates "Deploy" ticket</text>
+  <text x="339" y="128" text-anchor="middle" font-size="11.5" fill="#1E293B">in AIPDSD for ~20+</text>
+  <text x="339" y="146" text-anchor="middle" font-size="11.5" fill="#1E293B">master approvers.</text>
+  <text x="339" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">OPEN -&gt; APPROVED</text>
+
+  <line x1="437" y1="119" x2="459" y2="119" stroke="#15803D" stroke-width="2.2" marker-end="url(#arr6)"/>
+
+  <rect x="464" y="66" width="195" height="106" rx="7" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+  <text x="561" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803D">3. Fetch Exact ZIP</text>
+  <text x="561" y="112" text-anchor="middle" font-size="11.5" fill="#1E293B">Jenkins downloads</text>
+  <text x="561" y="131" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532D">Build #971 from Nexus</text>
+  <text x="561" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B91C1C">NO REBUILD!</text>
+
+  <!-- Fan-out lines to 4 target boxes -->
+  <line x1="561" y1="172" x2="561" y2="198" stroke="#15803D" stroke-width="2.2"/>
+  <line x1="94" y1="198" x2="585" y2="198" stroke="#15803D" stroke-width="2.2"/>
+  <line x1="94" y1="198" x2="94" y2="218" stroke="#15803D" stroke-width="2" marker-end="url(#arr6)"/>
+  <line x1="258" y1="198" x2="258" y2="218" stroke="#15803D" stroke-width="2" marker-end="url(#arr6)"/>
+  <line x1="422" y1="198" x2="422" y2="218" stroke="#15803D" stroke-width="2" marker-end="url(#arr6)"/>
+  <line x1="585" y1="198" x2="585" y2="218" stroke="#15803D" stroke-width="2" marker-end="url(#arr6)"/>
+
+  <!-- Target 1: DB -->
+  <rect x="18" y="223" width="152" height="152" rx="7" fill="#FFFFFF" stroke="#1F3044" stroke-width="1.6"/>
+  <rect x="18" y="223" width="152" height="28" rx="7" fill="#1F3044"/>
+  <rect x="18" y="241" width="152" height="10" fill="#1F3044"/>
+  <text x="94" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">DATABASE (SQL)</text>
+  <text x="94" y="272" text-anchor="middle" font-size="11.5" fill="#1E293B">Runs SQL scripts</text>
+  <text x="94" y="290" text-anchor="middle" font-size="11.5" fill="#1E293B">in dynafloDbSeq.txt</text>
+  <text x="94" y="308" text-anchor="middle" font-size="11.5" fill="#1E293B">order on PROD</text>
+  <text x="94" y="328" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3F37C9">aip-eu-prod-</text>
+  <text x="94" y="344" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3F37C9">sqldw-server</text>
+
+  <!-- Target 2: IDMC -->
+  <rect x="182" y="223" width="152" height="152" rx="7" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+  <rect x="182" y="223" width="152" height="28" rx="7" fill="#0284C7"/>
+  <rect x="182" y="241" width="152" height="10" fill="#0284C7"/>
+  <text x="258" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">IDMC (iics CLI)</text>
+  <text x="258" y="272" text-anchor="middle" font-size="11.5" fill="#1E293B">1. Backup PROD</text>
+  <text x="258" y="290" text-anchor="middle" font-size="11.5" fill="#1E293B">   to Nexus first</text>
+  <text x="258" y="308" text-anchor="middle" font-size="11.5" fill="#1E293B">2. iics import</text>
+  <text x="258" y="326" text-anchor="middle" font-size="11.5" fill="#1E293B">3. iics publish</text>
+  <text x="258" y="346" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B91C1C">(Warning = Failure)</text>
+  <text x="258" y="363" text-anchor="middle" font-size="10.5" fill="#475569">Start Method: API</text>
+
+  <!-- Target 3: AWX -->
+  <rect x="346" y="223" width="152" height="152" rx="7" fill="#FFFFFF" stroke="#15803D" stroke-width="1.6"/>
+  <rect x="346" y="223" width="152" height="28" rx="7" fill="#15803D"/>
+  <rect x="346" y="241" width="152" height="10" fill="#15803D"/>
+  <text x="422" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">LINUX FILES (AWX)</text>
+  <text x="422" y="272" text-anchor="middle" font-size="11.5" fill="#1E293B">.PRM, shell/SQL,</text>
+  <text x="422" y="290" text-anchor="middle" font-size="11.5" fill="#1E293B">and R360 .csv:</text>
+  <text x="422" y="312" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803D">Validate -&gt; Backup</text>
+  <text x="422" y="330" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803D">-&gt; Deploy</text>
+  <text x="422" y="355" text-anchor="middle" font-size="10.5" fill="#475569">No pmrep/infacmd</text>
+
+  <!-- Target 4: R360 -->
+  <rect x="510" y="223" width="152" height="152" rx="7" fill="#FFFFFF" stroke="#3F37C9" stroke-width="1.6"/>
+  <rect x="510" y="223" width="152" height="28" rx="7" fill="#3F37C9"/>
+  <rect x="510" y="241" width="152" height="10" fill="#3F37C9"/>
+  <text x="586" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">R360 ASSETS</text>
+  <text x="586" y="276" text-anchor="middle" font-size="11.5" fill="#1E293B">Deployed via</text>
+  <text x="586" y="295" text-anchor="middle" font-size="11.5" fill="#1E293B">Python scripts</text>
+  <text x="586" y="316" text-anchor="middle" font-size="11.5" fill="#1E293B">using a secret from</text>
+  <text x="586" y="338" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3F37C9">Azure Key Vault.</text>
+</svg>
+<div class="diagram-caption">Figure 5.3 — Stage 2 (PROD Promote): Jira approval, exact Nexus Build #971 (no rebuild), and safe deployment to all targets.</div>
+</div>
+
+
+  <p>Follow the four steps across Figure 5.3 as Build <code>#971</code> lands safely in PROD:</p>
+
+  <p><strong>Step 1 — Update <code>flo_master.yml</code> and Merge a PR.</strong> On a short-lived branch off <code>master</code>, you edit <code>flo_master.yml</code> inside <code>AIP/AIP-EU-COG-WORKVIEW</code> so it sets <code>release: deploy</code>, <code>build_number: 971</code>, and <code>source_env: sit</code>. You open a Pull Request linked to your <code>AIPDSD</code> Jira ticket, get peer review, and merge it into <code>master</code>. Because <code>flo_master.yml</code> changed, <code>trigger-cicd.yml</code> fires, calls <code>CICD-Orchestrator</code>, and merges your Work Order with the <code>master</code> branch of <code>AIP/dynaflo-division-store</code> — which locks in <code>aip-eu-prod-sqldw-server</code>, PROD credential IDs, and the ~20+ master approvers.</p>
+
+  <p><strong>Step 2 — The Jira Approval Gate (<code>AIPDSD</code>).</strong> Before a single byte touches PROD, the pipeline automatically opens a <strong>Jira "Deploy" ticket</strong> inside the <code>AIPDSD</code> project assigned to the <code>master</code> approver list. The deployment pauses here and will not move forward until an authorized approver transitions that ticket from <strong><code>OPEN</code></strong> to <strong><code>APPROVED</code></strong>.</p>
+
+  <p><strong>Step 3 — Fetch Exact Build <code>#971</code> From Nexus (No Rebuild).</strong> Once approved, Jenkins downloads the exact tested ZIP for Build <code>#971</code> directly from Nexus. What you tested in SIT is byte-for-byte what goes to PROD.</p>
+
+  <p><strong>Step 4 — Safe, Multi-Target Production Execution.</strong> Depending on what is inside the build and enabled in <code>deploy_override</code>, Jenkins executes up to four specialized deployment paths:</p>
+
+  <p>First, for <strong>Database SQL</strong>, Jenkins connects to <code>aip-eu-prod-sqldw-server</code> using the PROD credential resolved from Conjur and executes your SQL scripts — including <code>SQLDW/LA_1_5/prePostValidation.sql</code> — in the exact sequence listed inside <code>dynafloDbSeq.txt</code>.</p>
+
+  <p>Second, for <strong>IDMC (<code>iics</code> CLI)</strong>, Jenkins takes a mandatory safety step first: it <strong>backs up the existing PROD IDMC objects to Nexus</strong> so you always have a clean rollback point. Only after that backup succeeds does Jenkins run <code>iics import</code>, followed optionally by <code>iics publish</code> for taskflows. Notice one strict guardrail verified in the real library code: <strong>any <code>WARNING</code> returned by <code>iics publish</code> counts as a build failure</strong> so partially broken taskflows never slip silently into PROD. In IDMC Monitor, you will see these actions logged under <code>Start Method: API</code> using the <code>cicd</code> service user.</p>
+
+  <p>Third, for <strong>Linux Files</strong> — including <code>.PRM</code> parameter files like <code>GEN_PARAM_FILE_IT.PRM</code>, shell or SQL scripts, and R360 <code>.csv</code> files — Jenkins invokes <strong>AWX (Ansible Tower)</strong>, which executes a disciplined three-step playbook on the Linux Informatica server: <strong>validate → backup → deploy</strong>. One very important fact for PowerCenter veterans: <strong>no PowerCenter command-line tools (<code>pmrep</code>, <code>infacmd</code>, or <code>pmcmd</code>) exist anywhere in <code>Digital-DevOps/jenkins-global-library</code></strong>. Parameter files (<code>.PRM</code>) are simply copied as files via AWX.</p>
+
+  <p>Fourth, for <strong>Reference 360 (R360)</strong> assets, Jenkins runs dedicated Python scripts that pull their runtime secret from <strong>Azure Key Vault</strong> rather than Conjur.</p>
+
+  <p>At that moment, our running SQL fix — which started as a simple edit to <code>prePostValidation.sql</code> on your laptop — is live in PROD, backed up, peer-reviewed, Jira-approved, and completely auditable.</p>
+
+  <div class="one-line-box">
+    <span class="box-label">In One Line</span>
+    Updating <code>flo_master.yml</code> to <code>release: deploy</code> and <code>build_number: 971</code> triggers an <code>AIPDSD</code> Jira approval gate, downloads the exact tested Nexus ZIP without rebuilding, and deploys safely across SQL, IDMC (backup → import → publish), AWX (validate → backup → deploy), and R360 (Azure Key Vault).
+  </div>
+
+  <h2 id="sec5-4">5.4 The Complete Journey, Confirmed Warnings, and Items Not Yet Confirmed</h2>
+
+  <div class="fix-status">
+    <strong>Where our SQL fix is right now:</strong> Live in PROD! Before we move to Chapter 6's automation playbook, let us review the full journey at a glance — along with the real warnings and the exact items still unconfirmed.
+  </div>
+
+  <p>Putting Chapters 1 through 5 together, here is the entire verified lifecycle of our change in <code>AIP/AIP-EU-COG-WORKVIEW</code> from start to finish: edit <code>SQLDW/LA_1_5/prePostValidation.sql</code>, verify <code>dynafloDbSeq.txt</code>, and update <code>flo_sit.yml</code> locally → commit and push on a feature branch → open a Pull Request linked to <code>AIPDSD</code> → peer review and merge into <code>sit</code> → <code>trigger-cicd.yml</code> fires on the <code>flo_*.yml</code> change → <code>CICD-Orchestrator</code> merges with <code>AIP/dynaflo-division-store</code> (Division Wins) and starts Jenkins → Conjur resolves secrets → SQL syntax &amp; 1-hour <code>DROP</code> check → <code>iics</code> export → Nexus seals Build <code>#971</code> → after SIT testing, update <code>flo_master.yml</code> to <code>build_number: 971</code> and merge PR → Jira <code>AIPDSD</code> Deploy ticket moves <code>OPEN → APPROVED</code> → Jenkins downloads exact Build <code>#971</code> (no rebuild) → deploys SQL, IDMC (with PROD backup first), Linux files via AWX, and R360 via Azure Key Vault.</p>
+
+  <p>As an experienced Informatica administrator planning updates and automations, you also need two honest checklists right beside that map: the <strong>confirmed warnings</strong> actually spotted inside your real repository files, and the <strong>items not yet confirmed</strong> because certain Central DevOps repositories were private and not directly readable during the read-only review.</p>
+
+  <div class="warning-box">
+    <span class="box-label">Confirmed Warnings Found in Your Real Setup</span>
+    <p style="margin-bottom: 6pt;"><strong>1. Two safety validations are currently disabled in app files:</strong> On <code>uat</code> and <code>master</code>, app configs set <code>artifacts_validation: disable</code> and <code>follow_hierarchy: disable</code>. By the file's own comment, the up-front checks that verify a Nexus artifact exists and was deployed to the previous environment are turned off. A mistyped <code>build_number</code> will fail at download time rather than being caught early — so double-check your manifests carefully.</p>
+    <p style="margin-bottom: 6pt;"><strong>2. Hard-coded region in <code>iics</code> scripts:</strong> The shared <code>iics</code> CLI scripts currently hard-code the region flag <code>-r us</code> (and set the pod host themselves). Keep this in mind if you ever plan multi-region or EU/APAC modernization.</p>
+    <p style="margin-bottom: 0;"><strong>3. Strict <code>iics publish</code> rule:</strong> Any <code>WARNING</code> output during <code>iics publish</code> fails the PROD deployment automatically. Always test taskflow publishing cleanly in lower environments first.</p>
+  </div>
+
+  <div class="unconfirmed-box">
+    <span class="box-label">Explicitly Not Yet Confirmed (Verify With Central DevOps Before Relying On)</span>
+    <p style="margin-bottom: 6pt;"><strong>1. Private DevOps internals:</strong> The internal source code of <code>Digital-DevOps/job-config-flo-templates</code> and <code>Digital-DevOps/CICD-Orchestrator</code> was not directly readable during the read-only review (only their external behavior was confirmed).</p>
+    <p style="margin-bottom: 6pt;"><strong>2. How Jira <code>APPROVED</code> resumes Jenkins:</strong> We confirmed the Jira "Deploy" ticket moves from <code>OPEN</code> to <code>APPROVED</code>, but the exact technical hook or polling mechanism that wakes Jenkins back up once approved was not visible.</p>
+    <p style="margin-bottom: 6pt;"><strong>3. Exact readers of <code>publishEnabled</code> and <code>artifacts</code>:</strong> No shared-library code was found reading <code>publishEnabled</code> or <code>artifacts</code> directly; those switches likely live inside the unreviewed pipeline templates.</p>
+    <p style="margin-bottom: 6pt;"><strong>4. Division-store branch matching &amp; concurrency:</strong> That the orchestrator automatically selects the division-store branch matching the environment is a strong, likely reading rather than explicitly documented; and no direct evidence was found showing how two simultaneous runs of the same app are queued or locked.</p>
+    <p style="margin-bottom: 0;"><strong>5. Legacy starter &amp; manual runs:</strong> An older description mentioned a starter called <code>init-flo</code> (its relation to <code>trigger-cicd.yml</code> was not visible), and none of the reviewed files described running a deployment job manually by hand.</p>
+  </div>
+
+  <p>Keeping confirmed facts strictly separate from unconfirmed items is the hallmark of a seasoned platform administrator — it ensures you never guess when planning production changes. Now that our SQL fix has safely reached PROD, let us turn to Chapter 6 and see how you can use Git and GitHub to automate your own Informatica admin work safely.</p>
+
+  <div class="one-line-box">
+    <span class="box-label">In One Line</span>
+    Know both the confirmed warnings (disabled <code>artifacts_validation</code>/<code>follow_hierarchy</code>, hard-coded <code>-r us</code>, strict publish warnings) and the unconfirmed DevOps internals so you never guess in production.
+  </div>
+
+  <div class="recap-box">
+    <h3>Chapter 5 Recap — Where Our SQL Fix Is Now</h3>
+    <p>Congratulations — our running SQL fix in <code>AIP/AIP-EU-COG-WORKVIEW</code> has officially completed its entire journey from your laptop to PROD! You saw how <code>trigger-cicd.yml</code> pushes to Jenkins through <code>CICD-Orchestrator</code>, how SIT packages immutable Build <code>#971</code> into Nexus with Conjur secrets and a 1-hour SQL <code>DROP</code> gate, and how PROD promotes that exact ZIP after <code>AIPDSD</code> Jira approval across SQL, IDMC, AWX, and R360.</p>
+    <p><strong>Next step:</strong> Now that you understand how deployments work today, Chapter 6 shows you how to design safe automations for your own Informatica admin tasks, protect your environment with five security golden rules, and follow a calm 7-day action plan.</p>
+  </div>
+</div>
+
+
+<div class="chapter-start" id="ch6">
+  <div class="chapter-banner">
+    <div class="chapter-kicker">Chapter 6</div>
+    <h1 class="chapter-heading">Automation and Security</h1>
+  </div>
+
+  <h2 id="sec6-1">6.1 Three Safe Automation Patterns for Informatica Admins</h2>
+
+  <div class="fix-status">
+    <strong>Where our SQL fix is right now:</strong> Safely deployed in PROD — and now that you understand every gear in the machine, you are ready to plan clean, safe automations for your team.
+  </div>
+
+  <p>Understanding how your existing Dynaflo pipeline moves code to PROD is half the goal. The other half is using Git, GitHub, AWX, and ServiceNow to eliminate repetitive, error-prone Informatica administration work without weakening a single security guardrail. The secret to safe automation is <strong>picking the right lane for the right kind of task</strong>. Across your environment, every useful automation fits cleanly into one of three patterns.</p>
+
+  <h3>Pattern A — ServiceNow GitOps Deployments (Design Proposal Only)</h3>
+
+  <div class="unconfirmed-box">
+    <span class="box-label">Important Label: Design Proposal — Does Not Exist Today</span>
+    Pattern A below is an architectural <strong>design proposal</strong>, not an existing feature in your current repositories. The read-only review confirmed there is no ServiceNow API entry point built into <code>Digital-DevOps/jenkins-global-library</code> today.
+  </div>
+
+  <p><strong>GitOps</strong> is a simple idea: Git remains the single source of truth, and a change committed into Git is what starts the automation. Suppose application teams regularly raise a ServiceNow Catalog Request asking an admin to promote Build <code>#971</code> to PROD. Today, doing that by hand means cloning the repo, editing <code>flo_master.yml</code>, committing, and opening a PR manually. Under Pattern A, a ServiceNow catalog item would collect the required fields — <code>release</code>, <code>build_number</code>, <code>source_env</code>, <code>deploy_override</code>, <code>folderPath</code>, <code>tagName</code>, <code>publishEnabled</code>, <code>publishFilePath</code>, the three Linux target paths, and at least one <code>notification_users</code> email (leaving the metadata block untouched) — and call the <strong>GitHub Enterprise API</strong> to automatically open a Pull Request updating <code>flo_master.yml</code>.</p>
+
+  <p>Why is Pattern A so much safer than having ServiceNow call Jenkins or AWX directly for deployments? Because routing the request through a GitHub Pull Request keeps <strong>every single existing guardrail intact</strong>: Git history, peer review, the <code>trigger-cicd.yml</code> path filter, the <code>AIP/dynaflo-division-store</code> Division-Wins lock, and the <code>AIPDSD</code> Jira approval gate. (Preconditions would be that the division-store file already exists on the target branch, the Jenkins job and credentials already exist, and the build is already sealed in Nexus.)</p>
+
+  <h3>Pattern B — Direct Operational Admin Automations (Non-Deployment Tasks)</h3>
+
+  <p>Dynaflo is strictly a <em>deployment</em> pipeline — it is built to package and promote code, not to run day-to-day operational admin jobs. Routine tasks such as <strong>restarting a stuck IDMC Secure Agent</strong>, checking Secure Agent service health, onboarding or syncing <strong>IAM users and roles</strong> (MDM SaaS / IDMC), resetting service-account passwords (tracked via ServiceNow BSN), running <strong>DR exercise pre-checks and post-checks</strong>, or exporting Informatica inventory, license, and IPU usage reports do <em>not</em> build or promote a Nexus package.</p>
+
+  <p>For these operational tasks, Pattern B is the right lane: route <strong>ServiceNow (or a manual/scheduled GitHub Actions workflow) directly to AWX, Jenkins, or the IDMC REST API</strong>, completely outside the Dynaflo deployment repos. GitHub still plays a starring role here: you store your team's Ansible playbooks, Python scripts, and YAML role definitions inside your own dedicated <strong>Admin Automation repository</strong> on GitHub Enterprise. Because <strong>AWX pulls playbooks directly from GitHub</strong>, whenever you improve a script and merge a peer-reviewed PR, AWX automatically runs the latest approved version — with a full audit trail and zero manual server copying. (Just remember: never use this direct shortcut for application deployments, because it intentionally skips the Dynaflo Jira approval and promotion gates.)</p>
+
+  <h3>Pattern C — Proactive GitHub Actions Automations</h3>
+
+  <p>Once you are comfortable with GitHub Actions inside your on-prem GitHub Enterprise Server, you can let GitHub handle boring, high-value preventive checks automatically. Three high-impact examples stand out immediately for an Informatica admin:</p>
+
+  <p>First, an <strong>Automated PR Validator</strong>: whenever someone opens a Pull Request touching <code>flo_*.yml</code> or <code>SQLDW/</code>, a lightweight GitHub Action automatically validates YAML syntax, confirms <code>build_number</code> is a valid integer, checks that an <code>AIPDSD-*</code> Jira ticket is referenced, and warns about risky SQL statements like <code>DROP</code> <em>before</em> Jenkins even starts. Second, <strong>Scheduled Health and Drift Audits</strong> (cron jobs inside GitHub Actions): a read-only workflow that runs every morning — say at 7:00 AM — to check IDMC Secure Agent status or compare <code>AIP/dynaflo-division-store</code> settings against actual environments and post a clean report. Third, <strong>Config-as-Code</strong>: storing non-secret Informatica connection metadata and role mappings as YAML in Git so every change gets peer review, a 100% audit trail, and one-click rollback via <code>git revert</code>. Pattern C also opens the door to safe modernization — such as planning a careful rollout to re-enable <code>artifacts_validation</code> and <code>follow_hierarchy</code>, or proposing clean PRs to Central DevOps around hard-coded regions like <code>-r us</code>.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 19%;">Pattern</th>
+        <th style="width: 27%;">Best Used For</th>
+        <th style="width: 34%;">Execution Path</th>
+        <th style="width: 20%;">Status Today</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Pattern A</strong><br/>(GitOps)</td>
+        <td>Self-service app deployments (e.g., promote Build #971 to PROD)</td>
+        <td>ServiceNow → GitHub Enterprise API PR on <code>flo_master.yml</code> → Actions → Orchestrator → Jira → Jenkins</td>
+        <td><strong>Design proposal</strong> (not built yet)</td>
+      </tr>
+      <tr>
+        <td><strong>Pattern B</strong><br/>(Direct)</td>
+        <td>Operational admin tasks (Secure Agent restart, IAM roles, password reset, DR checks)</td>
+        <td>ServiceNow or Actions → AWX / Jenkins / IDMC REST API (playbooks stored in GitHub)</td>
+        <td>Ready to adopt with AWX &amp; APIs</td>
+      </tr>
+      <tr>
+        <td><strong>Pattern C</strong><br/>(Actions)</td>
+        <td>PR YAML/SQL linting, scheduled health/DR checks, read-only config backups</td>
+        <td>GitHub Actions workflows triggered on PRs or daily cron schedules</td>
+        <td>Safe, high-value first wins</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="one-line-box">
+    <span class="box-label">In One Line</span>
+    Match the lane to the task: Pattern A (design proposal) keeps deployments inside GitOps, Pattern B routes operational admin tasks straight to AWX/IDMC API, and Pattern C uses GitHub Actions for PR checks and scheduled audits.
+  </div>
+
+  <h2 id="sec6-2">6.2 Five Golden Security Rules You Must Never Break</h2>
+
+  <div class="fix-status">
+    <strong>Where our SQL fix is right now:</strong> Protected by every security guardrail we have studied — now let us lock in the five rules that must govern every future script or automation you build.
+  </div>
+
+  <p>Because Git is designed to remember <strong>every single commit forever</strong>, security habits matter from your very first day. Deleting a password in a follow-up commit does <em>not</em> erase it from Git history — anyone inspecting older commits can still read it. Before you write a single workflow or playbook, make these five golden rules second nature.</p>
+
+  <p><strong>Rule 1 — Never Commit Secrets Into Git.</strong> Never put database passwords, IDMC tokens, API keys, or service-account credentials inside SQL scripts, shell scripts, Ansible playbooks, or <code>flo_*.yml</code> files. Follow your division Rulebook's exact design: store only <strong>credential IDs or secret names</strong> in Git, and let <strong>Conjur (CyberArk)</strong>, <strong>Azure Key Vault</strong>, <strong>Jenkins Credentials</strong>, or <strong>GitHub Encrypted Secrets</strong> inject the real secret strictly at runtime.</p>
+
+  <p><strong>Rule 2 — Respect Branch Protection, Peer Reviews, and <code>CODEOWNERS</code>.</strong> Keep <code>master</code>, <code>uat</code>, and <code>sit</code> protected so neither a human nor an automated bot can silently push unreviewed changes directly onto a deployment branch. Add a <code>CODEOWNERS</code> file to your admin automation repositories so GitHub automatically requests review from the right Informatica admins whenever sensitive YAML or automation scripts are modified.</p>
+
+  <p><strong>Rule 3 — Rely on the "Division Wins" Governance Pattern.</strong> Never weaken the separation between application repositories and <code>AIP/dynaflo-division-store</code>. Keeping production hosts, credential IDs, and approver lists locked in the division store is what prevents an accidental edit in one app repo from touching PROD.</p>
+
+  <p><strong>Rule 4 — Practice Least Privilege and Read-Only Exploration.</strong> Whenever you are studying an unfamiliar repository — or using an approved AI coding assistant such as office Claude Code to inspect repository structures — grant strictly <strong>read-only</strong> access, using shallow clones (<code>git clone --depth 1</code>) into a temporary folder with zero write tokens. Never paste internal passwords, private keys, or bearer tokens into chat windows or prompts.</p>
+
+  <p><strong>Rule 5 — Guard Repository Visibility, Audit Trails, and Rollback Paths.</strong> On your personal <code>github.com</code> account, keep any repository containing company-specific scripts or internal names strictly <strong>Private</strong> (Settings → Danger Zone → Change repository visibility). At work, keep every production change tied to an <code>AIPDSD</code> Jira ticket and rely on Nexus build archives and pre-import PROD backups for fast, clean recovery if anything ever goes wrong.</p>
+
+  <div class="analogy-box">
+    <span class="box-label">The One Golden Rule to Remember</span>
+    <strong>Automate repetitive toil — never bypass safety gates.</strong> Good automation makes peer review, secret vaults, and approval trails <em>faster and easier</em>; it never goes around them.
+  </div>
+
+  <div class="one-line-box">
+    <span class="box-label">In One Line</span>
+    Keep secrets out of Git forever, protect branches with PRs and <code>CODEOWNERS</code>, preserve Division Wins, explore read-only with least privilege, and never bypass audit or rollback gates.
+  </div>
+
+  <h2 id="sec6-3">6.3 Your 7-Day Practical Ramp-Up Plan and First Three Safe Automations</h2>
+
+  <div class="fix-status">
+    <strong>Where our SQL fix is right now:</strong> Complete — and now it is your turn to make these skills completely natural in just 20 to 30 minutes a day over one week.
+  </div>
+
+  <p>You do not need to memorize this entire book in one sitting. Like learning PowerCenter or IDMC years ago, Git and GitHub click permanently the moment your hands follow a calm, low-risk routine. Follow this realistic seven-day plan — spending just 20 to 30 minutes a day — and by next week the entire office CI/CD setup will feel like home.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 18%;">Day</th>
+        <th style="width: 26%;">Focus</th>
+        <th style="width: 56%;">Practical, Safe Action (20–30 Minutes)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Days 1–2</strong></td>
+        <td>Read-Only Office Tour</td>
+        <td>Open your on-prem GitHub Enterprise Server in Chrome and simply <em>look</em> (zero edits): inspect <code>flo_sit.yml</code> on <code>sit</code>, <code>flo_master.yml</code> on <code>master</code>, and <code>.github/workflows/trigger-cicd.yml</code> in <code>AIP/AIP-EU-COG-WORKVIEW</code>; switch between <code>sit</code> and <code>master</code> in <code>AIP/dynaflo-division-store</code> to compare <code>v1/AIP-EU-COG-WORKVIEW.yml</code>; and skim <code>README.md</code> in <code>Digital-DevOps/jenkins-global-library</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Day 3</strong></td>
+        <td>Hands-On Sandbox Basics</td>
+        <td>In your personal practice repo (<code>ravi0123456/hello-world</code>), practice the six daily commands locally: create a feature branch, edit a sample YAML file, check <code>git status</code>, run <code>git add</code>, <code>git commit</code>, and <code>git push</code>, then open a Pull Request and merge it.</td>
+      </tr>
+      <tr>
+        <td><strong>Day 4</strong></td>
+        <td>Your First GitHub Action</td>
+        <td>In <code>ravi0123456/hello-world</code>, add a tiny <code>.github/workflows/check-yaml.yml</code> workflow that runs automatically whenever a <code>.yml</code> file changes and validates its syntax. Watch it turn green in the <strong>Actions</strong> tab.</td>
+      </tr>
+      <tr>
+        <td><strong>Day 5</strong></td>
+        <td>Trace One Real Deployment</td>
+        <td>Pick one recent <code>AIPDSD-*</code> Pull Request in <code>AIP/AIP-EU-COG-WORKVIEW</code> (or shadow a teammate's PR) and trace the entire chain with your own eyes: PR Merge → Actions run → Jenkins Console Output → Nexus ZIP → IDMC Monitor (<code>Start Method: API</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Days 6–7</strong></td>
+        <td>Verify &amp; Prototype Safely</td>
+        <td>Check Chapter 5's short "Not Yet Confirmed" list with Central DevOps so you have 100% clarity on template internals. Then pick one safe, read-only automation from the top three below, draft it in a private test repo, verify all five Security Golden Rules, and test it in a non-PROD environment.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Your Top Three Safe First Automations</h3>
+
+  <p>When you are ready to build your very first real automation after Day 7, start with low-risk, read-only or pre-merge wins that deliver immediate value without touching live production state:</p>
+
+  <p><strong>1. A PR YAML &amp; SQL Linter (Pattern C).</strong> Add a lightweight GitHub Actions check on Pull Requests that validates <code>flo_*.yml</code> formatting, verifies an <code>AIPDSD-*</code> Jira ID is present, and flags any <code>DROP</code> statements in <code>SQLDW/</code> before a teammate even begins reviewing. It changes nothing in PROD and catches costly typos in seconds.</p>
+
+  <p><strong>2. Scheduled Read-Only Health &amp; DR Checks (Pattern B / C).</strong> Build a scheduled workflow or AWX read-only job that queries IDMC Secure Agent status and key service health checks every morning (or before and after DR exercises) and produces a clean summary report — saving you manual morning log checks.</p>
+
+  <p><strong>3. Automated Read-Only Config Backups (Pattern C).</strong> Run a nightly read-only job that exports non-secret configuration metadata or division-store snapshots so your team always has clean historical visibility into environment drift.</p>
+
+  <p>We began this book with one simple question: <em>how does a single SQL fix inside <code>AIP/AIP-EU-COG-WORKVIEW</code> travel from your laptop to PROD safely?</em> Now every single step of that journey — from local Git commits and <code>sit</code>/<code>uat</code>/<code>master</code> branches, to on-prem GitHub Enterprise Pull Requests linked to <code>AIPDSD</code>, to the Toolbox, Rulebook, and Work Order split, all the way through <code>trigger-cicd.yml</code>, <code>CICD-Orchestrator</code>, Jenkins, Conjur, Nexus Build <code>#971</code>, Jira approvals, IDMC <code>iics</code> CLI, and AWX — belongs to you. Welcome to Git, GitHub, and Informatica CI/CD.</p>
+
+  <div class="one-line-box">
+    <span class="box-label">In One Line</span>
+    Spend 20–30 minutes a day over 7 days exploring read-only, practicing in your sandbox, and tracing one real <code>AIPDSD</code> deploy — then start with a PR YAML/SQL linter, scheduled read-only health checks, or automated config backups.
+  </div>
+</div>
+
+
+<div class="chapter-start" id="glossary">
+  <div class="chapter-banner">
+    <div class="chapter-kicker">Appendix</div>
+    <h1 class="chapter-heading">Plain-English Glossary</h1>
+  </div>
+
+  <p>Whenever an unfamiliar Git, GitHub, or CI/CD term pops up during a meeting or a Pull Request review, use this quick reference to translate it back into plain English.</p>
+
+  <table class="data-table glossary-table">
+    <thead>
+      <tr>
+        <th style="width: 28%;">Term</th>
+        <th style="width: 72%;">Plain-English Meaning</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>AWX (Ansible Tower)</strong></td><td>Web tool that runs Ansible playbooks on servers; used in your setup to validate, back up, and deploy Linux <code>.PRM</code>, shell/SQL, and R360 <code>.csv</code> files.</td></tr>
+      <tr><td><strong>Azure Key Vault</strong></td><td>Microsoft's secrets vault; used in your pipeline to supply the runtime secret for R360 Python deployment scripts.</td></tr>
+      <tr><td><strong>Blast Radius</strong></td><td>The maximum damage one mistake can cause; keeping one repository per app keeps the blast radius small.</td></tr>
+      <tr><td><strong>Branch</strong></td><td>An isolated, parallel copy of a repository's timeline (such as <code>sit</code>, <code>uat</code>, <code>master</code>, or a temporary feature branch) so work-in-progress does not break PROD.</td></tr>
+      <tr><td><strong>Branch Protection</strong></td><td>GitHub rules that block direct pushes and require Pull Request reviews before code can enter protected branches like <code>master</code>.</td></tr>
+      <tr><td><strong>Build Number</strong></td><td>A unique number (such as <code>#971</code>) assigned to one packaged ZIP in Nexus so PROD deploys the exact same tested package without rebuilding.</td></tr>
+      <tr><td><strong>CI/CD</strong></td><td>Continuous Integration and Continuous Deployment — an automated assembly line that checks, packages, and deploys changes consistently.</td></tr>
+      <tr><td><strong>CICD-Orchestrator</strong></td><td>Central Traffic Controller (<code>Digital-DevOps/CICD-Orchestrator</code>) that fetches the division Rulebook, merges it with <code>flo_&lt;branch&gt;.yml</code>, validates the schema, and starts Jenkins via API.</td></tr>
+      <tr><td><strong>Clone (<code>git clone</code>)</strong></td><td>Download a complete copy of a remote GitHub repository and its history onto your laptop for the first time.</td></tr>
+      <tr><td><strong>CODEOWNERS</strong></td><td>A GitHub file naming the specific team (such as Central DevOps on <code>jenkins-global-library</code>) whose review is required whenever protected files change.</td></tr>
+      <tr><td><strong>Commit</strong></td><td>One permanent, saved snapshot of your repository changes, recording a unique ID, author, timestamp, and short message explaining why.</td></tr>
+      <tr><td><strong>Conjur (CyberArk)</strong></td><td>Enterprise secrets vault; Jenkins looks up credentials by ID here at runtime so passwords never sit in Git files.</td></tr>
+      <tr><td><strong>Diff</strong></td><td>A side-by-side comparison showing exact lines added (green) and removed (red) between two versions of a file.</td></tr>
+      <tr><td><strong>Division Store (Rulebook)</strong></td><td><code>AIP/dynaflo-division-store</code> — one YAML file per app under <code>v1/</code> with separate <code>sit</code>/<code>uat</code>/<code>master</code> branches holding target hosts, credential IDs, and approvers.</td></tr>
+      <tr><td><strong>Division-Wins Merge Rule</strong></td><td>Security rule where any conflict between the division Rulebook and an app's <code>flo_*.yml</code> is always won by the division store.</td></tr>
+      <tr><td><strong>Git</strong></td><td>Local version-history software on your laptop that tracks whole-project snapshots across SQL, shell, <code>.PRM</code>, and YAML files.</td></tr>
+      <tr><td><strong>GitHub Enterprise Server (GHES)</strong></td><td>Your company's private, on-premises GitHub web server hosted inside the corporate firewall (not public <code>github.com</code>).</td></tr>
+      <tr><td><strong>GitHub Actions</strong></td><td>GitHub's built-in automation runner; workflows live in <code>.github/workflows/</code> (such as <code>trigger-cicd.yml</code>).</td></tr>
+      <tr><td><strong>GitOps</strong></td><td>A working pattern where Git is the single source of truth and a Pull Request / commit in Git starts automated deployment.</td></tr>
+      <tr><td><strong>iics CLI</strong></td><td>Informatica's command-line tool (<code>/opt/iics</code>) running <code>iics list</code>, <code>export</code>, <code>import</code>, and <code>publish</code> by calling the IDMC REST API underneath (<code>Start Method: API</code>).</td></tr>
+      <tr><td><strong>Jenkins</strong></td><td>The automation server ("robot") that executes build, validation, packaging, and deployment steps using the shared library.</td></tr>
+      <tr><td><strong>Jira Approval Gate</strong></td><td>An automated Jira "Deploy" ticket in <code>AIPDSD</code> assigned to ~20+ <code>master</code> approvers; PROD deployment waits until it moves from <code>OPEN</code> to <code>APPROVED</code>.</td></tr>
+      <tr><td><strong>Merge</strong></td><td>Combining an approved Pull Request's commits from a feature branch into a target branch such as <code>sit</code> or <code>master</code>.</td></tr>
+      <tr><td><strong>Nexus</strong></td><td>Artifact storage warehouse holding immutable, numbered deployment ZIPs (such as Build <code>#971</code>) and pre-import PROD IDMC backups.</td></tr>
+      <tr><td><strong>Organization (Org)</strong></td><td>A top-level department folder on GitHub grouping repositories and permissions (<code>AIP</code>, <code>Digital-DevOps</code>, <code>AIP-DataBricks</code>).</td></tr>
+      <tr><td><strong>Pull (<code>git pull</code>)</strong></td><td>Download and integrate newer commits merged by teammates from GitHub into your local laptop copy.</td></tr>
+      <tr><td><strong>Pull Request (PR)</strong></td><td>A formal request on GitHub asking teammates to review your line-by-line diff and approve merging it into a shared branch.</td></tr>
+      <tr><td><strong>Push (<code>git push</code>)</strong></td><td>Upload your local Git commits from your laptop up to the remote GitHub server (<code>origin</code>).</td></tr>
+      <tr><td><strong>Repository (Repo)</strong></td><td>One project folder tracked by Git together with its complete change history (for example, <code>AIP/AIP-EU-COG-WORKVIEW</code>).</td></tr>
+      <tr><td><strong>Shared Library (Toolbox)</strong></td><td><code>Digital-DevOps/jenkins-global-library</code> — reusable Groovy, Python, and Shell deployment steps shared by 200+ applications.</td></tr>
+      <tr><td><strong>Stage (<code>git add</code>)</strong></td><td>Select the exact modified files you want to pack into your next commit snapshot.</td></tr>
+      <tr><td><strong>Work Order (<code>flo_*.yml</code>)</strong></td><td>Small YAML file inside an app repo (<code>flo_sit.yml</code>, <code>flo_master.yml</code>) stating what to build or deploy this time, linked to the Rulebook via <code>app.name</code>.</td></tr>
+      <tr><td><strong>YAML (<code>.yml</code>)</strong></td><td>A clean, human-readable settings file format — think of it as a filled-in form rather than a computer program.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>

@@ -1,5 +1,12 @@
 # GitHub Mastery Guide
 
+## Complete Book-Style Learning Guide (PDF — Recommended)
+
+A complete, 39-page book-style PDF written in warm, plain English (full paragraphs, not slide headings) that follows one real SQL fix in `AIP/AIP-EU-COG-WORKVIEW` (`SQLDW/LA_1_5/prePostValidation.sql`, `dynafloDbSeq.txt`, `flo_sit.yml`, `flo_master.yml`) from your laptop all the way to PROD — with 6 clear diagrams, a clickable Table of Contents, boxed "In One Line" summaries, confirmed warnings & unconfirmed items clearly labeled, and a Plain-English Glossary.
+
+- **[Open / Download the Complete PDF Learning Guide](docs/git-github-informatica-complete-guide.pdf)**
+- **How to download on GitHub:** Open the file link on GitHub and click the **Download raw file** button (down-arrow icon) at the top right of the file view.
+
 ## Slide deck (PowerPoint + PDF) with speaker notes
 
 A 24-slide deck that follows one SQL fix in `AIP/AIP-EU-COG-WORKVIEW` from laptop to PROD, with full speaker notes on every slide.
